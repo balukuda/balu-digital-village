@@ -1,0 +1,198 @@
+{
+  "services": [
+    {
+      "id": "income-certificate",
+      "title": "Income Certificate",
+      "department": "Revenue & Land Reforms Department",
+      "turnaround": "3 to 5 Working Days",
+      "fee": "₹15 (CSC Service Charge: ₹20)",
+      "officialPortal": "https://serviceonline.gov.in/",
+      "portalName": "ServicePlus / e-District Portal",
+      "description": "Official legal document testifying applicant's annual family income from all sources, essential for scholarships, fee waivers, and welfare subsidies.",
+      "documents": ["Aadhaar Card", "Self-Declaration Form", "Ration Card / Electricity Bill", "Salary Slip or Lekhpal Report"],
+      "eligibilityNotes": "Valid for 3 years from issue date; requires Tehsildar digital signature."
+    },
+    {
+      "id": "caste-certificate",
+      "title": "Caste / Category Certificate",
+      "department": "Social Justice & Empowerment Department",
+      "turnaround": "5 to 7 Working Days",
+      "fee": "₹15 (CSC Charge: ₹20)",
+      "officialPortal": "https://www.india.gov.in/",
+      "portalName": "National Portal of India",
+      "description": "Proof of belonging to a recognized Scheduled Caste, Scheduled Tribe, Other Backward Class, or Economically Weaker Section for educational reservation and benefits.",
+      "documents": ["Aadhaar Card", "Ration Card", "Panchayat Secretary / Ward Report", "Passport Photo"],
+      "eligibilityNotes": "Verified through local Lekhpal & Gram Panchayat records."
+    },
+    {
+      "id": "domicile-certificate",
+      "title": "Domicile / Residence Certificate",
+      "department": "District Administration & Revenue",
+      "turnaround": "3 to 5 Days",
+      "fee": "₹15",
+      "officialPortal": "https://edistrict.up.gov.in/",
+      "portalName": "e-District Citizen Portal",
+      "description": "Certifies permanent residence in the village/state, necessary for state government recruitment, residential quotas, and admission in rural colleges.",
+      "documents": ["Aadhaar Card", "Voter ID / Ration Card", "Gram Pradhan Residence Verification"],
+      "eligibilityNotes": "Requires minimum 3 years of residence proof in the Gram Panchayat."
+    },
+    {
+      "id": "bhulekh-records",
+      "title": "Digital Land Records (Bhulekh / Khasra-Khatauni)",
+      "department": "Department of Land Records",
+      "turnaround": "Instant Real-time Download",
+      "fee": "Free online preview / ₹10 for certified digital copy",
+      "officialPortal": "https://upbhulekh.gov.in/",
+      "portalName": "Bhulekh Official Land Portal",
+      "description": "Instantly view, verify, and download digitally signed certified RoR (Record of Rights), land ownership shares, and digitized village cadastral maps.",
+      "documents": ["Khasra / Gata Number or Khata Number", "Village Name"],
+      "eligibilityNotes": "Digitally signed Khatauni is legally valid for KCC bank loans and PM-Kisan verification."
+    },
+    {
+      "id": "esanjeevani-clinic",
+      "title": "e-Sanjeevani Telemedicine Clinic",
+      "department": "Ministry of Health & Family Welfare",
+      "turnaround": "Immediate / Scheduled Slot",
+      "fee": "100% Free Consultation & e-Prescription",
+      "officialPortal": "https://esanjeevani.mohfw.gov.in/",
+      "portalName": "e-Sanjeevani National Telemedicine",
+      "description": "Free video consultation with government MBBS doctors and medical specialists directly from your phone or village Health & Wellness Kendra.",
+      "documents": ["Patient Name & Mobile Number", "Aadhaar / ABHA Health ID (Optional)"],
+      "eligibilityNotes": "OPD hours: 9:00 AM - 4:00 PM daily with free e-Prescription for Jan Aushadhi Kendras."
+    },
+    {
+      "id": "utility-bill-payment",
+      "title": "Rural Utility & Electricity Bill Payment",
+      "department": "State DISCOM & Jal Sansthan",
+      "turnaround": "Instant Receipt with Transaction Ref",
+      "fee": "No Extra Fees (Prompt payment rebate up to 1%)",
+      "officialPortal": "https://www.uppcl.org/",
+      "portalName": "UPPCL / Bharat Connect Official",
+      "description": "Pay rural electricity, solar microgrid, and panchayat water bills with 0% extra surcharge via UPI, RuPay, or Cash at CSC.",
+      "documents": ["Consumer Account / Meter Number", "Registered Mobile Number"],
+      "eligibilityNotes": "Instant digital receipt with 1% prompt payment rebate."
+    },
+    {
+      "id": "csc-kiosk-finder",
+      "title": "Find Nearest Village CSC Kiosk",
+      "department": "CSC e-Governance Services India Limited",
+      "turnaround": "Interactive Map & Directory",
+      "fee": "Free Directory",
+      "officialPortal": "https://csc.gov.in/",
+      "portalName": "CSC e-Governance Official Portal",
+      "description": "Locate active VLE (Village Level Entrepreneur) kiosks, Pragya Kendras, and banking correspondents in your Gram Panchayat.",
+      "documents": [],
+      "eligibilityNotes": "Walk-in citizen assistance for Aadhaar, banking, PAN, and certificates."
+    },
+    {
+      "id": "gram-jansunwai",
+      "title": "Gram Jansunwai (Citizen Grievance Redressal)",
+      "department": "Panchayati Raj & Public Grievance Directorate",
+      "turnaround": "Action within 7 Working Days",
+      "fee": "100% Free Service",
+      "officialPortal": "https://pgportal.gov.in/",
+      "portalName": "CPGRAMS / Jansunwai Portal",
+      "description": "Submit complaints regarding broken handpumps, power outages, dirty drains, unbuilt toilets, or PDS ration irregularities directly to DM and Panchayat Secretary.",
+      "documents": ["Citizen Name & Mobile Number", "Ward / Location Details", "Issue Description"],
+      "eligibilityNotes": "Direct escalation to District Magistrate & Panchayat Secretary if unresolved in 7 days."
+    }
+  ],
+  "kiosks": [
+    {
+      "id": "CSC-CP-01",
+      "name": "Chandpur Digital Seva Kendra",
+      "vle": "Ramesh Kumar Verma",
+      "address": "Near Panchayat Bhawan, Main Market Road, Chandpur",
+      "distance": "0.3 km",
+      "timings": "09:00 AM - 06:30 PM (Mon - Sat)",
+      "phone": "+91 98765 43210",
+      "services": ["Aadhaar Print & Update", "Income/Caste/Domicile", "PM-Kisan eKYC", "AePS Banking"]
+    },
+    {
+      "id": "CSC-CP-02",
+      "name": "Maa Sharda Pragya Kendra & BC Point",
+      "vle": "Sunita Devi",
+      "address": "Opposite Primary School, Ward 4, Chandpur",
+      "distance": "0.8 km",
+      "timings": "09:30 AM - 05:30 PM (Mon - Sat)",
+      "phone": "+91 98112 34567",
+      "services": ["Ujjwala & Ration KYC", "Electricity Bill Payment", "Ayushman Card", "Telemedicine Support"]
+    },
+    {
+      "id": "CSC-RP-03",
+      "name": "Rampur Block Jan Suvidha Hub",
+      "vle": "Anil Pratap Singh",
+      "address": "Block Office Complex, Rampur",
+      "distance": "4.2 km",
+      "timings": "08:30 AM - 07:00 PM (All Days)",
+      "phone": "+91 97654 22110",
+      "services": ["Bhulekh Certified Copy", "Passport & PAN", "Mudra Loan Docs", "PM Vishwakarma Registration"]
+    },
+    {
+      "id": "CSC-BL-04",
+      "name": "Kisan Seva & Banking Correspondent Center",
+      "vle": "Pradeep Chauhan",
+      "address": "Mandi Road Crossing, Chandpur East",
+      "distance": "1.5 km",
+      "timings": "09:00 AM - 06:00 PM (Mon - Sat)",
+      "phone": "+91 99110 88223",
+      "services": ["KCC Loan Print", "Soil Health Card", "Fasal Bima", "Pension Life Certificate"]
+    }
+  ],
+  "bhulekhRecords": [
+    {
+      "khataNo": "00142",
+      "khasraNo": "248/2",
+      "village": "Chandpur",
+      "tehsil": "Rampur",
+      "ownerName": "Ramprasad S/O Haricharan",
+      "areaHectares": "1.4250",
+      "landType": "Irrigated Agricultural (Chahi)",
+      "cropSeason": "Rabi - Wheat (Sharbati)",
+      "lastVerified": "2026-10-18",
+      "encumbrance": "Clear (No Bank Lien)"
+    },
+    {
+      "khataNo": "00219",
+      "khasraNo": "315/1",
+      "village": "Chandpur",
+      "tehsil": "Rampur",
+      "ownerName": "Kamla Devi W/O Mahendra",
+      "areaHectares": "0.8600",
+      "landType": "Irrigated Agricultural (Nahari)",
+      "cropSeason": "Rabi - Mustard",
+      "lastVerified": "2026-10-22",
+      "encumbrance": "KCC Crop Loan ₹45,000 (SBI Rural)"
+    },
+    {
+      "khataNo": "00307",
+      "khasraNo": "112",
+      "village": "Chandpur",
+      "tehsil": "Rampur",
+      "ownerName": "Suresh & Mahesh S/O Brijlal",
+      "areaHectares": "2.1100",
+      "landType": "Irrigated Agricultural (Tubewell)",
+      "cropSeason": "Kharif - Paddy / Rabi - Potato",
+      "lastVerified": "2026-11-05",
+      "encumbrance": "Clear (No Bank Lien)"
+    },
+    {
+      "khataNo": "00418",
+      "khasraNo": "409/3",
+      "village": "Chandpur",
+      "tehsil": "Rampur",
+      "ownerName": "Harishankar Patel S/O Ramswaroop",
+      "areaHectares": "1.0500",
+      "landType": "Irrigated Agricultural (Solar Pump)",
+      "cropSeason": "Rabi - Potato & Peas",
+      "lastVerified": "2026-11-12",
+      "encumbrance": "Clear (No Bank Lien)"
+    }
+  ],
+  "doctors": [
+    { "name": "Dr. Arvind Mishra (MBBS)", "specialty": "General Physician (MBBS)", "schedule": "09:30 AM - 01:30 PM", "languages": "Hindi, English" },
+    { "name": "Dr. Kavita Sharma (MD)", "specialty": "Maternal & Child Care", "schedule": "10:00 AM - 02:00 PM", "languages": "Hindi, English" },
+    { "name": "Dr. Rajesh Verma (MBBS)", "specialty": "Skin & Rural Dermatology", "schedule": "02:00 PM - 04:00 PM", "languages": "Hindi, English" },
+    { "name": "Dr. Neha Gupta (MD)", "specialty": "Diabetes & Blood Pressure", "schedule": "11:00 AM - 03:00 PM", "languages": "Hindi, English" }
+  ]
+}

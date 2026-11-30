@@ -1,0 +1,193 @@
+[
+  {
+    "id": "upi-safety",
+    "title": "Safe Mobile Banking & UPI Payments",
+    "category": "Digital Literacy",
+    "officialPortal": "https://www.bhimupi.org.in/",
+    "portalName": "BHIM UPI Official Portal",
+    "rating": 4.9,
+    "duration": "4 Lessons (45 mins)",
+    "enrolledCount": 12450,
+    "enrolledLabel": "12,450+ Villagers",
+    "image": "./assets/upi-course.jpg",
+    "description": "Learn how to link your bank account with PhonePe, Google Pay, or BHIM. Understand how to send and receive money safely, pay electricity bills, and never share OTP or UPI PIN with fraudsters.",
+    "outcomes": [
+      "Understanding UPI PIN vs ATM PIN",
+      "How to check bank balance in 5 seconds",
+      "Spotting fake lottery and KYC scam calls (Helpline 1930)"
+    ],
+    "lessons": [
+      { "title": "1. Linking Bank & Creating UPI ID", "duration": "10 mins" },
+      { "title": "2. Scanning QR Codes & Checking Receiver Name", "duration": "12 mins" },
+      { "title": "3. Paying Rural Electricity & Water Bills", "duration": "11 mins" },
+      { "title": "4. Never Share OTP or Approve Collect Fraud", "duration": "12 mins" }
+    ],
+    "quiz": [
+      {
+        "q": "When receiving money from someone on UPI, do you need to enter your UPI PIN?",
+        "options": ["Yes, always enter PIN", "No, PIN is only required when sending money", "Only for amounts above ₹500"],
+        "answer": 1
+      },
+      {
+        "q": "Which toll-free helpline should you call immediately if you face cyber or UPI fraud?",
+        "options": ["108", "1930", "1551"],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "drip-irrigation",
+    "title": "Modern Drip Irrigation & Solar Pumping",
+    "category": "Smart Agriculture",
+    "officialPortal": "https://pmksy.gov.in/",
+    "portalName": "PMKSY Micro-Irrigation Portal",
+    "rating": 4.8,
+    "duration": "6 Lessons (2 hours)",
+    "enrolledCount": 8920,
+    "enrolledLabel": "8,920+ Farmers",
+    "image": "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=800&q=80",
+    "description": "Save up to 60% water, increase crop yield by 35%, and minimize weed growth using drip lines and fertigation. Step-by-step guidance on setting up subsidy-backed drip equipment.",
+    "outcomes": [
+      "Calculating water discharge for crops",
+      "Liquid fertilizer mixing in Venturi injectors",
+      "Applying for PMKSY Micro-Irrigation & PM-KUSUM subsidies"
+    ],
+    "lessons": [
+      { "title": "1. Drip vs Flood Irrigation Water Savings", "duration": "18 mins" },
+      { "title": "2. Selecting Lateral Pipes & Emitters", "duration": "22 mins" },
+      { "title": "3. Fertigation with Venturi Injector", "duration": "25 mins" },
+      { "title": "4. Solar Pump Sizing (2HP - 5HP)", "duration": "20 mins" }
+    ],
+    "quiz": [
+      {
+        "q": "Up to how much irrigation water can drip irrigation save compared to flood irrigation?",
+        "options": ["Up to 10%", "Up to 60%", "No savings"],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "solar-technician",
+    "title": "Rural Solar Panel Technician & Rooftop Setup",
+    "category": "Vocational Skills",
+    "officialPortal": "https://suryamitra.nise.res.in/",
+    "portalName": "Suryamitra NISE Official",
+    "rating": 4.9,
+    "duration": "8 Lessons (3.5 hours)",
+    "enrolledCount": 6300,
+    "enrolledLabel": "6,300+ Youth",
+    "image": "./assets/solar-course.jpg",
+    "description": "Become a certified village Surya Mitra technician. Learn how to install 1kW-5kW rooftop solar panels, wire hybrid inverters, maintain lithium batteries, and earn ₹15,000 to ₹30,000 monthly.",
+    "outcomes": [
+      "Solar cell efficiency and tilt angle calculations",
+      "Wiring MC4 connectors and surge protectors (SPD)",
+      "Net metering process under PM Surya Ghar"
+    ],
+    "lessons": [
+      { "title": "1. Solar PV Basics & Roof Orientation", "duration": "25 mins" },
+      { "title": "2. Mounting Structures & Wind Safety", "duration": "30 mins" },
+      { "title": "3. DC/AC Wiring, Earthing & SPD Protection", "duration": "35 mins" },
+      { "title": "4. Inverter Setup & Battery Maintenance", "duration": "30 mins" }
+    ],
+    "quiz": [
+      {
+        "q": "In India (Northern Hemisphere), which direction should fixed rooftop solar panels face for maximum generation?",
+        "options": ["North", "South", "West"],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "navodaya-guide",
+    "title": "Navodaya & Rural Scholarship Exam Guide",
+    "category": "School & Youth",
+    "officialPortal": "https://navodaya.gov.in/",
+    "portalName": "Navodaya Vidyalaya Samiti",
+    "rating": 5.0,
+    "duration": "10 Lessons + Mock Tests",
+    "enrolledCount": 15800,
+    "enrolledLabel": "15,800+ Students",
+    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+    "description": "Complete preparation module for JNVST (Jawaharlal Navodaya Vidyalaya Selection Test). Mental ability tricks, arithmetic tests, language comprehension, and solved previous 5-year papers.",
+    "outcomes": [
+      "100% Free boarding, education, and sports at JNV",
+      "Figure matching & spatial reasoning shortcuts",
+      "Time management for OMR exam sheets"
+    ],
+    "lessons": [
+      { "title": "1. JNVST Exam Pattern & Rural 75% Quota", "duration": "15 mins" },
+      { "title": "2. Mental Ability: Odd-Man-Out & Pattern Completion", "duration": "28 mins" },
+      { "title": "3. Arithmetic Fractions, Ratio & Percentage", "duration": "30 mins" },
+      { "title": "4. Reading Comprehension & Solved Mock Test", "duration": "35 mins" }
+    ],
+    "quiz": [
+      {
+        "q": "What percentage of seats in Jawaharlal Navodaya Vidyalayas are reserved for rural students?",
+        "options": ["25%", "50%", "At least 75%"],
+        "answer": 2
+      }
+    ]
+  },
+  {
+    "id": "rural-tailoring",
+    "title": "Modern Rural Tailoring & Boutique Business",
+    "category": "Vocational Skills",
+    "officialPortal": "https://www.skillindiadigital.gov.in/",
+    "portalName": "Skill India Digital Hub",
+    "rating": 4.9,
+    "duration": "7 Lessons (2.5 hours)",
+    "enrolledCount": 18400,
+    "enrolledLabel": "18,400+ Women",
+    "image": "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80",
+    "description": "Specially designed for rural women and SHG members: Master garment cutting, sewing blouse/kurti styles, stitching school uniforms, and marketing finished clothes online.",
+    "outcomes": [
+      "Body measurement accuracy & paper draft cutting",
+      "Sewing machine maintenance and motorized pedal setup",
+      "Pricing & selling through SHG Haat & WhatsApp"
+    ],
+    "lessons": [
+      { "title": "1. Measurement Chart & Paper Pattern Drafting", "duration": "22 mins" },
+      { "title": "2. Kurti, Salwar & School Uniform Stitching", "duration": "32 mins" },
+      { "title": "3. Machine Tension, Oiling & Needle Care", "duration": "18 mins" },
+      { "title": "4. Bulk Uniform Orders & SHG Haat Sales", "duration": "20 mins" }
+    ],
+    "quiz": [
+      {
+        "q": "Which scheme provides a ₹15,000 toolkit grant and low-interest loan for traditional tailors (Darzi)?",
+        "options": ["PM Vishwakarma Scheme", "Jal Jeevan Mission", "PM-KUSUM"],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "vermicomposting",
+    "title": "Commercial Vermicomposting & Organic Bio-Pesticides",
+    "category": "Smart Agriculture",
+    "officialPortal": "https://agriwelfare.gov.in/",
+    "portalName": "Ministry of Agriculture & Farmers Welfare",
+    "rating": 4.8,
+    "duration": "5 Lessons (1.5 hours)",
+    "enrolledCount": 7400,
+    "enrolledLabel": "7,400+ Farmers",
+    "image": "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=800&q=80",
+    "description": "Convert crop residue and cow dung into high-value organic black gold (vermicompost). Learn production of Jeevamrit, Neemastra, and certification for organic farming export.",
+    "outcomes": [
+      "Selecting Eisenia fetida earthworm variety",
+      "Moisture and temperature management in compost beds",
+      "Packaging & selling 5kg/25kg organic bags"
+    ],
+    "lessons": [
+      { "title": "1. Building Shade-Net Vermicompost Beds", "duration": "18 mins" },
+      { "title": "2. Eisenia fetida Earthworms & Feeding Ratio", "duration": "20 mins" },
+      { "title": "3. Preparing Jeevamrit & Neemastra Bio-Pesticide", "duration": "22 mins" },
+      { "title": "4. Harvesting, Sieving & Packaging", "duration": "18 mins" }
+    ],
+    "quiz": [
+      {
+        "q": "Which earthworm species is most commonly used for commercial vermicomposting?",
+        "options": ["Eisenia fetida (Red Wiggler)", "Termite", "Silk moth"],
+        "answer": 0
+      }
+    ]
+  }
+]

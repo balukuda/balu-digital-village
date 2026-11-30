@@ -1,0 +1,71 @@
+{
+  "village": {
+    "name": "Chandpur Gram Panchayat",
+    "block": "Rampur Block",
+    "stats": {
+      "schemesBenefit": "₹5,00,000+",
+      "digitalServices": "100% Online",
+      "jobOpenings": "100+ Openings",
+      "villagersConnected": "54,000+"
+    }
+  },
+  "weather": {
+    "current": "28°C, Partly Cloudy (अंशतः बादल)",
+    "source": "Indian Meteorological Department (IMD)",
+    "advisory": "Optimal window for rabi sowing. No heavy rainfall expected in the next 48 hours. Proceed with field plowing and basal fertilizer application.",
+    "forecast": [
+      { "day": "Today", "temp": "28°C / 18°C", "condition": "Clear & Sunny" },
+      { "day": "Tomorrow", "temp": "27°C / 17°C", "condition": "Mild Breeze" },
+      { "day": "Thursday", "temp": "29°C / 19°C", "condition": "Sunny" },
+      { "day": "Friday", "temp": "26°C / 16°C", "condition": "Light Sprinkles" }
+    ]
+  },
+  "mandiRates": [
+    { "crop": "Wheat (गेहूं)", "variety": "Sharbati / Lokwan", "mandi": "Karnal APMC", "rate": 2480, "change": "+₹35", "positive": true, "msp": "₹2,275 (MSP)" },
+    { "crop": "Paddy (धान)", "variety": "1121 Basmati", "mandi": "Taraori APMC", "rate": 3920, "change": "+₹80", "positive": true, "msp": "₹2,300 (MSP)" },
+    { "crop": "Mustard (सरसों)", "variety": "Yellow Special", "mandi": "Alwar Mandi", "rate": 5650, "change": "-₹25", "positive": false, "msp": "₹5,650 (MSP)" },
+    { "crop": "Soybean (सोयाबीन)", "variety": "JS-9560", "mandi": "Indore APMC", "rate": 4620, "change": "+₹40", "positive": true, "msp": "₹4,892 (MSP)" },
+    { "crop": "Potato (आलू)", "variety": "Chipsona / Pukhraj", "mandi": "Agra Mandi", "rate": 1240, "change": "+₹15", "positive": true, "msp": "Market Rate" },
+    { "crop": "Tomato (टमाटर)", "variety": "Hybrid Red", "mandi": "Nashik Mandi", "rate": 1850, "change": "-₹60", "positive": false, "msp": "Market Rate" },
+    { "crop": "Cotton (कपास)", "variety": "Medium Staple", "mandi": "Rajkot APMC", "rate": 7200, "change": "+₹110", "positive": true, "msp": "₹7,121 (MSP)" }
+  ],
+  "notices": [
+    {
+      "id": "notice-gram-sabha",
+      "tag": "Urgent Attendance",
+      "urgent": true,
+      "date": "18 November 2026 at 11:00 AM",
+      "title": "Gram Sabha General Meeting - Annual Budget Discussion",
+      "summary": "Discussion on road concrete paving, solar street lights installation, and approval of new PMAY-G housing beneficiaries list. Every registered voter adult villager must attend.",
+      "venue": "Panchayat Bhawan Community Hall"
+    },
+    {
+      "id": "notice-cattle-camp",
+      "tag": "Panchayat Update",
+      "urgent": false,
+      "date": "15 November 2026 (9:00 AM - 3:00 PM)",
+      "title": "Free Cattle Vaccination & Health Camp (Foot & Mouth Disease)",
+      "summary": "Veterinary department doctors will administer free FMD vaccination and distribute deworming medicines for all cows and buffaloes.",
+      "venue": "Village Primary School Grounds"
+    },
+    {
+      "id": "notice-ration",
+      "tag": "Panchayat Update",
+      "urgent": false,
+      "date": "Active until 25 November 2026",
+      "title": "Ration Distribution Schedule for November Month",
+      "summary": "Free 5kg food grains per person under PMGKAY. Bring Aadhaar Card for biometric e-POS authentication.",
+      "venue": "Fair Price Shop (PDS Kiosk #04)"
+    }
+  ],
+  "helplines": [
+    { "label": "Ambulance", "number": "108", "desc": "24/7 Free Medical Emergency" },
+    { "label": "Police SOS", "number": "112", "desc": "Emergency Police & Rescue" },
+    { "label": "Kisan Advice", "number": "1551", "desc": "Kisan Call Center" },
+    { "label": "Cyber Fraud", "number": "1930", "desc": "UPI / Bank Fraud Reporting" },
+    { "label": "Women Helpline", "number": "1091", "desc": "Women Safety & Support" },
+    { "label": "Fire Brigade", "number": "101", "desc": "Fire & Crop Fire Rescue" },
+    { "label": "Child Helpline", "number": "1098", "desc": "Child Welfare Support" },
+    { "label": "Electricity Fault", "number": "1912", "desc": "Rural Transformer & Line Fault" }
+  ]
+}

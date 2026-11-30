@@ -1,0 +1,35 @@
+[
+  {
+    "consumerNo": "UPCL-101",
+    "holderName": "Ramprasad Yadav",
+    "village": "Chandpur Ward 2",
+    "billType": "Rural Domestic Electricity",
+    "billingMonth": "November 2026",
+    "units": 92,
+    "amountDue": 485,
+    "dueDate": "2026-12-05",
+    "status": "Unpaid"
+  },
+  {
+    "consumerNo": "UPCL-102",
+    "holderName": "Sunita Devi",
+    "village": "Chandpur Ward 4",
+    "billType": "Solar Microgrid & Water",
+    "billingMonth": "November 2026",
+    "units": 60,
+    "amountDue": 240,
+    "dueDate": "2026-12-05",
+    "status": "Unpaid"
+  },
+  {
+    "consumerNo": "UPCL-103",
+    "holderName": "Suresh Kumar",
+    "village": "Chandpur Ward 1",
+    "billType": "Agricultural Tubewell Connection",
+    "billingMonth": "November 2026",
+    "units": 180,
+    "amountDue": 910,
+    "dueDate": "2026-12-07",
+    "status": "Unpaid"
+  }
+]

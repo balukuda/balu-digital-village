@@ -1,0 +1,12 @@
+{
+  "name": "village-friend-smart-village",
+  "version": "1.0.0",
+  "description": "Village Friend Smart Village Digital Bridge - Full-stack HTML/CSS/JS portal with zero-dependency Node.js JSON REST backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

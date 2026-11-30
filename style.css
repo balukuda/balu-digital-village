@@ -3040,12 +3040,23 @@ video {
 
 .gs-modal-card {
   width: 100%;
-  max-width: 32rem;
+  max-width: 36rem;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
   background-color: #ffffff;
   border-radius: 1.5rem;
   border: 1px solid #e2e8f0;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   overflow: hidden;
+}
+
+.gs-modal-body {
+  padding: 1.25rem 1.5rem;
+  color: #334155;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-y: auto;
 }
 
 .gs-modal-header {
@@ -3125,5 +3136,89 @@ video {
 
 .gs-mobile-nav.hidden {
   display: none;
+}
+
+.gs-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.gs-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.gs-input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  font-size: 0.85rem;
+  color: #0f172a;
+}
+
+.gs-input:focus {
+  outline: none;
+  border-color: #059669;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.gs-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(to right, #059669, #0d9488);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: none;
+}
+
+.gs-btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.gs-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.75rem;
+  background-color: #f1f5f9;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid #e2e8f0;
+}
+
+.gs-result-box {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #064e3b;
+  font-size: 0.82rem;
+}
+
+.gs-card-item {
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 0.65rem;
 }
 
