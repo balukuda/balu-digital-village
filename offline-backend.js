@@ -4,7 +4,7 @@
  * without node server.js running.
  */
 (function (global) {
-  const STORAGE_KEY = "village_friend_db_v1";
+  const STORAGE_KEY = "village_friend_db_v3";
   const SEED = {
   "schemes": [
     {
@@ -491,6 +491,135 @@
           "Issue Description"
         ],
         "eligibilityNotes": "Direct escalation to District Magistrate & Panchayat Secretary if unresolved in 7 days."
+      },
+      {
+        "id": "aadhaar-uidai",
+        "title": "Aadhaar Services & e-Aadhaar Download",
+        "department": "Unique Identification Authority of India (UIDAI)",
+        "turnaround": "Instant e-Aadhaar / 5 Days Update",
+        "fee": "Free Online / ₹50 at CSC",
+        "officialPortal": "https://myaadhaar.uidai.gov.in/",
+        "portalName": "myAadhaar Official UIDAI Portal",
+        "description": "Download digital e-Aadhaar PDF, check Aadhaar-bank DBT seeding status, update address, or order PVC Aadhaar card.",
+        "documents": [
+          "12-Digit Aadhaar Number",
+          "Registered Mobile Number (OTP)",
+          "Address Proof (for updates)"
+        ],
+        "eligibilityNotes": "Essential for PM-Kisan, Ayushman Bharat, and MGNREGA DBT payments."
+      },
+      {
+        "id": "ration-card-nfsa",
+        "title": "Ration Card & PDS Food Grain Portal",
+        "department": "Department of Food & Public Distribution (NFSA)",
+        "turnaround": "7 to 15 Working Days",
+        "fee": "100% Free Govt Service",
+        "officialPortal": "https://nfsa.gov.in/",
+        "portalName": "NFSA Ration Card Official Portal",
+        "description": "Check Ration Card beneficiary list, add/remove family members, track monthly PMGKAY free grain quota, and One Nation One Ration portability.",
+        "documents": [
+          "Aadhaar Card of Family Members",
+          "Head of Family Photo",
+          "Residence Proof"
+        ],
+        "eligibilityNotes": "5kg free food grains per person per month under PMGKAY."
+      },
+      {
+        "id": "pm-fasal-bima",
+        "title": "PM Fasal Bima Yojana (Crop Insurance)",
+        "department": "Ministry of Agriculture & Farmers Welfare",
+        "turnaround": "Instant Policy / 15 Days Claim",
+        "fee": "1.5% - 2% Farmer Premium",
+        "officialPortal": "https://pmfby.gov.in/",
+        "portalName": "PMFBY Official Crop Insurance Portal",
+        "description": "Protect Kharif and Rabi crops against unseasonal rain, hailstorm, drought, and pests with government-subsidized crop insurance.",
+        "documents": [
+          "Aadhaar Card",
+          "Land Khasra-Khatauni",
+          "Sowing Certificate",
+          "Bank Passbook"
+        ],
+        "eligibilityNotes": "Maximum farmer premium is only 2% for Kharif and 1.5% for Rabi crops."
+      },
+      {
+        "id": "digilocker-vault",
+        "title": "DigiLocker Official Document Vault",
+        "department": "Ministry of Electronics & IT (MeitY)",
+        "turnaround": "Instant Digital Issuance",
+        "fee": "100% Free Govt Locker",
+        "officialPortal": "https://www.digilocker.gov.in/",
+        "portalName": "DigiLocker Official Portal",
+        "description": "Access legally valid digital Aadhaar, PAN, Driving License, Ration Card, Income/Caste certificates, and school marksheets anytime on your phone.",
+        "documents": [
+          "Aadhaar Number or Mobile Number"
+        ],
+        "eligibilityNotes": "Documents issued in DigiLocker are legally equivalent to originals under IT Act."
+      },
+      {
+        "id": "enam-mandi",
+        "title": "e-NAM Online Mandi & Crop Trading",
+        "department": "Small Farmers Agribusiness Consortium (SFAC)",
+        "turnaround": "Live Daily Mandi Auctions",
+        "fee": "100% Free Farmer Registration",
+        "officialPortal": "https://enam.gov.in/web/",
+        "portalName": "e-NAM National Agriculture Market",
+        "description": "Sell crops directly to buyers across 1,300+ APMC mandis with transparent e-bidding, quality assaying, and direct bank settlement.",
+        "documents": [
+          "Aadhaar Card",
+          "Bank Account & IFSC",
+          "Mandi License / Farmer Passbook"
+        ],
+        "eligibilityNotes": "Get real-time APMC mandi prices and direct online DBT payments."
+      },
+      {
+        "id": "soil-health-card",
+        "title": "Soil Health Card & Fertilizer Advisory",
+        "department": "Department of Agriculture & Farmers Welfare",
+        "turnaround": "7 to 14 Days Soil Lab Report",
+        "fee": "100% Free Soil Testing",
+        "officialPortal": "https://soilhealth.dac.gov.in/",
+        "portalName": "Soil Health Card Portal",
+        "description": "Check NPK, pH, and micronutrient levels of your farm soil and receive crop-wise balanced fertilizer dosage recommendations.",
+        "documents": [
+          "Aadhaar Card",
+          "Land Khasra Number",
+          "Soil Sample ID"
+        ],
+        "eligibilityNotes": "Helps reduce urea/fertilizer cost by 15-20% while boosting crop yield."
+      },
+      {
+        "id": "kcc-agri-loan",
+        "title": "Kisan Credit Card (KCC) & Agri Loan Portal",
+        "department": "JanSamarth / NABARD & Rural Banks",
+        "turnaround": "7 to 14 Working Days",
+        "fee": "4% Effective Interest (with prompt subsidy)",
+        "officialPortal": "https://www.jansamarth.in/",
+        "portalName": "JanSamarth National Credit Portal",
+        "description": "Apply online for Kisan Credit Card (KCC), crop loans up to ₹3 Lakh at 4% interest, dairy loans, and fisheries working capital.",
+        "documents": [
+          "Aadhaar & PAN Card",
+          "Land Khatauni",
+          "Passport Photo",
+          "Bank Account"
+        ],
+        "eligibilityNotes": "Collateral-free KCC limit up to ₹1.60 Lakh for small & marginal farmers."
+      },
+      {
+        "id": "agri-machinery-smam",
+        "title": "Farm Machinery & Tractor Subsidy (SMAM)",
+        "department": "Sub-Mission on Agricultural Mechanization",
+        "turnaround": "15 to 30 Days Subsidy Approval",
+        "fee": "40% - 50% Govt Subsidy",
+        "officialPortal": "https://agrimachinery.nic.in/",
+        "portalName": "SMAM Agri Machinery Portal",
+        "description": "Apply for 40-50% subsidy on tractors, rotavators, seed drills, laser land levelers, and Custom Hiring Center (CHC) farm equipment.",
+        "documents": [
+          "Aadhaar Card",
+          "Land Record (Khatauni)",
+          "Bank Passbook",
+          "Dealer Quotation"
+        ],
+        "eligibilityNotes": "50% subsidy for SC/ST, women, and small & marginal farmers."
       }
     ],
     "kiosks": [
@@ -1548,7 +1677,18 @@
   function getDb() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        // Always refresh static catalog URLs/metadata from SEED while keeping user submissions & bookmarks
+        const bookmarkedIds = new Set((parsed.schemes || []).filter((s) => s.bookmarked).map((s) => s.id));
+        const fresh = JSON.parse(JSON.stringify(SEED));
+        fresh.schemes.forEach((s) => {
+          if (parsed.schemes) s.bookmarked = bookmarkedIds.has(s.id);
+        });
+        if (parsed.submissions) fresh.submissions = parsed.submissions;
+        if (parsed.bills) fresh.bills = parsed.bills;
+        return fresh;
+      }
     } catch {
       // Ignore storage errors and return cloned seed
     }

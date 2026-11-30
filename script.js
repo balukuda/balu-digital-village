@@ -242,7 +242,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         card.dataset.officialUrl = match.officialPortal;
         card.dataset.portalName = match.portalName || title;
-        if (card.querySelector("[data-official-link]")) return;
+        const existingLink = card.querySelector("[data-official-link]");
+        if (existingLink) {
+          existingLink.href = match.officialPortal;
+          return;
+        }
 
         const footer = card.querySelector(".border-t");
         if (!footer) return;
@@ -1592,6 +1596,243 @@ document.addEventListener("DOMContentLoaded", () => {
       // Ignore pre-seed errors
     }
   }
+
+  // --- Live Current Location & Weather Details ---
+  const LOCATION_STORAGE_KEY = "village_friend_location_v1";
+  const WMO_LABELS = {
+    0: "Clear Sky",
+    1: "Mainly Clear",
+    2: "Partly Cloudy",
+    3: "Overcast",
+    45: "Foggy",
+    48: "Rime Fog",
+    51: "Light Drizzle",
+    53: "Moderate Drizzle",
+    61: "Light Rain",
+    63: "Moderate Rain",
+    65: "Heavy Rain",
+    80: "Rain Showers",
+    95: "Thunderstorm",
+  };
+
+  function renderLocationAndWeather(loc) {
+    state.locationInfo = loc;
+    const labelEl = document.getElementById("gsLocationLabel");
+    const weatherEl = document.getElementById("gsWeatherSummary");
+    const advTitleEl = document.getElementById("gsAdvisoryTitle");
+    const advSourceEl = document.getElementById("gsAdvisorySource");
+    const advTextEl = document.getElementById("gsAdvisoryText");
+    const forecastGrid = document.getElementById("gsForecastGrid");
+
+    const shortPlace = [loc.locality, loc.district || loc.city, loc.state].filter(Boolean).slice(0, 2).join(", ") || "Your Location";
+    if (labelEl) labelEl.textContent = shortPlace;
+    if (weatherEl) {
+      const tempText = loc.tempC !== undefined ? `${Math.round(loc.tempC)}°C` : "28°C";
+      const condText = loc.condition || "Clear Sky";
+      const extra = loc.humidity !== undefined ? ` • ${loc.humidity}% RH` : "";
+      weatherEl.textContent = `: ${tempText}, ${condText}${extra}`;
+    }
+
+    if (advTitleEl) advTitleEl.textContent = `Weather & Crop Advisory (${shortPlace})`;
+    if (advSourceEl) {
+      const coords = loc.lat && loc.lon ? `Lat ${Number(loc.lat).toFixed(3)}, Lon ${Number(loc.lon).toFixed(3)}` : "Local Weather";
+      advSourceEl.textContent = `${loc.source || "Open-Meteo Live"} • ${coords}`;
+    }
+    if (advTextEl && loc.advisory) advTextEl.textContent = loc.advisory;
+
+    if (forecastGrid && Array.isArray(loc.forecast) && loc.forecast.length) {
+      forecastGrid.innerHTML = loc.forecast
+        .map(
+          (f) => `
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+            <span class="text-xs font-bold text-slate-700 block">${escapeHtml(f.day)}</span>
+            <span class="text-xs font-black text-slate-900 block my-1">${escapeHtml(f.temp)}</span>
+            <span class="text-[10px] text-slate-500 block truncate">${escapeHtml(f.condition)}</span>
+          </div>`
+        )
+        .join("");
+    }
+  }
+
+  async function fetchWeatherForCoords(lat, lon) {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("Weather fetch failed");
+    const data = await res.json();
+    const cur = data.current || {};
+    const daily = data.daily || {};
+    const code = Number(cur.weather_code ?? 0);
+    const condition = WMO_LABELS[code] || "Partly Cloudy";
+    const isRainy = code >= 51;
+    const advisory = isRainy
+      ? `Rain/drizzle expected (${condition}). Pause pesticide spraying and ensure proper field drainage.`
+      : `Good field conditions (${condition}, Wind ${Math.round(cur.wind_speed_10m || 8)} km/h, Humidity ${cur.relative_humidity_2m ?? 55}%). Ideal for irrigation, sowing, or crop care.`;
+
+    const forecast = (daily.time || []).slice(0, 4).map((iso, idx) => {
+      const d = new Date(iso);
+      const dayLabel = idx === 0 ? "Today" : idx === 1 ? "Tomorrow" : d.toLocaleDateString("en-US", { weekday: "long" });
+      const maxT = Math.round(daily.temperature_2m_max?.[idx] ?? 28);
+      const minT = Math.round(daily.temperature_2m_min?.[idx] ?? 18);
+      const fCode = Number(daily.weather_code?.[idx] ?? 0);
+      return { day: dayLabel, temp: `${maxT}°C / ${minT}°C`, condition: WMO_LABELS[fCode] || "Clear" };
+    });
+
+    return {
+      tempC: cur.temperature_2m,
+      humidity: cur.relative_humidity_2m,
+      windKmh: cur.wind_speed_10m,
+      condition,
+      advisory,
+      forecast,
+    };
+  }
+
+  async function reverseGeocodeCoords(lat, lon) {
+    const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=en`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("Geocode failed");
+    const g = await res.json();
+    return {
+      locality: g.locality || g.city || "",
+      district: g.city || g.localityInfo?.administrative?.[2]?.name || "",
+      state: g.principalSubdivision || "",
+      country: g.countryName || "India",
+      postcode: g.postcode || "",
+    };
+  }
+
+  async function updateLocationFromCoords(lat, lon, sourceLabel = "GPS + Open-Meteo") {
+    const [geo, weather] = await Promise.all([
+      reverseGeocodeCoords(lat, lon).catch(() => ({ locality: "Current Location", state: "", country: "India" })),
+      fetchWeatherForCoords(lat, lon).catch(() => ({ tempC: 28, condition: "Clear Sky" })),
+    ]);
+    const loc = { lat, lon, source: sourceLabel, updatedAt: new Date().toISOString(), ...geo, ...weather };
+    try {
+      localStorage.setItem(LOCATION_STORAGE_KEY, JSON.stringify(loc));
+    } catch {
+      // Ignore storage error
+    }
+    renderLocationAndWeather(loc);
+    return loc;
+  }
+
+  async function detectCurrentLocation(showFeedback = false) {
+    if (showFeedback) showToast("Detecting your current location...");
+    if ("geolocation" in navigator) {
+      try {
+        const pos = await new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 7000, maximumAge: 300000 });
+        });
+        const loc = await updateLocationFromCoords(pos.coords.latitude, pos.coords.longitude, "Live GPS + Open-Meteo");
+        if (showFeedback) showToast(`Location updated: ${loc.locality || loc.district || "Detected"}`);
+        return loc;
+      } catch {
+        // Fall through to IP geolocation
+      }
+    }
+
+    try {
+      const ipRes = await fetch("https://get.geojs.io/v1/ip/geo.json");
+      if (ipRes.ok) {
+        const ip = await ipRes.json();
+        if (ip.latitude && ip.longitude) {
+          const weather = await fetchWeatherForCoords(ip.latitude, ip.longitude).catch(() => ({ tempC: 28, condition: "Clear Sky" }));
+          const loc = {
+            lat: Number(ip.latitude),
+            lon: Number(ip.longitude),
+            locality: ip.city || "",
+            district: ip.region || "",
+            state: ip.region || "",
+            country: ip.country || "India",
+            source: "Network IP + Open-Meteo",
+            updatedAt: new Date().toISOString(),
+            ...weather,
+          };
+          localStorage.setItem(LOCATION_STORAGE_KEY, JSON.stringify(loc));
+          renderLocationAndWeather(loc);
+          if (showFeedback) showToast(`Location detected: ${loc.locality || loc.state}`);
+          return loc;
+        }
+      }
+    } catch {
+      // Fall back to saved or default
+    }
+    if (showFeedback) showToast("Could not auto-detect GPS; you can set your location manually.");
+    return null;
+  }
+
+  function openLocationDetailsModal() {
+    const loc = state.locationInfo || {};
+    const body = openModal(
+      "My Current Location & Weather Details",
+      `
+        <div class="gs-card-item space-y-1 text-xs">
+          <div><strong>Place / Village / City:</strong> ${escapeHtml(loc.locality || "Not detected yet")}</div>
+          <div><strong>District / Region:</strong> ${escapeHtml(loc.district || "-")}</div>
+          <div><strong>State / Country:</strong> ${escapeHtml([loc.state, loc.country].filter(Boolean).join(", ") || "-")}</div>
+          ${loc.postcode ? `<div><strong>PIN Code:</strong> ${escapeHtml(loc.postcode)}</div>` : ""}
+          ${loc.lat && loc.lon ? `<div><strong>GPS Coordinates:</strong> ${Number(loc.lat).toFixed(4)}, ${Number(loc.lon).toFixed(4)}</div>` : ""}
+          <div><strong>Current Weather:</strong> ${loc.tempC !== undefined ? `${Math.round(loc.tempC)}°C, ${escapeHtml(loc.condition || "")}` : "-"} ${loc.humidity !== undefined ? `(Humidity: ${loc.humidity}%, Wind: ${Math.round(loc.windKmh || 0)} km/h)` : ""}</div>
+          <div><strong>Source:</strong> ${escapeHtml(loc.source || "Default")}</div>
+        </div>
+        <div class="flex gap-2 mb-3">
+          <button type="button" id="gsRefreshGpsBtn" class="gs-btn-primary">Detect My GPS Location</button>
+        </div>
+        <form id="gsManualLocationForm" class="gs-form">
+          <div class="gs-field">
+            <label class="gs-label">Or Enter Your Village / Town &amp; District</label>
+            <input name="locality" type="text" class="gs-input" required value="${escapeHtml(loc.locality || "")}" placeholder="e.g., Kakinada / Rampur">
+          </div>
+          <div class="gs-field">
+            <label class="gs-label">State</label>
+            <input name="state" type="text" class="gs-input" value="${escapeHtml(loc.state || "")}" placeholder="e.g., Andhra Pradesh">
+          </div>
+          <div class="gs-field">
+            <label class="gs-label">PIN Code (Optional)</label>
+            <input name="postcode" type="text" class="gs-input" value="${escapeHtml(loc.postcode || "")}" placeholder="e.g., 533001">
+          </div>
+          <button type="submit" class="gs-btn-secondary">Save Custom Location</button>
+        </form>
+      `
+    );
+
+    body.querySelector("#gsRefreshGpsBtn").addEventListener("click", async () => {
+      const updated = await detectCurrentLocation(true);
+      if (updated) openLocationDetailsModal();
+    });
+
+    body.querySelector("#gsManualLocationForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const updated = {
+        ...loc,
+        locality: String(fd.get("locality") || "").trim(),
+        district: "",
+        state: String(fd.get("state") || "").trim(),
+        postcode: String(fd.get("postcode") || "").trim(),
+        source: "Custom User Location",
+      };
+      try {
+        localStorage.setItem(LOCATION_STORAGE_KEY, JSON.stringify(updated));
+      } catch {
+        // Ignore storage error
+      }
+      renderLocationAndWeather(updated);
+      showToast(`Saved location: ${updated.locality}`);
+      closeModal();
+    });
+  }
+
+  document.getElementById("gsLocationBadge")?.addEventListener("click", openLocationDetailsModal);
+  document.getElementById("gsDetectLocationBtn")?.addEventListener("click", () => detectCurrentLocation(true));
+
+  try {
+    const savedLoc = localStorage.getItem(LOCATION_STORAGE_KEY);
+    if (savedLoc) renderLocationAndWeather(JSON.parse(savedLoc));
+  } catch {
+    // Ignore storage error
+  }
+  detectCurrentLocation(false);
 
   loadBackendData();
 });
