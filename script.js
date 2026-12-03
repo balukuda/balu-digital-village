@@ -637,6 +637,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .map(
           (r) => `
           <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2 shadow-xs">
+            ${r.image ? `<div class="relative h-32 w-full overflow-hidden rounded-xl bg-slate-100 mb-2"><img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.currentWorkSite)}" class="w-full h-full object-cover"></div>` : ""}
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">${escapeHtml(r.jobCardId)}</span>
               <span class="text-[11px] text-slate-500">${escapeHtml(r.financialYear)}</span>
@@ -682,6 +683,7 @@ document.addEventListener("DOMContentLoaded", () => {
             (p) => `
           <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
             <div class="space-y-2">
+              ${p.image ? `<div class="relative h-36 w-full overflow-hidden rounded-2xl bg-slate-100 mb-2"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover"></div>` : ""}
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">${escapeHtml(p.badge)}</span>
                 <span class="text-[11px] text-slate-500">Stock: <strong data-inline-stock="${escapeHtml(p.id)}">${p.stock}</strong></span>

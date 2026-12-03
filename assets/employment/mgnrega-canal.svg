@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.94"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#0284c7" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.10"/>
+  
+    <g filter="url(#shadow)">
+      <polygon points="110,120 220,120 250,275 80,275" fill="#86efac"/>
+      <polygon points="420,120 530,120 560,275 390,275" fill="#86efac"/>
+      <polygon points="220,120 420,120 390,275 250,275" fill="#0284c7"/>
+      <path d="M270 150 Q320 175 370 150 M265 195 Q320 220 375 195 M260 240 Q320 265 380 240" fill="none" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.94"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#ea580c" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.10"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="150" y="44" width="340" height="272" rx="18" fill="url(#cardGrad)" stroke="#fdba74" stroke-width="2"/>
+      <rect x="150" y="44" width="340" height="12" rx="6" fill="#ea580c"/>
+      <rect x="150" y="56" width="340" height="8" fill="#ffffff"/>
+      <rect x="150" y="64" width="340" height="8" fill="#16a34a"/>
+      <circle cx="320" cy="118" r="34" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+      <circle cx="320" cy="118" r="22" fill="#f59e0b"/>
+      <path d="M306 146 L296 184 L320 172 L344 184 L334 146 Z" fill="#d97706"/>
+      <rect x="195" y="198" width="250" height="14" rx="7" fill="#1e293b" opacity="0.82"/>
+      <rect x="220" y="222" width="200" height="10" rx="5" fill="#64748b" opacity="0.5"/>
+      <rect x="240" y="242" width="160" height="10" rx="5" fill="#64748b" opacity="0.45"/>
+      <rect x="185" y="272" width="120" height="22" rx="11" fill="#ffedd5"/>
+      <rect x="345" y="272" width="110" height="22" rx="11" fill="#dcfce7"/>
+    </g>
+  
+</svg>

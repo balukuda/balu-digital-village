@@ -9,8 +9,14 @@
       "officialPortal": "https://serviceonline.gov.in/",
       "portalName": "ServicePlus / e-District Portal",
       "description": "Official legal document testifying applicant's annual family income from all sources, essential for scholarships, fee waivers, and welfare subsidies.",
-      "documents": ["Aadhaar Card", "Self-Declaration Form", "Ration Card / Electricity Bill", "Salary Slip or Lekhpal Report"],
-      "eligibilityNotes": "Valid for 3 years from issue date; requires Tehsildar digital signature."
+      "documents": [
+        "Aadhaar Card",
+        "Self-Declaration Form",
+        "Ration Card / Electricity Bill",
+        "Salary Slip or Lekhpal Report"
+      ],
+      "eligibilityNotes": "Valid for 3 years from issue date; requires Tehsildar digital signature.",
+      "image": "./assets/services/income-certificate.svg"
     },
     {
       "id": "caste-certificate",
@@ -21,8 +27,14 @@
       "officialPortal": "https://www.india.gov.in/",
       "portalName": "National Portal of India",
       "description": "Proof of belonging to a recognized Scheduled Caste, Scheduled Tribe, Other Backward Class, or Economically Weaker Section for educational reservation and benefits.",
-      "documents": ["Aadhaar Card", "Ration Card", "Panchayat Secretary / Ward Report", "Passport Photo"],
-      "eligibilityNotes": "Verified through local Lekhpal & Gram Panchayat records."
+      "documents": [
+        "Aadhaar Card",
+        "Ration Card",
+        "Panchayat Secretary / Ward Report",
+        "Passport Photo"
+      ],
+      "eligibilityNotes": "Verified through local Lekhpal & Gram Panchayat records.",
+      "image": "./assets/services/caste-certificate.svg"
     },
     {
       "id": "domicile-certificate",
@@ -33,8 +45,13 @@
       "officialPortal": "https://edistrict.up.gov.in/",
       "portalName": "e-District Citizen Portal",
       "description": "Certifies permanent residence in the village/state, necessary for state government recruitment, residential quotas, and admission in rural colleges.",
-      "documents": ["Aadhaar Card", "Voter ID / Ration Card", "Gram Pradhan Residence Verification"],
-      "eligibilityNotes": "Requires minimum 3 years of residence proof in the Gram Panchayat."
+      "documents": [
+        "Aadhaar Card",
+        "Voter ID / Ration Card",
+        "Gram Pradhan Residence Verification"
+      ],
+      "eligibilityNotes": "Requires minimum 3 years of residence proof in the Gram Panchayat.",
+      "image": "./assets/services/domicile-certificate.svg"
     },
     {
       "id": "bhulekh-records",
@@ -45,8 +62,12 @@
       "officialPortal": "https://upbhulekh.gov.in/",
       "portalName": "Bhulekh Official Land Portal",
       "description": "Instantly view, verify, and download digitally signed certified RoR (Record of Rights), land ownership shares, and digitized village cadastral maps.",
-      "documents": ["Khasra / Gata Number or Khata Number", "Village Name"],
-      "eligibilityNotes": "Digitally signed Khatauni is legally valid for KCC bank loans and PM-Kisan verification."
+      "documents": [
+        "Khasra / Gata Number or Khata Number",
+        "Village Name"
+      ],
+      "eligibilityNotes": "Digitally signed Khatauni is legally valid for KCC bank loans and PM-Kisan verification.",
+      "image": "./assets/services/bhulekh-records.svg"
     },
     {
       "id": "esanjeevani-clinic",
@@ -57,8 +78,12 @@
       "officialPortal": "https://esanjeevani.mohfw.gov.in/",
       "portalName": "e-Sanjeevani National Telemedicine",
       "description": "Free video consultation with government MBBS doctors and medical specialists directly from your phone or village Health & Wellness Kendra.",
-      "documents": ["Patient Name & Mobile Number", "Aadhaar / ABHA Health ID (Optional)"],
-      "eligibilityNotes": "OPD hours: 9:00 AM - 4:00 PM daily with free e-Prescription for Jan Aushadhi Kendras."
+      "documents": [
+        "Patient Name & Mobile Number",
+        "Aadhaar / ABHA Health ID (Optional)"
+      ],
+      "eligibilityNotes": "OPD hours: 9:00 AM - 4:00 PM daily with free e-Prescription for Jan Aushadhi Kendras.",
+      "image": "./assets/services/esanjeevani-clinic.svg"
     },
     {
       "id": "utility-bill-payment",
@@ -69,8 +94,12 @@
       "officialPortal": "https://www.uppcl.org/",
       "portalName": "UPPCL / Bharat Connect Official",
       "description": "Pay rural electricity, solar microgrid, and panchayat water bills with 0% extra surcharge via UPI, RuPay, or Cash at CSC.",
-      "documents": ["Consumer Account / Meter Number", "Registered Mobile Number"],
-      "eligibilityNotes": "Instant digital receipt with 1% prompt payment rebate."
+      "documents": [
+        "Consumer Account / Meter Number",
+        "Registered Mobile Number"
+      ],
+      "eligibilityNotes": "Instant digital receipt with 1% prompt payment rebate.",
+      "image": "./assets/services/utility-bill-payment.svg"
     },
     {
       "id": "csc-kiosk-finder",
@@ -82,7 +111,8 @@
       "portalName": "CSC e-Governance Official Portal",
       "description": "Locate active VLE (Village Level Entrepreneur) kiosks, Pragya Kendras, and banking correspondents in your Gram Panchayat.",
       "documents": [],
-      "eligibilityNotes": "Walk-in citizen assistance for Aadhaar, banking, PAN, and certificates."
+      "eligibilityNotes": "Walk-in citizen assistance for Aadhaar, banking, PAN, and certificates.",
+      "image": "./assets/services/csc-kiosk-finder.svg"
     },
     {
       "id": "gram-jansunwai",
@@ -93,8 +123,13 @@
       "officialPortal": "https://pgportal.gov.in/",
       "portalName": "CPGRAMS / Jansunwai Portal",
       "description": "Submit complaints regarding broken handpumps, power outages, dirty drains, unbuilt toilets, or PDS ration irregularities directly to DM and Panchayat Secretary.",
-      "documents": ["Citizen Name & Mobile Number", "Ward / Location Details", "Issue Description"],
-      "eligibilityNotes": "Direct escalation to District Magistrate & Panchayat Secretary if unresolved in 7 days."
+      "documents": [
+        "Citizen Name & Mobile Number",
+        "Ward / Location Details",
+        "Issue Description"
+      ],
+      "eligibilityNotes": "Direct escalation to District Magistrate & Panchayat Secretary if unresolved in 7 days.",
+      "image": "./assets/services/gram-jansunwai.svg"
     },
     {
       "id": "aadhaar-uidai",
@@ -105,8 +140,13 @@
       "officialPortal": "https://myaadhaar.uidai.gov.in/",
       "portalName": "myAadhaar Official UIDAI Portal",
       "description": "Download digital e-Aadhaar PDF, check Aadhaar-bank DBT seeding status, update address, or order PVC Aadhaar card.",
-      "documents": ["12-Digit Aadhaar Number", "Registered Mobile Number (OTP)", "Address Proof (for updates)"],
-      "eligibilityNotes": "Essential for PM-Kisan, Ayushman Bharat, and MGNREGA DBT payments."
+      "documents": [
+        "12-Digit Aadhaar Number",
+        "Registered Mobile Number (OTP)",
+        "Address Proof (for updates)"
+      ],
+      "eligibilityNotes": "Essential for PM-Kisan, Ayushman Bharat, and MGNREGA DBT payments.",
+      "image": "./assets/services/aadhaar-uidai.svg"
     },
     {
       "id": "ration-card-nfsa",
@@ -117,8 +157,13 @@
       "officialPortal": "https://nfsa.gov.in/",
       "portalName": "NFSA Ration Card Official Portal",
       "description": "Check Ration Card beneficiary list, add/remove family members, track monthly PMGKAY free grain quota, and One Nation One Ration portability.",
-      "documents": ["Aadhaar Card of Family Members", "Head of Family Photo", "Residence Proof"],
-      "eligibilityNotes": "5kg free food grains per person per month under PMGKAY."
+      "documents": [
+        "Aadhaar Card of Family Members",
+        "Head of Family Photo",
+        "Residence Proof"
+      ],
+      "eligibilityNotes": "5kg free food grains per person per month under PMGKAY.",
+      "image": "./assets/services/ration-card-nfsa.svg"
     },
     {
       "id": "pm-fasal-bima",
@@ -129,8 +174,14 @@
       "officialPortal": "https://pmfby.gov.in/",
       "portalName": "PMFBY Official Crop Insurance Portal",
       "description": "Protect Kharif and Rabi crops against unseasonal rain, hailstorm, drought, and pests with government-subsidized crop insurance.",
-      "documents": ["Aadhaar Card", "Land Khasra-Khatauni", "Sowing Certificate", "Bank Passbook"],
-      "eligibilityNotes": "Maximum farmer premium is only 2% for Kharif and 1.5% for Rabi crops."
+      "documents": [
+        "Aadhaar Card",
+        "Land Khasra-Khatauni",
+        "Sowing Certificate",
+        "Bank Passbook"
+      ],
+      "eligibilityNotes": "Maximum farmer premium is only 2% for Kharif and 1.5% for Rabi crops.",
+      "image": "./assets/services/pm-fasal-bima.svg"
     },
     {
       "id": "digilocker-vault",
@@ -141,8 +192,11 @@
       "officialPortal": "https://www.digilocker.gov.in/",
       "portalName": "DigiLocker Official Portal",
       "description": "Access legally valid digital Aadhaar, PAN, Driving License, Ration Card, Income/Caste certificates, and school marksheets anytime on your phone.",
-      "documents": ["Aadhaar Number or Mobile Number"],
-      "eligibilityNotes": "Documents issued in DigiLocker are legally equivalent to originals under IT Act."
+      "documents": [
+        "Aadhaar Number or Mobile Number"
+      ],
+      "eligibilityNotes": "Documents issued in DigiLocker are legally equivalent to originals under IT Act.",
+      "image": "./assets/services/digilocker-vault.svg"
     },
     {
       "id": "enam-mandi",
@@ -153,8 +207,13 @@
       "officialPortal": "https://enam.gov.in/web/",
       "portalName": "e-NAM National Agriculture Market",
       "description": "Sell crops directly to buyers across 1,300+ APMC mandis with transparent e-bidding, quality assaying, and direct bank settlement.",
-      "documents": ["Aadhaar Card", "Bank Account & IFSC", "Mandi License / Farmer Passbook"],
-      "eligibilityNotes": "Get real-time APMC mandi prices and direct online DBT payments."
+      "documents": [
+        "Aadhaar Card",
+        "Bank Account & IFSC",
+        "Mandi License / Farmer Passbook"
+      ],
+      "eligibilityNotes": "Get real-time APMC mandi prices and direct online DBT payments.",
+      "image": "./assets/services/enam-mandi.svg"
     },
     {
       "id": "soil-health-card",
@@ -165,8 +224,13 @@
       "officialPortal": "https://soilhealth.dac.gov.in/",
       "portalName": "Soil Health Card Portal",
       "description": "Check NPK, pH, and micronutrient levels of your farm soil and receive crop-wise balanced fertilizer dosage recommendations.",
-      "documents": ["Aadhaar Card", "Land Khasra Number", "Soil Sample ID"],
-      "eligibilityNotes": "Helps reduce urea/fertilizer cost by 15-20% while boosting crop yield."
+      "documents": [
+        "Aadhaar Card",
+        "Land Khasra Number",
+        "Soil Sample ID"
+      ],
+      "eligibilityNotes": "Helps reduce urea/fertilizer cost by 15-20% while boosting crop yield.",
+      "image": "./assets/services/soil-health-card.svg"
     },
     {
       "id": "kcc-agri-loan",
@@ -177,8 +241,14 @@
       "officialPortal": "https://www.jansamarth.in/",
       "portalName": "JanSamarth National Credit Portal",
       "description": "Apply online for Kisan Credit Card (KCC), crop loans up to ₹3 Lakh at 4% interest, dairy loans, and fisheries working capital.",
-      "documents": ["Aadhaar & PAN Card", "Land Khatauni", "Passport Photo", "Bank Account"],
-      "eligibilityNotes": "Collateral-free KCC limit up to ₹1.60 Lakh for small & marginal farmers."
+      "documents": [
+        "Aadhaar & PAN Card",
+        "Land Khatauni",
+        "Passport Photo",
+        "Bank Account"
+      ],
+      "eligibilityNotes": "Collateral-free KCC limit up to ₹1.60 Lakh for small & marginal farmers.",
+      "image": "./assets/services/kcc-agri-loan.svg"
     },
     {
       "id": "agri-machinery-smam",
@@ -189,8 +259,14 @@
       "officialPortal": "https://agrimachinery.nic.in/",
       "portalName": "SMAM Agri Machinery Portal",
       "description": "Apply for 40-50% subsidy on tractors, rotavators, seed drills, laser land levelers, and Custom Hiring Center (CHC) farm equipment.",
-      "documents": ["Aadhaar Card", "Land Record (Khatauni)", "Bank Passbook", "Dealer Quotation"],
-      "eligibilityNotes": "50% subsidy for SC/ST, women, and small & marginal farmers."
+      "documents": [
+        "Aadhaar Card",
+        "Land Record (Khatauni)",
+        "Bank Passbook",
+        "Dealer Quotation"
+      ],
+      "eligibilityNotes": "50% subsidy for SC/ST, women, and small & marginal farmers.",
+      "image": "./assets/services/agri-machinery-smam.svg"
     }
   ],
   "kiosks": [
@@ -202,7 +278,12 @@
       "distance": "0.3 km",
       "timings": "09:00 AM - 06:30 PM (Mon - Sat)",
       "phone": "+91 98765 43210",
-      "services": ["Aadhaar Print & Update", "Income/Caste/Domicile", "PM-Kisan eKYC", "AePS Banking"]
+      "services": [
+        "Aadhaar Print & Update",
+        "Income/Caste/Domicile",
+        "PM-Kisan eKYC",
+        "AePS Banking"
+      ]
     },
     {
       "id": "CSC-CP-02",
@@ -212,7 +293,12 @@
       "distance": "0.8 km",
       "timings": "09:30 AM - 05:30 PM (Mon - Sat)",
       "phone": "+91 98112 34567",
-      "services": ["Ujjwala & Ration KYC", "Electricity Bill Payment", "Ayushman Card", "Telemedicine Support"]
+      "services": [
+        "Ujjwala & Ration KYC",
+        "Electricity Bill Payment",
+        "Ayushman Card",
+        "Telemedicine Support"
+      ]
     },
     {
       "id": "CSC-RP-03",
@@ -222,7 +308,12 @@
       "distance": "4.2 km",
       "timings": "08:30 AM - 07:00 PM (All Days)",
       "phone": "+91 97654 22110",
-      "services": ["Bhulekh Certified Copy", "Passport & PAN", "Mudra Loan Docs", "PM Vishwakarma Registration"]
+      "services": [
+        "Bhulekh Certified Copy",
+        "Passport & PAN",
+        "Mudra Loan Docs",
+        "PM Vishwakarma Registration"
+      ]
     },
     {
       "id": "CSC-BL-04",
@@ -232,7 +323,12 @@
       "distance": "1.5 km",
       "timings": "09:00 AM - 06:00 PM (Mon - Sat)",
       "phone": "+91 99110 88223",
-      "services": ["KCC Loan Print", "Soil Health Card", "Fasal Bima", "Pension Life Certificate"]
+      "services": [
+        "KCC Loan Print",
+        "Soil Health Card",
+        "Fasal Bima",
+        "Pension Life Certificate"
+      ]
     }
   ],
   "bhulekhRecords": [
@@ -286,9 +382,29 @@
     }
   ],
   "doctors": [
-    { "name": "Dr. Arvind Mishra (MBBS)", "specialty": "General Physician (MBBS)", "schedule": "09:30 AM - 01:30 PM", "languages": "Hindi, English" },
-    { "name": "Dr. Kavita Sharma (MD)", "specialty": "Maternal & Child Care", "schedule": "10:00 AM - 02:00 PM", "languages": "Hindi, English" },
-    { "name": "Dr. Rajesh Verma (MBBS)", "specialty": "Skin & Rural Dermatology", "schedule": "02:00 PM - 04:00 PM", "languages": "Hindi, English" },
-    { "name": "Dr. Neha Gupta (MD)", "specialty": "Diabetes & Blood Pressure", "schedule": "11:00 AM - 03:00 PM", "languages": "Hindi, English" }
+    {
+      "name": "Dr. Arvind Mishra (MBBS)",
+      "specialty": "General Physician (MBBS)",
+      "schedule": "09:30 AM - 01:30 PM",
+      "languages": "Hindi, English"
+    },
+    {
+      "name": "Dr. Kavita Sharma (MD)",
+      "specialty": "Maternal & Child Care",
+      "schedule": "10:00 AM - 02:00 PM",
+      "languages": "Hindi, English"
+    },
+    {
+      "name": "Dr. Rajesh Verma (MBBS)",
+      "specialty": "Skin & Rural Dermatology",
+      "schedule": "02:00 PM - 04:00 PM",
+      "languages": "Hindi, English"
+    },
+    {
+      "name": "Dr. Neha Gupta (MD)",
+      "specialty": "Diabetes & Blood Pressure",
+      "schedule": "11:00 AM - 03:00 PM",
+      "languages": "Hindi, English"
+    }
   ]
 }

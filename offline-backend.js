@@ -33,7 +33,8 @@
         "requiresLand": true,
         "maxIncome": 250000
       },
-      "bookmarked": true
+      "bookmarked": true,
+      "image": "./assets/schemes/pm-kisan.jpg"
     },
     {
       "id": "ayushman-bharat",
@@ -66,7 +67,8 @@
         "maxIncome": 250000,
         "bplPriority": true
       },
-      "bookmarked": true
+      "bookmarked": true,
+      "image": "./assets/schemes/ayushman-bharat.jpg"
     },
     {
       "id": "pmay-gramin",
@@ -98,7 +100,8 @@
         "maxIncome": 180000,
         "bplPriority": true
       },
-      "bookmarked": false
+      "bookmarked": false,
+      "image": "./assets/schemes/pmay-gramin.jpg"
     },
     {
       "id": "pm-vishwakarma",
@@ -125,7 +128,8 @@
         ],
         "minAge": 18
       },
-      "bookmarked": false
+      "bookmarked": false,
+      "image": "./assets/schemes/pm-vishwakarma.jpg"
     },
     {
       "id": "pm-surya-ghar",
@@ -157,7 +161,8 @@
           "business"
         ]
       },
-      "bookmarked": false
+      "bookmarked": false,
+      "image": "./assets/schemes/pm-surya-ghar.jpg"
     },
     {
       "id": "lakhpati-didi",
@@ -186,7 +191,8 @@
         ],
         "gender": "female"
       },
-      "bookmarked": false
+      "bookmarked": false,
+      "image": "./assets/schemes/lakhpati-didi.jpg"
     },
     {
       "id": "sukanya-samriddhi",
@@ -218,7 +224,8 @@
         ],
         "hasGirlChild": true
       },
-      "bookmarked": false
+      "bookmarked": false,
+      "image": "./assets/schemes/sukanya-samriddhi.jpg"
     },
     {
       "id": "pm-kusum",
@@ -246,7 +253,8 @@
         ],
         "requiresLand": true
       },
-      "bookmarked": false
+      "bookmarked": false,
+      "image": "./assets/schemes/pm-kusum.jpg"
     },
     {
       "id": "pmmy-mudra",
@@ -276,7 +284,8 @@
         ],
         "minAge": 18
       },
-      "bookmarked": false
+      "bookmarked": false,
+      "image": "./assets/schemes/pmmy-mudra.jpg"
     },
     {
       "id": "jal-jeevan-mission",
@@ -306,7 +315,8 @@
           "business"
         ]
       },
-      "bookmarked": false
+      "bookmarked": false,
+      "image": "./assets/schemes/jal-jeevan-mission.jpg"
     },
     {
       "id": "nsap-pension",
@@ -335,7 +345,8 @@
         "minAge": 60,
         "bplPriority": true
       },
-      "bookmarked": false
+      "bookmarked": false,
+      "image": "./assets/schemes/nsap-pension.jpg"
     },
     {
       "id": "pm-ujjwala",
@@ -364,7 +375,8 @@
         "gender": "female",
         "bplPriority": true
       },
-      "bookmarked": false
+      "bookmarked": false,
+      "image": "./assets/schemes/pm-ujjwala.svg"
     }
   ],
   "servicesData": {
@@ -384,7 +396,8 @@
           "Ration Card / Electricity Bill",
           "Salary Slip or Lekhpal Report"
         ],
-        "eligibilityNotes": "Valid for 3 years from issue date; requires Tehsildar digital signature."
+        "eligibilityNotes": "Valid for 3 years from issue date; requires Tehsildar digital signature.",
+        "image": "./assets/services/income-certificate.svg"
       },
       {
         "id": "caste-certificate",
@@ -401,7 +414,8 @@
           "Panchayat Secretary / Ward Report",
           "Passport Photo"
         ],
-        "eligibilityNotes": "Verified through local Lekhpal & Gram Panchayat records."
+        "eligibilityNotes": "Verified through local Lekhpal & Gram Panchayat records.",
+        "image": "./assets/services/caste-certificate.svg"
       },
       {
         "id": "domicile-certificate",
@@ -417,7 +431,8 @@
           "Voter ID / Ration Card",
           "Gram Pradhan Residence Verification"
         ],
-        "eligibilityNotes": "Requires minimum 3 years of residence proof in the Gram Panchayat."
+        "eligibilityNotes": "Requires minimum 3 years of residence proof in the Gram Panchayat.",
+        "image": "./assets/services/domicile-certificate.svg"
       },
       {
         "id": "bhulekh-records",
@@ -432,7 +447,8 @@
           "Khasra / Gata Number or Khata Number",
           "Village Name"
         ],
-        "eligibilityNotes": "Digitally signed Khatauni is legally valid for KCC bank loans and PM-Kisan verification."
+        "eligibilityNotes": "Digitally signed Khatauni is legally valid for KCC bank loans and PM-Kisan verification.",
+        "image": "./assets/services/bhulekh-records.svg"
       },
       {
         "id": "esanjeevani-clinic",
@@ -447,7 +463,8 @@
           "Patient Name & Mobile Number",
           "Aadhaar / ABHA Health ID (Optional)"
         ],
-        "eligibilityNotes": "OPD hours: 9:00 AM - 4:00 PM daily with free e-Prescription for Jan Aushadhi Kendras."
+        "eligibilityNotes": "OPD hours: 9:00 AM - 4:00 PM daily with free e-Prescription for Jan Aushadhi Kendras.",
+        "image": "./assets/services/esanjeevani-clinic.svg"
       },
       {
         "id": "utility-bill-payment",
@@ -462,7 +479,8 @@
           "Consumer Account / Meter Number",
           "Registered Mobile Number"
         ],
-        "eligibilityNotes": "Instant digital receipt with 1% prompt payment rebate."
+        "eligibilityNotes": "Instant digital receipt with 1% prompt payment rebate.",
+        "image": "./assets/services/utility-bill-payment.svg"
       },
       {
         "id": "csc-kiosk-finder",
@@ -474,7 +492,8 @@
         "portalName": "CSC e-Governance Official Portal",
         "description": "Locate active VLE (Village Level Entrepreneur) kiosks, Pragya Kendras, and banking correspondents in your Gram Panchayat.",
         "documents": [],
-        "eligibilityNotes": "Walk-in citizen assistance for Aadhaar, banking, PAN, and certificates."
+        "eligibilityNotes": "Walk-in citizen assistance for Aadhaar, banking, PAN, and certificates.",
+        "image": "./assets/services/csc-kiosk-finder.svg"
       },
       {
         "id": "gram-jansunwai",
@@ -490,7 +509,8 @@
           "Ward / Location Details",
           "Issue Description"
         ],
-        "eligibilityNotes": "Direct escalation to District Magistrate & Panchayat Secretary if unresolved in 7 days."
+        "eligibilityNotes": "Direct escalation to District Magistrate & Panchayat Secretary if unresolved in 7 days.",
+        "image": "./assets/services/gram-jansunwai.svg"
       },
       {
         "id": "aadhaar-uidai",
@@ -506,7 +526,8 @@
           "Registered Mobile Number (OTP)",
           "Address Proof (for updates)"
         ],
-        "eligibilityNotes": "Essential for PM-Kisan, Ayushman Bharat, and MGNREGA DBT payments."
+        "eligibilityNotes": "Essential for PM-Kisan, Ayushman Bharat, and MGNREGA DBT payments.",
+        "image": "./assets/services/aadhaar-uidai.svg"
       },
       {
         "id": "ration-card-nfsa",
@@ -522,7 +543,8 @@
           "Head of Family Photo",
           "Residence Proof"
         ],
-        "eligibilityNotes": "5kg free food grains per person per month under PMGKAY."
+        "eligibilityNotes": "5kg free food grains per person per month under PMGKAY.",
+        "image": "./assets/services/ration-card-nfsa.svg"
       },
       {
         "id": "pm-fasal-bima",
@@ -539,7 +561,8 @@
           "Sowing Certificate",
           "Bank Passbook"
         ],
-        "eligibilityNotes": "Maximum farmer premium is only 2% for Kharif and 1.5% for Rabi crops."
+        "eligibilityNotes": "Maximum farmer premium is only 2% for Kharif and 1.5% for Rabi crops.",
+        "image": "./assets/services/pm-fasal-bima.svg"
       },
       {
         "id": "digilocker-vault",
@@ -553,7 +576,8 @@
         "documents": [
           "Aadhaar Number or Mobile Number"
         ],
-        "eligibilityNotes": "Documents issued in DigiLocker are legally equivalent to originals under IT Act."
+        "eligibilityNotes": "Documents issued in DigiLocker are legally equivalent to originals under IT Act.",
+        "image": "./assets/services/digilocker-vault.svg"
       },
       {
         "id": "enam-mandi",
@@ -569,7 +593,8 @@
           "Bank Account & IFSC",
           "Mandi License / Farmer Passbook"
         ],
-        "eligibilityNotes": "Get real-time APMC mandi prices and direct online DBT payments."
+        "eligibilityNotes": "Get real-time APMC mandi prices and direct online DBT payments.",
+        "image": "./assets/services/enam-mandi.svg"
       },
       {
         "id": "soil-health-card",
@@ -585,7 +610,8 @@
           "Land Khasra Number",
           "Soil Sample ID"
         ],
-        "eligibilityNotes": "Helps reduce urea/fertilizer cost by 15-20% while boosting crop yield."
+        "eligibilityNotes": "Helps reduce urea/fertilizer cost by 15-20% while boosting crop yield.",
+        "image": "./assets/services/soil-health-card.svg"
       },
       {
         "id": "kcc-agri-loan",
@@ -602,7 +628,8 @@
           "Passport Photo",
           "Bank Account"
         ],
-        "eligibilityNotes": "Collateral-free KCC limit up to ₹1.60 Lakh for small & marginal farmers."
+        "eligibilityNotes": "Collateral-free KCC limit up to ₹1.60 Lakh for small & marginal farmers.",
+        "image": "./assets/services/kcc-agri-loan.svg"
       },
       {
         "id": "agri-machinery-smam",
@@ -619,7 +646,8 @@
           "Bank Passbook",
           "Dealer Quotation"
         ],
-        "eligibilityNotes": "50% subsidy for SC/ST, women, and small & marginal farmers."
+        "eligibilityNotes": "50% subsidy for SC/ST, women, and small & marginal farmers.",
+        "image": "./assets/services/agri-machinery-smam.svg"
       }
     ],
     "kiosks": [
@@ -1070,7 +1098,8 @@
         "openings": 3,
         "location": "Rampur Block (within 8 km)",
         "experience": "1+ Year tractor driving",
-        "description": "Operate 50HP tractors, rotavators, and seed-drills for Rabi sowing across Chandpur and Rampur clusters. Valid driving license required."
+        "description": "Operate 50HP tractors, rotavators, and seed-drills for Rabi sowing across Chandpur and Rampur clusters. Valid driving license required.",
+        "image": "./assets/employment/job-tractor-operator.svg"
       },
       {
         "id": "job-panchayat-deo",
@@ -1086,7 +1115,8 @@
         "openings": 1,
         "location": "Village Panchayat Bhawan",
         "experience": "Fresher / Basic Computer Knowledge",
-        "description": "Manage e-GramSwaraj portal entries, birth/death registers, Gram Sabha minutes, and citizen helpdesk at Chandpur Panchayat Bhawan."
+        "description": "Manage e-GramSwaraj portal entries, birth/death registers, Gram Sabha minutes, and citizen helpdesk at Chandpur Panchayat Bhawan.",
+        "image": "./assets/employment/job-panchayat-deo.svg"
       },
       {
         "id": "job-solar-tech",
@@ -1102,7 +1132,8 @@
         "openings": 4,
         "location": "District Rural Clusters",
         "experience": "6 Months or ITI / Surya Mitra certified",
-        "description": "Install and service rooftop solar systems under PM Surya Ghar and PM-KUSUM solar irrigation pumps across nearby villages."
+        "description": "Install and service rooftop solar systems under PM Surya Ghar and PM-KUSUM solar irrigation pumps across nearby villages.",
+        "image": "./assets/employment/job-solar-tech.svg"
       },
       {
         "id": "job-asha-mitra",
@@ -1118,7 +1149,8 @@
         "openings": 2,
         "location": "Local Gram Panchayat Sub-Center",
         "experience": "Resident of the same village preferred",
-        "description": "Coordinate maternal/child vaccination camps, Ayushman card registration, and e-Sanjeevani tele-consultation support for village families."
+        "description": "Coordinate maternal/child vaccination camps, Ayushman card registration, and e-Sanjeevani tele-consultation support for village families.",
+        "image": "./assets/employment/job-asha-mitra.svg"
       },
       {
         "id": "job-polyhouse-supervisor",
@@ -1134,7 +1166,8 @@
         "openings": 2,
         "location": "Village Border (4 km)",
         "experience": "Knowledge of drip irrigation & Dutch roses / colored capsicum",
-        "description": "Supervise drip fertigation schedules, humidity control, and grading/packing of greenhouse vegetables for city mandi dispatch."
+        "description": "Supervise drip fertigation schedules, humidity control, and grading/packing of greenhouse vegetables for city mandi dispatch.",
+        "image": "./assets/employment/job-polyhouse-supervisor.svg"
       },
       {
         "id": "job-pmay-mason",
@@ -1150,7 +1183,8 @@
         "openings": 6,
         "location": "Village Site",
         "experience": "2+ Years bricklaying, plastering & RCC roofing",
-        "description": "Construct disaster-resilient PMAY-G pucca houses in Chandpur Ward 2 and Ward 5 with weekly DBT wage settlement."
+        "description": "Construct disaster-resilient PMAY-G pucca houses in Chandpur Ward 2 and Ward 5 with weekly DBT wage settlement.",
+        "image": "./assets/employment/job-pmay-mason.svg"
       }
     ],
     "mgnregaRecords": [
@@ -1166,7 +1200,8 @@
         "pendingWages": 1422,
         "currentWorkSite": "Amrit Sarovar Pond Desilting & Bund Strengthening",
         "lastPaymentDate": "2026-11-12",
-        "bankStatus": "DBT Linked (Aadhaar Seeded - Gramin Bank)"
+        "bankStatus": "DBT Linked (Aadhaar Seeded - Gramin Bank)",
+        "image": "./assets/employment/mgnrega-amrit-sarovar.svg"
       },
       {
         "jobCardId": "UP-04-112-002",
@@ -1180,7 +1215,8 @@
         "pendingWages": 0,
         "currentWorkSite": "Panchayat Nursery & Roadside Plantation",
         "lastPaymentDate": "2026-11-18",
-        "bankStatus": "DBT Linked (Aadhaar Seeded - SBI)"
+        "bankStatus": "DBT Linked (Aadhaar Seeded - SBI)",
+        "image": "./assets/employment/mgnrega-plantation.svg"
       },
       {
         "jobCardId": "UP-04-112-003",
@@ -1194,7 +1230,8 @@
         "pendingWages": 948,
         "currentWorkSite": "Kharif Irrigation Canal Cleaning",
         "lastPaymentDate": "2026-11-08",
-        "bankStatus": "DBT Linked (Aadhaar Seeded - PNB)"
+        "bankStatus": "DBT Linked (Aadhaar Seeded - PNB)",
+        "image": "./assets/employment/mgnrega-canal.svg"
       }
     ],
     "shgProducts": [
@@ -1206,7 +1243,8 @@
         "unit": "1 Litre Bottle",
         "stock": 45,
         "category": "Farm & Food",
-        "badge": "100% Pure Wood-Pressed"
+        "badge": "100% Pure Wood-Pressed",
+        "image": "./assets/employment/shg-mustard-oil.svg"
       },
       {
         "id": "shg-wild-honey",
@@ -1216,7 +1254,8 @@
         "unit": "500g Glass Jar",
         "stock": 28,
         "category": "Farm & Food",
-        "badge": "GI Verified Quality"
+        "badge": "GI Verified Quality",
+        "image": "./assets/employment/shg-wild-honey.svg"
       },
       {
         "id": "shg-bamboo-basket",
@@ -1226,7 +1265,8 @@
         "unit": "Set of 2",
         "stock": 18,
         "category": "Handicrafts",
-        "badge": "Eco-Friendly Craft"
+        "badge": "Eco-Friendly Craft",
+        "image": "./assets/employment/shg-bamboo-basket.svg"
       },
       {
         "id": "shg-cotton-kurti",
@@ -1236,7 +1276,8 @@
         "unit": "1 Piece (M / L / XL)",
         "stock": 22,
         "category": "Apparel",
-        "badge": "SHG Tailoring"
+        "badge": "SHG Tailoring",
+        "image": "./assets/employment/shg-cotton-kurti.svg"
       },
       {
         "id": "shg-vermicompost",
@@ -1246,7 +1287,8 @@
         "unit": "10 kg Bag",
         "stock": 80,
         "category": "Agri Inputs",
-        "badge": "Zero Chemical"
+        "badge": "Zero Chemical",
+        "image": "./assets/employment/shg-vermicompost.svg"
       },
       {
         "id": "shg-terracotta-diyas",
@@ -1256,7 +1298,8 @@
         "unit": "Pack of 12",
         "stock": 60,
         "category": "Handicrafts",
-        "badge": "Local Artisan"
+        "badge": "Local Artisan",
+        "image": "./assets/employment/shg-terracotta-diyas.svg"
       }
     ]
   },

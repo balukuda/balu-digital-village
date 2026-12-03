@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#c7d2fe"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.94"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#4f46e5" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.10"/>
+  
+    <g filter="url(#shadow)">
+      <path d="M210 230 C165 230 140 195 152 155 C160 120 198 102 232 115 C252 72 315 62 355 92 C390 80 432 104 435 142 C472 150 488 188 465 218 C452 232 435 230 415 230 Z" fill="#ffffff" stroke="#818cf8" stroke-width="3"/>
+      <rect x="275" y="145" width="90" height="72" rx="14" fill="#4f46e5"/>
+      <path d="M294 145 V125 C294 108 346 108 346 125 V145" fill="none" stroke="#4f46e5" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="320" cy="180" r="9" fill="#ffffff"/>
+      <rect x="135" y="245" width="110" height="62" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+      <rect x="265" y="245" width="110" height="62" rx="10" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+      <rect x="395" y="245" width="110" height="62" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+    </g>
+  
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.94"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#ea580c" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.10"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="125" y="140" width="240" height="145" rx="8" fill="#fdba74" stroke="#c2410c" stroke-width="3"/>
+      <line x1="125" y1="175" x2="365" y2="175" stroke="#c2410c" stroke-width="2.5"/>
+      <line x1="125" y1="210" x2="365" y2="210" stroke="#c2410c" stroke-width="2.5"/>
+      <line x1="125" y1="245" x2="365" y2="245" stroke="#c2410c" stroke-width="2.5"/>
+      <polygon points="105,145 245,65 385,145" fill="#ea580c"/>
+      <path d="M425 225 C425 170 525 170 525 225 Z" fill="#facc15" stroke="#b45309" stroke-width="3"/>
+      <rect x="412" y="222" width="126" height="14" rx="7" fill="#eab308"/>
+    </g>
+  
+</svg>

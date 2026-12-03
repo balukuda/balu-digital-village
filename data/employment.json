@@ -14,7 +14,8 @@
       "openings": 3,
       "location": "Rampur Block (within 8 km)",
       "experience": "1+ Year tractor driving",
-      "description": "Operate 50HP tractors, rotavators, and seed-drills for Rabi sowing across Chandpur and Rampur clusters. Valid driving license required."
+      "description": "Operate 50HP tractors, rotavators, and seed-drills for Rabi sowing across Chandpur and Rampur clusters. Valid driving license required.",
+      "image": "./assets/employment/job-tractor-operator.svg"
     },
     {
       "id": "job-panchayat-deo",
@@ -30,7 +31,8 @@
       "openings": 1,
       "location": "Village Panchayat Bhawan",
       "experience": "Fresher / Basic Computer Knowledge",
-      "description": "Manage e-GramSwaraj portal entries, birth/death registers, Gram Sabha minutes, and citizen helpdesk at Chandpur Panchayat Bhawan."
+      "description": "Manage e-GramSwaraj portal entries, birth/death registers, Gram Sabha minutes, and citizen helpdesk at Chandpur Panchayat Bhawan.",
+      "image": "./assets/employment/job-panchayat-deo.svg"
     },
     {
       "id": "job-solar-tech",
@@ -46,7 +48,8 @@
       "openings": 4,
       "location": "District Rural Clusters",
       "experience": "6 Months or ITI / Surya Mitra certified",
-      "description": "Install and service rooftop solar systems under PM Surya Ghar and PM-KUSUM solar irrigation pumps across nearby villages."
+      "description": "Install and service rooftop solar systems under PM Surya Ghar and PM-KUSUM solar irrigation pumps across nearby villages.",
+      "image": "./assets/employment/job-solar-tech.svg"
     },
     {
       "id": "job-asha-mitra",
@@ -62,7 +65,8 @@
       "openings": 2,
       "location": "Local Gram Panchayat Sub-Center",
       "experience": "Resident of the same village preferred",
-      "description": "Coordinate maternal/child vaccination camps, Ayushman card registration, and e-Sanjeevani tele-consultation support for village families."
+      "description": "Coordinate maternal/child vaccination camps, Ayushman card registration, and e-Sanjeevani tele-consultation support for village families.",
+      "image": "./assets/employment/job-asha-mitra.svg"
     },
     {
       "id": "job-polyhouse-supervisor",
@@ -78,7 +82,8 @@
       "openings": 2,
       "location": "Village Border (4 km)",
       "experience": "Knowledge of drip irrigation & Dutch roses / colored capsicum",
-      "description": "Supervise drip fertigation schedules, humidity control, and grading/packing of greenhouse vegetables for city mandi dispatch."
+      "description": "Supervise drip fertigation schedules, humidity control, and grading/packing of greenhouse vegetables for city mandi dispatch.",
+      "image": "./assets/employment/job-polyhouse-supervisor.svg"
     },
     {
       "id": "job-pmay-mason",
@@ -94,7 +99,8 @@
       "openings": 6,
       "location": "Village Site",
       "experience": "2+ Years bricklaying, plastering & RCC roofing",
-      "description": "Construct disaster-resilient PMAY-G pucca houses in Chandpur Ward 2 and Ward 5 with weekly DBT wage settlement."
+      "description": "Construct disaster-resilient PMAY-G pucca houses in Chandpur Ward 2 and Ward 5 with weekly DBT wage settlement.",
+      "image": "./assets/employment/job-pmay-mason.svg"
     }
   ],
   "mgnregaRecords": [
@@ -110,7 +116,8 @@
       "pendingWages": 1422,
       "currentWorkSite": "Amrit Sarovar Pond Desilting & Bund Strengthening",
       "lastPaymentDate": "2026-11-12",
-      "bankStatus": "DBT Linked (Aadhaar Seeded - Gramin Bank)"
+      "bankStatus": "DBT Linked (Aadhaar Seeded - Gramin Bank)",
+      "image": "./assets/employment/mgnrega-amrit-sarovar.svg"
     },
     {
       "jobCardId": "UP-04-112-002",
@@ -124,7 +131,8 @@
       "pendingWages": 0,
       "currentWorkSite": "Panchayat Nursery & Roadside Plantation",
       "lastPaymentDate": "2026-11-18",
-      "bankStatus": "DBT Linked (Aadhaar Seeded - SBI)"
+      "bankStatus": "DBT Linked (Aadhaar Seeded - SBI)",
+      "image": "./assets/employment/mgnrega-plantation.svg"
     },
     {
       "jobCardId": "UP-04-112-003",
@@ -138,7 +146,8 @@
       "pendingWages": 948,
       "currentWorkSite": "Kharif Irrigation Canal Cleaning",
       "lastPaymentDate": "2026-11-08",
-      "bankStatus": "DBT Linked (Aadhaar Seeded - PNB)"
+      "bankStatus": "DBT Linked (Aadhaar Seeded - PNB)",
+      "image": "./assets/employment/mgnrega-canal.svg"
     }
   ],
   "shgProducts": [
@@ -150,7 +159,8 @@
       "unit": "1 Litre Bottle",
       "stock": 45,
       "category": "Farm & Food",
-      "badge": "100% Pure Wood-Pressed"
+      "badge": "100% Pure Wood-Pressed",
+      "image": "./assets/employment/shg-mustard-oil.svg"
     },
     {
       "id": "shg-wild-honey",
@@ -160,7 +170,8 @@
       "unit": "500g Glass Jar",
       "stock": 28,
       "category": "Farm & Food",
-      "badge": "GI Verified Quality"
+      "badge": "GI Verified Quality",
+      "image": "./assets/employment/shg-wild-honey.svg"
     },
     {
       "id": "shg-bamboo-basket",
@@ -170,7 +181,8 @@
       "unit": "Set of 2",
       "stock": 18,
       "category": "Handicrafts",
-      "badge": "Eco-Friendly Craft"
+      "badge": "Eco-Friendly Craft",
+      "image": "./assets/employment/shg-bamboo-basket.svg"
     },
     {
       "id": "shg-cotton-kurti",
@@ -180,7 +192,8 @@
       "unit": "1 Piece (M / L / XL)",
       "stock": 22,
       "category": "Apparel",
-      "badge": "SHG Tailoring"
+      "badge": "SHG Tailoring",
+      "image": "./assets/employment/shg-cotton-kurti.svg"
     },
     {
       "id": "shg-vermicompost",
@@ -190,7 +203,8 @@
       "unit": "10 kg Bag",
       "stock": 80,
       "category": "Agri Inputs",
-      "badge": "Zero Chemical"
+      "badge": "Zero Chemical",
+      "image": "./assets/employment/shg-vermicompost.svg"
     },
     {
       "id": "shg-terracotta-diyas",
@@ -200,7 +214,8 @@
       "unit": "Pack of 12",
       "stock": 60,
       "category": "Handicrafts",
-      "badge": "Local Artisan"
+      "badge": "Local Artisan",
+      "image": "./assets/employment/shg-terracotta-diyas.svg"
     }
   ]
 }

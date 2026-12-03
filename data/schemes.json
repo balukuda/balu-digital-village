@@ -3,219 +3,371 @@
     "id": "pm-kisan",
     "title": "PM-Kisan Samman Nidhi",
     "category": "Agriculture & Farmers",
-    "filterTags": ["Agriculture"],
+    "filterTags": [
+      "Agriculture"
+    ],
     "badge": "Most Popular",
     "badgeStyle": "bg-emerald-100 text-emerald-800 border-emerald-300",
     "financialBenefit": "₹6,000 / year (in 3 equal installments of ₹2,000)",
     "description": "Direct income support of ₹6,000 annually credited directly into bank accounts of all landholding farmer families.",
     "processingTime": "7 - 15 Days",
     "officialPortal": "https://pmkisan.gov.in/",
-    "documentsRequired": ["Aadhaar Card", "Land Ownership Papers (Khatauni)", "Bank Passbook (DBT Linked)", "Mobile Number"],
+    "documentsRequired": [
+      "Aadhaar Card",
+      "Land Ownership Papers (Khatauni)",
+      "Bank Passbook (DBT Linked)",
+      "Mobile Number"
+    ],
     "eligibility": {
-      "occupations": ["farmer"],
+      "occupations": [
+        "farmer"
+      ],
       "requiresLand": true,
       "maxIncome": 250000
     },
-    "bookmarked": true
+    "bookmarked": true,
+    "image": "./assets/schemes/pm-kisan.jpg"
   },
   {
     "id": "ayushman-bharat",
     "title": "Ayushman Bharat PM-JAY",
     "category": "Healthcare & Wellness",
-    "filterTags": ["Healthcare"],
+    "filterTags": [
+      "Healthcare"
+    ],
     "badge": "Health Security",
     "badgeStyle": "bg-rose-100 text-rose-800 border-rose-300",
     "financialBenefit": "₹5,00,000 / family / year free cashless hospitalization",
     "description": "World's largest government-funded healthcare assurance scheme giving up to ₹5 Lakh free secondary and tertiary care hospitalization.",
     "processingTime": "Instant / 24 Hours",
     "officialPortal": "https://beneficiary.nha.gov.in/",
-    "documentsRequired": ["Aadhaar Card", "Ration Card / Family ID", "SECC-2011 Verification"],
+    "documentsRequired": [
+      "Aadhaar Card",
+      "Ration Card / Family ID",
+      "SECC-2011 Verification"
+    ],
     "eligibility": {
-      "occupations": ["farmer", "laborer", "artisan", "woman", "youth", "senior", "business"],
+      "occupations": [
+        "farmer",
+        "laborer",
+        "artisan",
+        "woman",
+        "youth",
+        "senior",
+        "business"
+      ],
       "maxIncome": 250000,
       "bplPriority": true
     },
-    "bookmarked": true
+    "bookmarked": true,
+    "image": "./assets/schemes/ayushman-bharat.jpg"
   },
   {
     "id": "pmay-gramin",
     "title": "Pradhan Mantri Awas Yojana - Gramin",
     "category": "Housing & Infrastructure",
-    "filterTags": ["Housing"],
+    "filterTags": [
+      "Housing"
+    ],
     "badge": "Housing For All",
     "badgeStyle": "bg-blue-100 text-blue-800 border-blue-300",
     "financialBenefit": "₹1,20,000 (Plains) / ₹1,30,000 (Hilly states) + ₹12,000 toilet subsidy",
     "description": "Financial grant to build a safe, disaster-resilient pucca house with basic amenities like clean water, toilet, and electricity.",
     "processingTime": "30 - 45 Days",
     "officialPortal": "https://pmayg.dord.gov.in/",
-    "documentsRequired": ["Aadhaar Card", "MGNREGA Job Card", "Bank Account Details", "Swachh Bharat ID / Affidavit of Kutcha House"],
+    "documentsRequired": [
+      "Aadhaar Card",
+      "MGNREGA Job Card",
+      "Bank Account Details",
+      "Swachh Bharat ID / Affidavit of Kutcha House"
+    ],
     "eligibility": {
-      "occupations": ["farmer", "laborer", "artisan", "woman", "senior"],
+      "occupations": [
+        "farmer",
+        "laborer",
+        "artisan",
+        "woman",
+        "senior"
+      ],
       "maxIncome": 180000,
       "bplPriority": true
     },
-    "bookmarked": false
+    "bookmarked": false,
+    "image": "./assets/schemes/pmay-gramin.jpg"
   },
   {
     "id": "pm-vishwakarma",
     "title": "PM Vishwakarma Scheme",
     "category": "Artisans & Craftsmen",
-    "filterTags": ["Artisans (Vishwakarma)"],
+    "filterTags": [
+      "Artisans (Vishwakarma)"
+    ],
     "badge": "Artisan Grant",
     "badgeStyle": "bg-amber-100 text-amber-800 border-amber-300",
     "financialBenefit": "₹3,00,000 collateral-free loan at 5% + ₹15,000 toolkit grant + ₹500/day stipend",
     "description": "Holistic support for traditional rural artisans and craftsmen: skills training, toolkit incentive, cheap credit, and brand marketing.",
     "processingTime": "15 - 20 Days",
     "officialPortal": "https://pmvishwakarma.gov.in/",
-    "documentsRequired": ["Aadhaar Card", "Ration Card", "Bank Account Details", "Artisan Trade Declaration"],
+    "documentsRequired": [
+      "Aadhaar Card",
+      "Ration Card",
+      "Bank Account Details",
+      "Artisan Trade Declaration"
+    ],
     "eligibility": {
-      "occupations": ["artisan"],
+      "occupations": [
+        "artisan"
+      ],
       "minAge": 18
     },
-    "bookmarked": false
+    "bookmarked": false,
+    "image": "./assets/schemes/pm-vishwakarma.jpg"
   },
   {
     "id": "pm-surya-ghar",
     "title": "PM Surya Ghar: Muft Bijli Yojana",
     "category": "Energy & Utilities",
-    "filterTags": ["Solar & Electricity"],
+    "filterTags": [
+      "Solar & Electricity"
+    ],
     "badge": "Zero Bill Solar",
     "badgeStyle": "bg-yellow-100 text-yellow-800 border-yellow-300",
     "financialBenefit": "Up to ₹78,000 direct subsidy + 300 free units electricity per month",
     "description": "Install rooftop solar panels on your village home, eliminate electricity bills, and earn by selling excess power back to the grid.",
     "processingTime": "20 - 30 Days",
     "officialPortal": "https://pmsuryaghar.gov.in/",
-    "documentsRequired": ["Aadhaar Card", "Latest Electricity Bill", "Roof Ownership Proof", "Bank Passbook"],
+    "documentsRequired": [
+      "Aadhaar Card",
+      "Latest Electricity Bill",
+      "Roof Ownership Proof",
+      "Bank Passbook"
+    ],
     "eligibility": {
-      "occupations": ["farmer", "laborer", "artisan", "woman", "youth", "senior", "business"]
+      "occupations": [
+        "farmer",
+        "laborer",
+        "artisan",
+        "woman",
+        "youth",
+        "senior",
+        "business"
+      ]
     },
-    "bookmarked": false
+    "bookmarked": false,
+    "image": "./assets/schemes/pm-surya-ghar.jpg"
   },
   {
     "id": "lakhpati-didi",
     "title": "Lakhpati Didi Yojana (DAY-NRLM)",
     "category": "Women Empowerment",
-    "filterTags": ["Women & Child"],
+    "filterTags": [
+      "Women & Child"
+    ],
     "badge": "Women First",
     "badgeStyle": "bg-pink-100 text-pink-800 border-pink-300",
     "financialBenefit": "Interest-free business loans up to ₹5,00,000 + drone/agri tech training",
     "description": "Empowering rural Self Help Group (SHG) women to establish sustainable micro-enterprises and achieve an annual income of ₹1,00,000+.",
     "processingTime": "14 - 21 Days",
     "officialPortal": "https://lakhpatididi.gov.in/",
-    "documentsRequired": ["Aadhaar Card", "SHG Membership ID", "Bank Passbook", "Micro-Enterprise Plan"],
+    "documentsRequired": [
+      "Aadhaar Card",
+      "SHG Membership ID",
+      "Bank Passbook",
+      "Micro-Enterprise Plan"
+    ],
     "eligibility": {
-      "occupations": ["woman", "artisan", "business"],
+      "occupations": [
+        "woman",
+        "artisan",
+        "business"
+      ],
       "gender": "female"
     },
-    "bookmarked": false
+    "bookmarked": false,
+    "image": "./assets/schemes/lakhpati-didi.jpg"
   },
   {
     "id": "sukanya-samriddhi",
     "title": "Sukanya Samriddhi Yojana",
     "category": "Women & Child",
-    "filterTags": ["Women & Child"],
+    "filterTags": [
+      "Women & Child"
+    ],
     "badge": "Girl Child Secure",
     "badgeStyle": "bg-purple-100 text-purple-800 border-purple-300",
     "financialBenefit": "8.2% annual interest (tax-free) + lump-sum maturity corpus for daughter",
     "description": "Small savings scheme backed by Government of India specifically for the education and marriage expenses of girl children.",
     "processingTime": "1 - 3 Days",
     "officialPortal": "https://www.nsiindia.gov.in/",
-    "documentsRequired": ["Girl Child Birth Certificate", "Parent Aadhaar Card", "Parent PAN / Address Proof", "Passport Size Photos"],
+    "documentsRequired": [
+      "Girl Child Birth Certificate",
+      "Parent Aadhaar Card",
+      "Parent PAN / Address Proof",
+      "Passport Size Photos"
+    ],
     "eligibility": {
-      "occupations": ["farmer", "laborer", "artisan", "woman", "youth", "business"],
+      "occupations": [
+        "farmer",
+        "laborer",
+        "artisan",
+        "woman",
+        "youth",
+        "business"
+      ],
       "hasGirlChild": true
     },
-    "bookmarked": false
+    "bookmarked": false,
+    "image": "./assets/schemes/sukanya-samriddhi.jpg"
   },
   {
     "id": "pm-kusum",
     "title": "PM-KUSUM (Solar Agricultural Pumps)",
     "category": "Agriculture & Farmers",
-    "filterTags": ["Agriculture", "Solar & Electricity"],
+    "filterTags": [
+      "Agriculture",
+      "Solar & Electricity"
+    ],
     "badge": "Farmer Subsidy",
     "badgeStyle": "bg-emerald-100 text-emerald-800 border-emerald-300",
     "financialBenefit": "Up to 60% subsidy for solar water pump installation",
     "description": "Get standalone off-grid solar water pumps for irrigation at 60% government subsidy and replace costly diesel pumps.",
     "processingTime": "25 - 40 Days",
     "officialPortal": "https://pmkusum.mnre.gov.in/",
-    "documentsRequired": ["Aadhaar Card", "Land Khasra-Khatauni", "Bank Account Passbook", "Passport Photo"],
+    "documentsRequired": [
+      "Aadhaar Card",
+      "Land Khasra-Khatauni",
+      "Bank Account Passbook",
+      "Passport Photo"
+    ],
     "eligibility": {
-      "occupations": ["farmer"],
+      "occupations": [
+        "farmer"
+      ],
       "requiresLand": true
     },
-    "bookmarked": false
+    "bookmarked": false,
+    "image": "./assets/schemes/pm-kusum.jpg"
   },
   {
     "id": "pmmy-mudra",
     "title": "Pradhan Mantri Mudra Yojana (PMMY)",
     "category": "Livelihood & Business",
-    "filterTags": ["Artisans (Vishwakarma)"],
+    "filterTags": [
+      "Artisans (Vishwakarma)"
+    ],
     "badge": "Zero Collateral",
     "badgeStyle": "bg-indigo-100 text-indigo-800 border-indigo-300",
     "financialBenefit": "Collateral-free business loans up to ₹20 Lakh (Tarun Plus)",
     "description": "Affordable loans for rural micro-enterprises, dairy booths, grocery shops, repair units, and small transport vehicles without collateral.",
     "processingTime": "10 - 15 Days",
     "officialPortal": "https://www.mudra.org.in/",
-    "documentsRequired": ["Aadhaar & PAN Card", "Business Address Proof", "Quotation of Equipment", "Bank Statement (6 Months)"],
+    "documentsRequired": [
+      "Aadhaar & PAN Card",
+      "Business Address Proof",
+      "Quotation of Equipment",
+      "Bank Statement (6 Months)"
+    ],
     "eligibility": {
-      "occupations": ["artisan", "business", "youth", "woman"],
+      "occupations": [
+        "artisan",
+        "business",
+        "youth",
+        "woman"
+      ],
       "minAge": 18
     },
-    "bookmarked": false
+    "bookmarked": false,
+    "image": "./assets/schemes/pmmy-mudra.jpg"
   },
   {
     "id": "jal-jeevan-mission",
     "title": "Jal Jeevan Mission (Har Ghar Jal)",
     "category": "Water & Sanitation",
-    "filterTags": ["Housing"],
+    "filterTags": [
+      "Housing"
+    ],
     "badge": "Free Connection",
     "badgeStyle": "bg-cyan-100 text-cyan-800 border-cyan-300",
     "financialBenefit": "100% free potable tap water connection directly into rural household",
     "description": "Guaranteed 55 liters per capita per day of clean, tested drinking water via household tap connection to every rural home.",
     "processingTime": "7 - 14 Days",
     "officialPortal": "https://jaljeevanmission.gov.in/",
-    "documentsRequired": ["Aadhaar Card", "Household Address / Panchayat Verification"],
+    "documentsRequired": [
+      "Aadhaar Card",
+      "Household Address / Panchayat Verification"
+    ],
     "eligibility": {
-      "occupations": ["farmer", "laborer", "artisan", "woman", "youth", "senior", "business"]
+      "occupations": [
+        "farmer",
+        "laborer",
+        "artisan",
+        "woman",
+        "youth",
+        "senior",
+        "business"
+      ]
     },
-    "bookmarked": false
+    "bookmarked": false,
+    "image": "./assets/schemes/jal-jeevan-mission.jpg"
   },
   {
     "id": "nsap-pension",
     "title": "National Social Assistance Programme (NSAP)",
     "category": "Senior Citizens & Social Welfare",
-    "filterTags": ["Healthcare"],
+    "filterTags": [
+      "Healthcare"
+    ],
     "badge": "Monthly Pension",
     "badgeStyle": "bg-teal-100 text-teal-800 border-teal-300",
     "financialBenefit": "Monthly pension of ₹1,000 - ₹3,000 directly into beneficiary account",
     "description": "Direct financial support for elderly citizens (60+), widows, and persons with severe disabilities living below poverty threshold.",
     "processingTime": "20 - 30 Days",
     "officialPortal": "https://nsap.dord.gov.in/",
-    "documentsRequired": ["Aadhaar Card", "Age / Widow / Disability Certificate", "BPL Ration Card", "Bank Passbook"],
+    "documentsRequired": [
+      "Aadhaar Card",
+      "Age / Widow / Disability Certificate",
+      "BPL Ration Card",
+      "Bank Passbook"
+    ],
     "eligibility": {
-      "occupations": ["senior", "woman"],
+      "occupations": [
+        "senior",
+        "woman"
+      ],
       "minAge": 60,
       "bplPriority": true
     },
-    "bookmarked": false
+    "bookmarked": false,
+    "image": "./assets/schemes/nsap-pension.jpg"
   },
   {
     "id": "pm-ujjwala",
     "title": "Pradhan Mantri Ujjwala Yojana 2.0",
     "category": "Women & Energy",
-    "filterTags": ["Women & Child"],
+    "filterTags": [
+      "Women & Child"
+    ],
     "badge": "Smokefree Village",
     "badgeStyle": "bg-orange-100 text-orange-800 border-orange-300",
     "financialBenefit": "Free LPG connection + 1st cylinder filled free + free stove + ₹300 subsidy per refill",
     "description": "Smokefree kitchens: Free LPG gas connection, safety hose, regulator, gas stove, and first refill for rural women.",
     "processingTime": "3 - 7 Days",
     "officialPortal": "https://www.pmuy.gov.in/",
-    "documentsRequired": ["Woman Applicant Aadhaar Card", "Ration Card / Family Declaration", "Bank Account Passbook"],
+    "documentsRequired": [
+      "Woman Applicant Aadhaar Card",
+      "Ration Card / Family Declaration",
+      "Bank Account Passbook"
+    ],
     "eligibility": {
-      "occupations": ["woman", "laborer", "farmer"],
+      "occupations": [
+        "woman",
+        "laborer",
+        "farmer"
+      ],
       "gender": "female",
       "bplPriority": true
     },
-    "bookmarked": false
+    "bookmarked": false,
+    "image": "./assets/schemes/pm-ujjwala.svg"
   }
 ]

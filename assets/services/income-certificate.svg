@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.94"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#2563eb" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.10"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="155" y="42" width="330" height="276" rx="18" fill="url(#cardGrad)" stroke="#93c5fd" stroke-width="2"/>
+      <rect x="155" y="42" width="330" height="44" rx="18" fill="#1d4ed8"/>
+      <rect x="155" y="68" width="330" height="18" fill="#1d4ed8"/>
+      <circle cx="190" cy="64" r="12" fill="#facc15"/>
+      <rect x="214" y="57" width="160" height="14" rx="7" fill="#ffffff" opacity="0.9"/>
+      <rect x="182" y="108" width="150" height="12" rx="6" fill="#1e293b" opacity="0.8"/>
+      <rect x="182" y="132" width="210" height="9" rx="4.5" fill="#64748b" opacity="0.5"/>
+      <rect x="182" y="150" width="185" height="9" rx="4.5" fill="#64748b" opacity="0.5"/>
+      <rect x="182" y="176" width="165" height="58" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+      <text x="200" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#047857">₹ INCOME</text>
+      <circle cx="418" cy="212" r="42" fill="#fef3c7" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 4"/>
+      <circle cx="418" cy="212" r="30" fill="#f59e0b"/>
+      <path d="M405 212 l9 9 16 -18" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="182" y="262" width="110" height="10" rx="5" fill="#94a3b8" opacity="0.6"/>
+      <rect x="355" y="274" width="102" height="22" rx="11" fill="#dbeafe"/>
+    </g>
+  
+</svg>

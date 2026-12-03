@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1f4"/>
+      <stop offset="55%" stop-color="#ffe4ea"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="cyl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9f1239"/>
+      <stop offset="50%" stop-color="#e11d55"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="60%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Kitchen Counter -->
+  <rect x="0" y="325" width="800" height="125" fill="#e2e8f0"/>
+  <rect x="0" y="325" width="800" height="14" fill="#cbd5e1"/>
+  <!-- Window Sunlight -->
+  <rect x="490" y="45" width="230" height="180" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="5"/>
+  <line x1="605" y1="45" x2="605" y2="225" stroke="#fcd34d" stroke-width="4"/>
+  <line x1="490" y1="135" x2="720" y2="135" stroke="#fcd34d" stroke-width="4"/>
+  <!-- LPG Cylinder -->
+  <rect x="145" y="165" width="125" height="165" rx="34" fill="url(#cyl)"/>
+  <rect x="175" y="135" width="65" height="36" rx="10" fill="none" stroke="#881337" stroke-width="10"/>
+  <circle cx="207" cy="148" r="7" fill="#fbbf24"/>
+  <rect x="165" y="220" width="85" height="10" rx="5" fill="#fecdd8" opacity="0.7"/>
+  <!-- Gas Hose -->
+  <path d="M 218 148 Q 290 148 310 260 T 370 292" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+  <!-- Two-Burner Gas Stove -->
+  <rect x="355" y="275" width="335" height="52" rx="10" fill="#475569"/>
+  <rect x="365" y="280" width="315" height="16" rx="6" fill="#94a3b8"/>
+  <circle cx="435" cy="306" r="8" fill="#cbd5e1"/>
+  <circle cx="605" cy="306" r="8" fill="#cbd5e1"/>
+  <!-- Burners & Blue Flames -->
+  <rect x="405" y="264" width="65" height="12" rx="4" fill="#1e293b"/>
+  <rect x="570" y="264" width="65" height="12" rx="4" fill="#1e293b"/>
+  <path d="M 412 264 Q 422 238 437 264 Q 452 238 463 264 Z" fill="url(#flame)"/>
+  <path d="M 577 264 Q 587 238 602 264 Q 617 238 628 264 Z" fill="url(#flame)"/>
+  <!-- Clean Cooking Pot -->
+  <rect x="395" y="212" width="85" height="44" rx="10" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
+  <rect x="382" y="222" width="14" height="8" rx="3" fill="#475569"/>
+  <rect x="479" y="222" width="14" height="8" rx="3" fill="#475569"/>
+  <path d="M 418 196 Q 424 180 418 168" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 442 194 Q 448 178 442 166" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 462 198 Q 468 184 462 172" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+</svg>
