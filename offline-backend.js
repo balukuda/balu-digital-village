@@ -1,5 +1,5 @@
 /**
- * Village Friend - Browser Fallback Backend (localStorage)
+ * Digital Village - Browser Fallback Backend (localStorage)
  * Used automatically when index.html is opened via file:// or a static server (e.g., Live Server)
  * without node server.js running.
  */
@@ -376,7 +376,194 @@
         "bplPriority": true
       },
       "bookmarked": false,
-      "image": "./assets/schemes/pm-ujjwala.svg"
+      "image": "./assets/schemes/pm-ujjwala.jpg"
+    },
+    {
+      "id": "atal-pension",
+      "title": "Atal Pension Yojana (APY)",
+      "category": "Senior Citizen & Pension",
+      "filterTags": [
+        "Pension",
+        "Women"
+      ],
+      "badge": "Guaranteed Pension",
+      "badgeStyle": "bg-blue-100 text-blue-800 border-blue-300",
+      "financialBenefit": "₹1,000 - ₹5,000 / month guaranteed pension after age 60",
+      "description": "Government-backed pension scheme for unorganized sector workers aged 18–40 with lifelong monthly pension and spouse protection.",
+      "processingTime": "Instant Bank Enrollment",
+      "officialPortal": "https://www.npscra.nsdl.co.in/scheme-details.php",
+      "documentsRequired": [
+        "Aadhaar Card",
+        "Savings Bank Account",
+        "Mobile Number"
+      ],
+      "eligibility": {
+        "occupations": [
+          "farmer",
+          "laborer",
+          "artisan",
+          "woman",
+          "business"
+        ],
+        "maxIncome": 500000
+      },
+      "bookmarked": false,
+      "image": "./assets/schemes/atal-pension.jpg"
+    },
+    {
+      "id": "pm-matru-vandana",
+      "title": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+      "category": "Women & Child Welfare",
+      "filterTags": [
+        "Women",
+        "Healthcare"
+      ],
+      "badge": "Maternity Support",
+      "badgeStyle": "bg-pink-100 text-pink-800 border-pink-300",
+      "financialBenefit": "₹5,000 - ₹6,000 direct maternity cash support (DBT)",
+      "description": "Direct financial assistance for pregnant and lactating mothers for nutrition, safe institutional delivery, and child vaccination.",
+      "processingTime": "7 - 15 Days",
+      "officialPortal": "https://pmmvy.wcd.gov.in/",
+      "documentsRequired": [
+        "Aadhaar Card",
+        "MCP Mother-Child Card",
+        "Bank Account (DBT)"
+      ],
+      "eligibility": {
+        "occupations": [
+          "woman"
+        ],
+        "maxIncome": 500000
+      },
+      "bookmarked": false,
+      "image": "./assets/schemes/pm-matru-vandana.jpg"
+    },
+    {
+      "id": "pm-suraksha-bima",
+      "title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+      "category": "Social Security & Insurance",
+      "filterTags": [
+        "Pension",
+        "Healthcare"
+      ],
+      "badge": "₹20/yr Cover",
+      "badgeStyle": "bg-emerald-100 text-emerald-800 border-emerald-300",
+      "financialBenefit": "₹2,00,000 accidental death & disability insurance for ₹20 / year",
+      "description": "Ultra-low-cost accidental insurance scheme for all bank account holders aged 18–70 with auto-debit renewal.",
+      "processingTime": "Instant Coverage",
+      "officialPortal": "https://jansuraksha.gov.in/",
+      "documentsRequired": [
+        "Aadhaar Card",
+        "Bank Savings Account"
+      ],
+      "eligibility": {
+        "occupations": [
+          "farmer",
+          "laborer",
+          "artisan",
+          "woman",
+          "youth",
+          "business"
+        ],
+        "maxIncome": 500000
+      },
+      "bookmarked": false,
+      "image": "./assets/schemes/pm-suraksha-bima.jpg"
+    },
+    {
+      "id": "pm-jan-dhan",
+      "title": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+      "category": "Financial Inclusion & Banking",
+      "filterTags": [
+        "Business",
+        "Women"
+      ],
+      "badge": "Zero Balance A/C",
+      "badgeStyle": "bg-indigo-100 text-indigo-800 border-indigo-300",
+      "financialBenefit": "Zero-balance bank account + RuPay card + ₹10,000 overdraft",
+      "description": "Universal banking access for rural households with free RuPay debit card, ₹2 Lakh accident cover, and direct DBT subsidies.",
+      "processingTime": "1 - 3 Days",
+      "officialPortal": "https://pmjdy.gov.in/",
+      "documentsRequired": [
+        "Aadhaar Card",
+        "Passport Photo"
+      ],
+      "eligibility": {
+        "occupations": [
+          "farmer",
+          "laborer",
+          "artisan",
+          "woman",
+          "youth",
+          "senior",
+          "business"
+        ],
+        "maxIncome": 500000
+      },
+      "bookmarked": false,
+      "image": "./assets/schemes/pm-jan-dhan.jpg"
+    },
+    {
+      "id": "pm-svanidhi",
+      "title": "PM SVANidhi (Street Vendor Micro-Credit)",
+      "category": "Business & Self-Employment",
+      "filterTags": [
+        "Business",
+        "Artisans"
+      ],
+      "badge": "7% Interest Subsidy",
+      "badgeStyle": "bg-amber-100 text-amber-800 border-amber-300",
+      "financialBenefit": "Collateral-free working capital loan up to ₹50,000 (7% subsidy)",
+      "description": "Affordable working capital loans (₹10,000 to ₹50,000) for village haat & street vendors with digital cashback rewards.",
+      "processingTime": "7 - 10 Days",
+      "officialPortal": "https://pmsvanidhi.mohua.gov.in/",
+      "documentsRequired": [
+        "Aadhaar Card",
+        "Vending Certificate / LoR",
+        "Bank Account"
+      ],
+      "eligibility": {
+        "occupations": [
+          "artisan",
+          "business",
+          "woman"
+        ],
+        "maxIncome": 400000
+      },
+      "bookmarked": false,
+      "image": "./assets/schemes/pm-svanidhi.jpg"
+    },
+    {
+      "id": "pmgkay-anna",
+      "title": "PM Garib Kalyan Anna Yojana (PMGKAY)",
+      "category": "Food Security & Ration",
+      "filterTags": [
+        "Housing",
+        "Healthcare"
+      ],
+      "badge": "Free Ration",
+      "badgeStyle": "bg-emerald-100 text-emerald-800 border-emerald-300",
+      "financialBenefit": "5 kg free wheat/rice per person every month under NFSA",
+      "description": "Free monthly food grains distributed through Fair Price Shops (PDS) with One Nation One Ration Card portability.",
+      "processingTime": "Monthly PDS Distribution",
+      "officialPortal": "https://nfsa.gov.in/",
+      "documentsRequired": [
+        "Ration Card",
+        "Aadhaar eKYC"
+      ],
+      "eligibility": {
+        "occupations": [
+          "farmer",
+          "laborer",
+          "artisan",
+          "woman",
+          "senior"
+        ],
+        "maxIncome": 250000,
+        "bplPriority": true
+      },
+      "bookmarked": false,
+      "image": "./assets/schemes/pmgkay-anna.jpg"
     }
   ],
   "servicesData": {
@@ -856,7 +1043,7 @@
       "duration": "6 Lessons (2 hours)",
       "enrolledCount": 8920,
       "enrolledLabel": "8,920+ Farmers",
-      "image": "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=800&q=80",
+      "image": "./assets/courses/drip-irrigation.svg",
       "description": "Save up to 60% water, increase crop yield by 35%, and minimize weed growth using drip lines and fertigation. Step-by-step guidance on setting up subsidy-backed drip equipment.",
       "outcomes": [
         "Calculating water discharge for crops",
@@ -950,7 +1137,7 @@
       "duration": "10 Lessons + Mock Tests",
       "enrolledCount": 15800,
       "enrolledLabel": "15,800+ Students",
-      "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+      "image": "./assets/courses/navodaya-guide.svg",
       "description": "Complete preparation module for JNVST (Jawaharlal Navodaya Vidyalaya Selection Test). Mental ability tricks, arithmetic tests, language comprehension, and solved previous 5-year papers.",
       "outcomes": [
         "100% Free boarding, education, and sports at JNV",
@@ -997,7 +1184,7 @@
       "duration": "7 Lessons (2.5 hours)",
       "enrolledCount": 18400,
       "enrolledLabel": "18,400+ Women",
-      "image": "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80",
+      "image": "./assets/courses/rural-tailoring.svg",
       "description": "Specially designed for rural women and SHG members: Master garment cutting, sewing blouse/kurti styles, stitching school uniforms, and marketing finished clothes online.",
       "outcomes": [
         "Body measurement accuracy & paper draft cutting",
@@ -1044,7 +1231,7 @@
       "duration": "5 Lessons (1.5 hours)",
       "enrolledCount": 7400,
       "enrolledLabel": "7,400+ Farmers",
-      "image": "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=800&q=80",
+      "image": "./assets/courses/vermicomposting.svg",
       "description": "Convert crop residue and cow dung into high-value organic black gold (vermicompost). Learn production of Jeevamrit, Neemastra, and certification for organic farming export.",
       "outcomes": [
         "Selecting Eisenia fetida earthworm variety",
@@ -1076,6 +1263,144 @@
             "Eisenia fetida (Red Wiggler)",
             "Termite",
             "Silk moth"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "csc-vle-operator",
+      "title": "Digital Seva (CSC) & Computer Basics (CCC)",
+      "category": "Digital Literacy",
+      "officialPortal": "https://student.nielit.gov.in/",
+      "portalName": "NIELIT CCC / Digital Saksharta",
+      "rating": 4.9,
+      "duration": "6 Lessons (2.5 hours)",
+      "enrolledCount": 11200,
+      "enrolledLabel": "11,200+ Youth",
+      "image": "./assets/courses/csc-vle-operator.svg",
+      "description": "Learn MS Office, Hindi/English typing, e-District certificate filing, DigiLocker, and how to run a village Digital Seva Kendra (CSC).",
+      "outcomes": [
+        "Operating e-District, Aadhaar & DigiLocker portals",
+        "Creating resumes, spreadsheets, and citizen forms"
+      ],
+      "lessons": [
+        {
+          "title": "1. Computer Hardware, Windows & File Management",
+          "duration": "22 mins"
+        },
+        {
+          "title": "2. Internet Browser Safety & e-District Portals",
+          "duration": "28 mins"
+        },
+        {
+          "title": "3. Preparing PDFs, Photo Resizing & Online Uploads",
+          "duration": "25 mins"
+        },
+        {
+          "title": "4. NIELIT CCC Exam Practice & Mock Test",
+          "duration": "30 mins"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which document locker lets citizens store legally valid digital certificates?",
+          "options": [
+            "DigiLocker",
+            "Calculator",
+            "Paint"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "dairy-pashu-sakhi",
+      "title": "Modern Dairy Farming & Pashu Sakhi Training",
+      "category": "Smart Agriculture",
+      "officialPortal": "https://dahd.nic.in/",
+      "portalName": "Department of Animal Husbandry & Dairying",
+      "rating": 4.8,
+      "duration": "5 Lessons (1.8 hours)",
+      "enrolledCount": 9650,
+      "enrolledLabel": "9,650+ Farmers",
+      "image": "./assets/courses/dairy-pashu-sakhi.svg",
+      "description": "Master clean milk production, balanced cattle feed (TMR), FMD vaccination schedules, and dairy cooperative society management.",
+      "outcomes": [
+        "Balanced green-fodder & mineral mixture ration",
+        "Preventing mastitis & timely livestock vaccination"
+      ],
+      "lessons": [
+        {
+          "title": "1. High-Yield Cattle Care & Clean Shed Design",
+          "duration": "20 mins"
+        },
+        {
+          "title": "2. Green Fodder, Silage & Mineral Mix Ration",
+          "duration": "24 mins"
+        },
+        {
+          "title": "3. Livestock Vaccination & First-Aid Basics",
+          "duration": "22 mins"
+        },
+        {
+          "title": "4. KCC Dairy Loan & Cooperative Milk Collection",
+          "duration": "20 mins"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Which credit card scheme also covers working capital for dairy farmers?",
+          "options": [
+            "Kisan Credit Card (KCC)",
+            "FASTag",
+            "Passport Seva"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "drone-kisan-pilot",
+      "title": "Agri Drone Spraying & Kisan Drone Pilot",
+      "category": "Vocational Skills",
+      "officialPortal": "https://www.skillindiadigital.gov.in/",
+      "portalName": "Skill India / Namo Drone Didi",
+      "rating": 5,
+      "duration": "6 Lessons (2.2 hours)",
+      "enrolledCount": 4850,
+      "enrolledLabel": "4,850+ Youth",
+      "image": "./assets/courses/drone-kisan-pilot.svg",
+      "description": "Train to fly DGCA-certified agricultural drones for nano-urea & pesticide spraying, battery safety, and earning per-acre service fees.",
+      "outcomes": [
+        "Pre-flight calibration & DGCA Green Zone rules",
+        "Spraying 1 acre in 8 minutes with 70% water savings"
+      ],
+      "lessons": [
+        {
+          "title": "1. Agri Drone Components & LiPo Battery Safety",
+          "duration": "22 mins"
+        },
+        {
+          "title": "2. Flight Controller Calibration & Wind Limits",
+          "duration": "25 mins"
+        },
+        {
+          "title": "3. Nano-Urea & Bio-Pesticide Nozzle Calibration",
+          "duration": "24 mins"
+        },
+        {
+          "title": "4. Namo Drone Didi & SMAM Subsidy Process",
+          "duration": "20 mins"
+        }
+      ],
+      "quiz": [
+        {
+          "q": "How much time does an agricultural drone typically take to spray 1 acre of crop?",
+          "options": [
+            "About 7 - 10 minutes",
+            "6 hours",
+            "2 days"
           ],
           "answer": 0
         }
@@ -1185,6 +1510,57 @@
         "experience": "2+ Years bricklaying, plastering & RCC roofing",
         "description": "Construct disaster-resilient PMAY-G pucca houses in Chandpur Ward 2 and Ward 5 with weekly DBT wage settlement.",
         "image": "./assets/employment/job-pmay-mason.svg"
+      },
+      {
+        "id": "job-drone-pilot",
+        "title": "Namo Drone Didi & Agri Drone Pilot",
+        "employer": "Kisan Sakhi FPO & Drone Hub",
+        "officialPortal": "https://www.skillindiadigital.gov.in/",
+        "portalName": "Skill India Digital Hub",
+        "badge": "Women Preferred",
+        "postedAgo": "Today",
+        "compensation": "₹15,000 - ₹20,000 / month + Per-Acre Bonus",
+        "type": "Monthly Salaried",
+        "womenPriority": true,
+        "openings": 2,
+        "location": "Chandpur & Rampur Block",
+        "experience": "DGCA Drone Pilot / SHG Woman Preferred",
+        "description": "Operate agricultural spraying drones for nano-urea and crop protection across village farms with per-acre service incentives.",
+        "image": "./assets/employment/job-drone-pilot.svg"
+      },
+      {
+        "id": "job-dairy-paravet",
+        "title": "Dairy Milk Collection & Pashu Sakhi",
+        "employer": "Amrit Gramin Dugdh Utpadak Samiti",
+        "officialPortal": "https://dahd.nic.in/",
+        "portalName": "National Livestock Mission",
+        "badge": "Women Preferred",
+        "postedAgo": "1 day ago",
+        "compensation": "₹10,500 / month + Milk Testing Incentive",
+        "type": "Monthly Salaried",
+        "womenPriority": true,
+        "openings": 3,
+        "location": "Village Dairy Booth (Ward 1-5)",
+        "experience": "Basic cattle care & digital lactometer entry",
+        "description": "Manage morning/evening milk fat testing, digital farmer payout slips, and basic livestock vaccination coordination.",
+        "image": "./assets/employment/job-dairy-paravet.svg"
+      },
+      {
+        "id": "job-fpo-warehouse",
+        "title": "Rural Godown & Grain Grading Assistant",
+        "employer": "Gramin Kisan Mandi & Warehouse FPO",
+        "officialPortal": "https://enam.gov.in/web/",
+        "portalName": "e-NAM National Agriculture Market",
+        "badge": "Immediate Joining",
+        "postedAgo": "2 days ago",
+        "compensation": "₹650 / day + Overtime",
+        "type": "Daily Wage",
+        "womenPriority": false,
+        "openings": 5,
+        "location": "Mandi Road Cold Storage (2 km)",
+        "experience": "Weighing, moisture check & e-NAM packing",
+        "description": "Handle digital weighing, moisture assaying, and sack tagging for wheat, mustard, and potato lots at the FPO warehouse.",
+        "image": "./assets/employment/job-fpo-warehouse.svg"
       }
     ],
     "mgnregaRecords": [
@@ -1201,7 +1577,9 @@
         "currentWorkSite": "Amrit Sarovar Pond Desilting & Bund Strengthening",
         "lastPaymentDate": "2026-11-12",
         "bankStatus": "DBT Linked (Aadhaar Seeded - Gramin Bank)",
-        "image": "./assets/employment/mgnrega-amrit-sarovar.svg"
+        "image": "./assets/employment/mgnrega-amrit-sarovar.svg",
+        "officialPortal": "https://nrega.nic.in/",
+        "portalName": "MGNREGA Official Portal"
       },
       {
         "jobCardId": "UP-04-112-002",
@@ -1216,7 +1594,9 @@
         "currentWorkSite": "Panchayat Nursery & Roadside Plantation",
         "lastPaymentDate": "2026-11-18",
         "bankStatus": "DBT Linked (Aadhaar Seeded - SBI)",
-        "image": "./assets/employment/mgnrega-plantation.svg"
+        "image": "./assets/employment/mgnrega-plantation.svg",
+        "officialPortal": "https://nrega.nic.in/",
+        "portalName": "MGNREGA Official Portal"
       },
       {
         "jobCardId": "UP-04-112-003",
@@ -1231,7 +1611,9 @@
         "currentWorkSite": "Kharif Irrigation Canal Cleaning",
         "lastPaymentDate": "2026-11-08",
         "bankStatus": "DBT Linked (Aadhaar Seeded - PNB)",
-        "image": "./assets/employment/mgnrega-canal.svg"
+        "image": "./assets/employment/mgnrega-canal.svg",
+        "officialPortal": "https://nrega.nic.in/",
+        "portalName": "MGNREGA Official Portal"
       }
     ],
     "shgProducts": [
@@ -1244,7 +1626,9 @@
         "stock": 45,
         "category": "Farm & Food",
         "badge": "100% Pure Wood-Pressed",
-        "image": "./assets/employment/shg-mustard-oil.svg"
+        "image": "./assets/employment/shg-mustard-oil.svg",
+        "officialPortal": "https://www.esaras.in/",
+        "portalName": "e-Saras DAY-NRLM Official"
       },
       {
         "id": "shg-wild-honey",
@@ -1255,7 +1639,9 @@
         "stock": 28,
         "category": "Farm & Food",
         "badge": "GI Verified Quality",
-        "image": "./assets/employment/shg-wild-honey.svg"
+        "image": "./assets/employment/shg-wild-honey.svg",
+        "officialPortal": "https://www.esaras.in/",
+        "portalName": "e-Saras DAY-NRLM Official"
       },
       {
         "id": "shg-bamboo-basket",
@@ -1266,7 +1652,9 @@
         "stock": 18,
         "category": "Handicrafts",
         "badge": "Eco-Friendly Craft",
-        "image": "./assets/employment/shg-bamboo-basket.svg"
+        "image": "./assets/employment/shg-bamboo-basket.svg",
+        "officialPortal": "https://www.esaras.in/",
+        "portalName": "e-Saras DAY-NRLM Official"
       },
       {
         "id": "shg-cotton-kurti",
@@ -1277,7 +1665,9 @@
         "stock": 22,
         "category": "Apparel",
         "badge": "SHG Tailoring",
-        "image": "./assets/employment/shg-cotton-kurti.svg"
+        "image": "./assets/employment/shg-cotton-kurti.svg",
+        "officialPortal": "https://www.kviconline.gov.in/",
+        "portalName": "KVIC Khadi India Official"
       },
       {
         "id": "shg-vermicompost",
@@ -1288,7 +1678,9 @@
         "stock": 80,
         "category": "Agri Inputs",
         "badge": "Zero Chemical",
-        "image": "./assets/employment/shg-vermicompost.svg"
+        "image": "./assets/employment/shg-vermicompost.svg",
+        "officialPortal": "https://www.jaivikkheti.in/",
+        "portalName": "Jaivik Kheti Official Portal"
       },
       {
         "id": "shg-terracotta-diyas",
@@ -1299,7 +1691,9 @@
         "stock": 60,
         "category": "Handicrafts",
         "badge": "Local Artisan",
-        "image": "./assets/employment/shg-terracotta-diyas.svg"
+        "image": "./assets/employment/shg-terracotta-diyas.svg",
+        "officialPortal": "https://pmvishwakarma.gov.in/",
+        "portalName": "PM Vishwakarma Artisan Portal"
       }
     ]
   },
@@ -1475,6 +1869,203 @@
         "label": "Electricity Fault",
         "number": "1912",
         "desc": "Rural Transformer & Line Fault"
+      }
+    ],
+    "farmerFoodPrices": [
+      {
+        "id": "ff-wheat",
+        "item": "Wheat (गेहूं - Sharbati)",
+        "category": "Grains & Pulses",
+        "mandi": "Karnal APMC",
+        "unit": "per kg",
+        "livePrice": 25,
+        "change": "+₹1/kg",
+        "positive": true,
+        "note": "₹2,480/Qtl • MSP ₹2,275",
+        "officialPortal": "https://enam.gov.in/web/",
+        "image": "./assets/food/ff-wheat.svg"
+      },
+      {
+        "id": "ff-rice",
+        "item": "Basmati Rice (बासमती चावल)",
+        "category": "Grains & Pulses",
+        "mandi": "Taraori APMC",
+        "unit": "per kg",
+        "livePrice": 72,
+        "change": "+₹4/kg",
+        "positive": true,
+        "note": "1121 Grade-A",
+        "officialPortal": "https://enam.gov.in/web/",
+        "image": "./assets/food/ff-rice.svg"
+      },
+      {
+        "id": "ff-toor",
+        "item": "Toor / Arhar Dal (अरहर दाल)",
+        "category": "Grains & Pulses",
+        "mandi": "Indore Mandi",
+        "unit": "per kg",
+        "livePrice": 138,
+        "change": "+₹5/kg",
+        "positive": true,
+        "note": "MSP ₹7,550/Qtl",
+        "officialPortal": "https://agmarknet.gov.in/",
+        "image": "./assets/food/ff-toor.svg"
+      },
+      {
+        "id": "ff-tomato",
+        "item": "Fresh Tomato (टमाटर)",
+        "category": "Vegetables & Fruits",
+        "mandi": "Nashik Mandi",
+        "unit": "per kg",
+        "livePrice": 24,
+        "change": "-₹4/kg",
+        "positive": false,
+        "note": "Hybrid Red Farm Fresh",
+        "officialPortal": "https://agmarknet.gov.in/",
+        "image": "./assets/food/ff-tomato.svg"
+      },
+      {
+        "id": "ff-onion",
+        "item": "Red Onion (प्याज)",
+        "category": "Vegetables & Fruits",
+        "mandi": "Lasalgaon APMC",
+        "unit": "per kg",
+        "livePrice": 32,
+        "change": "+₹3/kg",
+        "positive": true,
+        "note": "Medium Dry Grade",
+        "officialPortal": "https://agmarknet.gov.in/",
+        "image": "./assets/food/ff-onion.svg"
+      },
+      {
+        "id": "ff-potato",
+        "item": "Potato (आलू - Chipsona)",
+        "category": "Vegetables & Fruits",
+        "mandi": "Agra Mandi",
+        "unit": "per kg",
+        "livePrice": 18,
+        "change": "+₹1/kg",
+        "positive": true,
+        "note": "Fresh Cold-Store Stock",
+        "officialPortal": "https://agmarknet.gov.in/",
+        "image": "./assets/food/ff-potato.svg"
+      },
+      {
+        "id": "ff-chilli",
+        "item": "Green Chilli (हरी मिर्च)",
+        "category": "Vegetables & Fruits",
+        "mandi": "Chandpur Haat",
+        "unit": "per kg",
+        "livePrice": 45,
+        "change": "-₹5/kg",
+        "positive": false,
+        "note": "Daily Morning Harvest",
+        "officialPortal": "https://enam.gov.in/web/",
+        "image": "./assets/food/ff-chilli.svg"
+      },
+      {
+        "id": "ff-milk",
+        "item": "Fresh Buffalo Milk (भैंस का दूध)",
+        "category": "Dairy & Farm Produce",
+        "mandi": "Village Dairy Booth",
+        "unit": "per Litre",
+        "livePrice": 64,
+        "change": "+₹2/L",
+        "positive": true,
+        "note": "6.5%+ Fat Tested",
+        "officialPortal": "https://dahd.nic.in/",
+        "image": "./assets/food/ff-milk.svg"
+      },
+      {
+        "id": "ff-ghee",
+        "item": "Pure Desi Cow Ghee (देसी घी)",
+        "category": "Dairy & Farm Produce",
+        "mandi": "SHG Dairy Kendra",
+        "unit": "per kg",
+        "livePrice": 620,
+        "change": "+₹15/kg",
+        "positive": true,
+        "note": "Bilona Traditional",
+        "officialPortal": "https://www.esaras.in/",
+        "image": "./assets/food/ff-ghee.svg"
+      },
+      {
+        "id": "ff-oil",
+        "item": "Kachi Ghani Mustard Oil (सरसों तेल)",
+        "category": "Dairy & Farm Produce",
+        "mandi": "Alwar Mandi",
+        "unit": "per Litre",
+        "livePrice": 155,
+        "change": "-₹5/L",
+        "positive": false,
+        "note": "Cold-Pressed Pure",
+        "officialPortal": "https://enam.gov.in/web/",
+        "image": "./assets/food/ff-oil.svg"
+      },
+      {
+        "id": "ff-jaggery",
+        "item": "Organic Jaggery / Gud (गुड़)",
+        "category": "Dairy & Farm Produce",
+        "mandi": "Muzaffarnagar Mandi",
+        "unit": "per kg",
+        "livePrice": 48,
+        "change": "+₹2/kg",
+        "positive": true,
+        "note": "Chemical-Free Cane Gud",
+        "officialPortal": "https://enam.gov.in/web/",
+        "image": "./assets/food/ff-jaggery.svg"
+      },
+      {
+        "id": "ff-banana",
+        "item": "Fresh Banana (केला - Robusta)",
+        "category": "Vegetables & Fruits",
+        "mandi": "Bhusawal Fruit Mandi",
+        "unit": "per Dozen",
+        "livePrice": 40,
+        "change": "+₹3/doz",
+        "positive": true,
+        "note": "Farm Gate Harvest",
+        "officialPortal": "https://agmarknet.gov.in/",
+        "image": "./assets/food/ff-banana.svg"
+      },
+      {
+        "id": "ff-apple",
+        "item": "Fresh Apple (सेब - Himachal)",
+        "category": "Vegetables & Fruits",
+        "mandi": "Azadpur Fruit Mandi",
+        "unit": "per kg",
+        "livePrice": 110,
+        "change": "-₹8/kg",
+        "positive": false,
+        "note": "A-Grade Orchard Box",
+        "officialPortal": "https://agmarknet.gov.in/",
+        "image": "./assets/food/ff-apple.svg"
+      },
+      {
+        "id": "ff-curd",
+        "item": "Farm Fresh Curd / Dahi (दही)",
+        "category": "Dairy & Farm Produce",
+        "mandi": "Village Dairy Booth",
+        "unit": "per kg",
+        "livePrice": 75,
+        "change": "+₹3/kg",
+        "positive": true,
+        "note": "Pure Matka Curd",
+        "officialPortal": "https://dahd.nic.in/",
+        "image": "./assets/food/ff-curd.svg"
+      },
+      {
+        "id": "ff-honey",
+        "item": "Raw Forest Honey (शहद)",
+        "category": "Dairy & Farm Produce",
+        "mandi": "SHG Haat Kendra",
+        "unit": "per kg",
+        "livePrice": 320,
+        "change": "+₹10/kg",
+        "positive": true,
+        "note": "GI Multiflora Pure",
+        "officialPortal": "https://www.esaras.in/",
+        "image": "./assets/food/ff-honey.svg"
       }
     ]
   },
@@ -1784,9 +2375,16 @@
 
   function answerAssistant(question, db) {
     const q = String(question || "").trim().toLowerCase();
-    if (!q) {
+    if (!q || /^(hi|hello|hey|namaste|help)$/i.test(q)) {
       return {
-        reply: "Namaste! Ask me about PM-Kisan, Ayushman Bharat, Mandi rates, Bhulekh land records, CSC certificates, MGNREGA, or village jobs.",
+        reply: "Namaste! Ask me about PM-Kisan, Ayushman Bharat, Mandi rates, Bhulekh land records, CSC certificates, MGNREGA, weather, or village jobs.",
+        matches: [],
+      };
+    }
+    if (q.includes("weather") || q.includes("mausam") || q.includes("temperature") || q.includes("rain")) {
+      const w = (db.villageBoard && db.villageBoard.weather) || {};
+      return {
+        reply: "Weather (" + (w.location || "Village") + "): " + (w.temperature || "28°C") + ", " + (w.condition || "Partly Cloudy") + ". " + (w.advisory || ""),
         matches: [],
       };
     }
@@ -1796,10 +2394,11 @@
       return tokens.reduce((acc, tok) => (lower.includes(tok) ? acc + 1 : acc), 0);
     };
     const candidates = [
-      ...db.schemes.map((s) => ({ type: "Scheme", title: s.title, detail: s.financialBenefit + " (Processing: " + s.processingTime + ")", score: score(s.title + " " + s.category + " " + s.description) })),
-      ...db.servicesData.services.map((s) => ({ type: "CSC Service", title: s.title, detail: s.fee + " | " + s.turnaround, score: score(s.title + " " + s.department + " " + s.description) })),
-      ...db.courses.map((c) => ({ type: "Course", title: c.title, detail: c.category + " • " + c.duration, score: score(c.title + " " + c.category + " " + c.description) })),
-      ...db.employment.jobs.map((j) => ({ type: "Rural Job", title: j.title, detail: j.compensation + " • " + j.location, score: score(j.title + " " + j.employer + " " + j.description) })),
+      ...db.schemes.map((s) => ({ type: "Scheme", title: s.title, detail: s.financialBenefit + " (Processing: " + s.processingTime + ")", officialPortal: s.officialPortal, score: score(s.title + " " + s.category + " " + s.description) })),
+      ...db.servicesData.services.map((s) => ({ type: "CSC Service", title: s.title, detail: s.fee + " | " + s.turnaround, officialPortal: s.officialPortal, score: score(s.title + " " + s.department + " " + s.description) })),
+      ...db.courses.map((c) => ({ type: "Course", title: c.title, detail: c.category + " • " + c.duration, officialPortal: c.officialPortal, score: score(c.title + " " + c.category + " " + c.description) })),
+      ...db.employment.jobs.map((j) => ({ type: "Rural Job", title: j.title, detail: j.compensation + " • " + j.location, officialPortal: j.officialPortal, score: score(j.title + " " + j.employer + " " + j.description) })),
+      ...(db.employment.mgnregaRecords || []).map((r) => ({ type: "MGNREGA", title: r.workerName + " (" + r.jobCardId + ")", detail: r.daysWorked + "/" + r.guaranteedDays + " Days • Daily Wage ₹" + r.dailyWage + " • " + r.currentWorkSite, officialPortal: "https://nrega.nic.in/", score: score("mgnrega nrega wage job card " + r.jobCardId + " " + r.workerName + " " + r.currentWorkSite) })),
       ...db.villageBoard.mandiRates.map((m) => ({ type: "Mandi Rate", title: m.crop + " (" + m.mandi + ")", detail: "₹" + m.rate + "/Qtl (" + m.change + ") • " + m.msp, score: score(m.crop + " mandi rate price " + m.mandi) })),
       ...db.villageBoard.notices.map((n) => ({ type: "Village Notice", title: n.title, detail: n.date + " @ " + n.venue, score: score(n.title + " " + n.summary + " notice sabha ration") })),
       ...db.employment.shgProducts.map((p) => ({ type: "SHG Haat", title: p.name, detail: "₹" + p.price + " (" + p.shgGroup + ")", score: score(p.name + " " + p.shgGroup + " shg") })),

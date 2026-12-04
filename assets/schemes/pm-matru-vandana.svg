@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf2f8"/>
+      <stop offset="100%" stop-color="#fbcfe8"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#db2777" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.10"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="150" y="55" width="340" height="245" rx="22" fill="#ffffff" stroke="#f9a8d4" stroke-width="2"/>
+      <circle cx="275" cy="145" r="42" fill="#fce7f3"/>
+      <circle cx="275" cy="132" r="18" fill="#ec4899"/>
+      <path d="M242 182 C242 158 308 158 308 182 Z" fill="#db2777"/>
+      <circle cx="355" cy="162" r="26" fill="#fef3c7"/>
+      <circle cx="355" cy="155" r="12" fill="#f59e0b"/>
+      <rect x="185" y="218" width="270" height="44" rx="12" fill="#db2777"/>
+      <text x="218" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#ffffff">PMMVY ₹5,000 DBT</text>
+    </g>
+  
+</svg>

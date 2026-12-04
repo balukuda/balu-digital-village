@@ -117,9 +117,9 @@ function evaluateEligibility(profile, schemes) {
 /** Answer citizen queries using live data across all village datasets. */
 function answerAssistantQuery(question) {
   const q = String(question || "").trim().toLowerCase();
-  if (!q) {
+  if (!q || /^(hi|hello|hey|namaste|help)$/i.test(q)) {
     return {
-      reply: "Namaste! Ask me about PM-Kisan, Ayushman Bharat, Mandi rates, Bhulekh land records, CSC certificates, MGNREGA, or village jobs.",
+      reply: "Namaste! Ask me about PM-Kisan, Ayushman Bharat, Mandi rates, Bhulekh land records, CSC certificates, MGNREGA, weather, or village jobs.",
       matches: [],
     };
   }
@@ -127,8 +127,16 @@ function answerAssistantQuery(question) {
   const schemes = readJson("schemes.json");
   const { services, kiosks } = readJson("services.json");
   const courses = readJson("courses.json");
-  const { jobs, shgProducts } = readJson("employment.json");
+  const { jobs, mgnregaRecords, shgProducts } = readJson("employment.json");
   const board = readJson("village-board.json");
+
+  if (q.includes("weather") || q.includes("mausam") || q.includes("temperature") || q.includes("rain")) {
+    const w = board.weather || {};
+    return {
+      reply: `Weather (${w.location || "Village"}): ${w.temperature || "28°C"}, ${w.condition || "Partly Cloudy"}. ${w.advisory || ""}`.trim(),
+      matches: [],
+    };
+  }
 
   const tokens = q.split(/\s+/).filter((t) => t.length > 2);
   const scoreItem = (text) => {
@@ -141,25 +149,36 @@ function answerAssistantQuery(question) {
       type: "Scheme",
       title: s.title,
       detail: `${s.financialBenefit} (Processing: ${s.processingTime})`,
+      officialPortal: s.officialPortal,
       score: scoreItem(`${s.title} ${s.category} ${s.description} ${s.financialBenefit}`),
     })),
     ...services.map((s) => ({
       type: "CSC Service",
       title: s.title,
       detail: `${s.fee} | ${s.turnaround}`,
+      officialPortal: s.officialPortal,
       score: scoreItem(`${s.title} ${s.department} ${s.description}`),
     })),
     ...courses.map((c) => ({
       type: "Course",
       title: c.title,
       detail: `${c.category} • ${c.duration}`,
+      officialPortal: c.officialPortal,
       score: scoreItem(`${c.title} ${c.category} ${c.description}`),
     })),
     ...jobs.map((j) => ({
       type: "Rural Job",
       title: j.title,
       detail: `${j.compensation} • ${j.location}`,
+      officialPortal: j.officialPortal,
       score: scoreItem(`${j.title} ${j.employer} ${j.location} ${j.description}`),
+    })),
+    ...(mgnregaRecords || []).map((r) => ({
+      type: "MGNREGA",
+      title: `${r.workerName} (${r.jobCardId})`,
+      detail: `${r.daysWorked}/${r.guaranteedDays} Days • Daily Wage ₹${r.dailyWage} • ${r.currentWorkSite}`,
+      officialPortal: "https://nrega.nic.in/",
+      score: scoreItem(`mgnrega nrega wage job card ${r.jobCardId} ${r.workerName} ${r.currentWorkSite}`),
     })),
     ...board.mandiRates.map((m) => ({
       type: "Mandi Rate",
@@ -554,7 +573,10 @@ function serveStatic(res, pathname) {
       return res.end("Not Found");
     }
     const ext = path.extname(resolved).toLowerCase();
-    res.writeHead(200, { "Content-Type": MIME_TYPES[ext] || "application/octet-stream" });
+    res.writeHead(200, {
+      "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+      "Cache-Control": "no-cache, no-store, must-revalidate",
+    });
     res.end(content);
   });
 }
@@ -573,7 +595,7 @@ const server = http.createServer(async (req, res) => {
 
 if (require.main === module) {
   server.listen(PORT, () => {
-    console.log(`Village Friend Smart Village server running at http://localhost:${PORT}`);
+    console.log(`Digital Village Smart Village server running at http://localhost:${PORT}`);
   });
 }
 

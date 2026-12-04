@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#bbf7d0"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#15803d" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.10"/>
+  
+    <g filter="url(#shadow)">
+      <path d="M320 55 L465 110 V195 C465 255 395 292 320 315 C245 292 175 255 175 195 V110 Z" fill="#16a34a" stroke="#ffffff" stroke-width="5"/>
+      <path d="M280 180 l28 28 54 -60" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="235" y="236" width="170" height="34" rx="17" fill="#facc15"/>
+      <text x="255" y="259" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#713f12">₹2 LAKH @ ₹20/YR</text>
+    </g>
+  
+</svg>

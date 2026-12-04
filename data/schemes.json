@@ -368,6 +368,193 @@
       "bplPriority": true
     },
     "bookmarked": false,
-    "image": "./assets/schemes/pm-ujjwala.svg"
+    "image": "./assets/schemes/pm-ujjwala.jpg"
+  },
+  {
+    "id": "atal-pension",
+    "title": "Atal Pension Yojana (APY)",
+    "category": "Senior Citizen & Pension",
+    "filterTags": [
+      "Pension",
+      "Women"
+    ],
+    "badge": "Guaranteed Pension",
+    "badgeStyle": "bg-blue-100 text-blue-800 border-blue-300",
+    "financialBenefit": "₹1,000 - ₹5,000 / month guaranteed pension after age 60",
+    "description": "Government-backed pension scheme for unorganized sector workers aged 18–40 with lifelong monthly pension and spouse protection.",
+    "processingTime": "Instant Bank Enrollment",
+    "officialPortal": "https://www.npscra.nsdl.co.in/scheme-details.php",
+    "documentsRequired": [
+      "Aadhaar Card",
+      "Savings Bank Account",
+      "Mobile Number"
+    ],
+    "eligibility": {
+      "occupations": [
+        "farmer",
+        "laborer",
+        "artisan",
+        "woman",
+        "business"
+      ],
+      "maxIncome": 500000
+    },
+    "bookmarked": false,
+    "image": "./assets/schemes/atal-pension.jpg"
+  },
+  {
+    "id": "pm-matru-vandana",
+    "title": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+    "category": "Women & Child Welfare",
+    "filterTags": [
+      "Women",
+      "Healthcare"
+    ],
+    "badge": "Maternity Support",
+    "badgeStyle": "bg-pink-100 text-pink-800 border-pink-300",
+    "financialBenefit": "₹5,000 - ₹6,000 direct maternity cash support (DBT)",
+    "description": "Direct financial assistance for pregnant and lactating mothers for nutrition, safe institutional delivery, and child vaccination.",
+    "processingTime": "7 - 15 Days",
+    "officialPortal": "https://pmmvy.wcd.gov.in/",
+    "documentsRequired": [
+      "Aadhaar Card",
+      "MCP Mother-Child Card",
+      "Bank Account (DBT)"
+    ],
+    "eligibility": {
+      "occupations": [
+        "woman"
+      ],
+      "maxIncome": 500000
+    },
+    "bookmarked": false,
+    "image": "./assets/schemes/pm-matru-vandana.jpg"
+  },
+  {
+    "id": "pm-suraksha-bima",
+    "title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+    "category": "Social Security & Insurance",
+    "filterTags": [
+      "Pension",
+      "Healthcare"
+    ],
+    "badge": "₹20/yr Cover",
+    "badgeStyle": "bg-emerald-100 text-emerald-800 border-emerald-300",
+    "financialBenefit": "₹2,00,000 accidental death & disability insurance for ₹20 / year",
+    "description": "Ultra-low-cost accidental insurance scheme for all bank account holders aged 18–70 with auto-debit renewal.",
+    "processingTime": "Instant Coverage",
+    "officialPortal": "https://jansuraksha.gov.in/",
+    "documentsRequired": [
+      "Aadhaar Card",
+      "Bank Savings Account"
+    ],
+    "eligibility": {
+      "occupations": [
+        "farmer",
+        "laborer",
+        "artisan",
+        "woman",
+        "youth",
+        "business"
+      ],
+      "maxIncome": 500000
+    },
+    "bookmarked": false,
+    "image": "./assets/schemes/pm-suraksha-bima.jpg"
+  },
+  {
+    "id": "pm-jan-dhan",
+    "title": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+    "category": "Financial Inclusion & Banking",
+    "filterTags": [
+      "Business",
+      "Women"
+    ],
+    "badge": "Zero Balance A/C",
+    "badgeStyle": "bg-indigo-100 text-indigo-800 border-indigo-300",
+    "financialBenefit": "Zero-balance bank account + RuPay card + ₹10,000 overdraft",
+    "description": "Universal banking access for rural households with free RuPay debit card, ₹2 Lakh accident cover, and direct DBT subsidies.",
+    "processingTime": "1 - 3 Days",
+    "officialPortal": "https://pmjdy.gov.in/",
+    "documentsRequired": [
+      "Aadhaar Card",
+      "Passport Photo"
+    ],
+    "eligibility": {
+      "occupations": [
+        "farmer",
+        "laborer",
+        "artisan",
+        "woman",
+        "youth",
+        "senior",
+        "business"
+      ],
+      "maxIncome": 500000
+    },
+    "bookmarked": false,
+    "image": "./assets/schemes/pm-jan-dhan.jpg"
+  },
+  {
+    "id": "pm-svanidhi",
+    "title": "PM SVANidhi (Street Vendor Micro-Credit)",
+    "category": "Business & Self-Employment",
+    "filterTags": [
+      "Business",
+      "Artisans"
+    ],
+    "badge": "7% Interest Subsidy",
+    "badgeStyle": "bg-amber-100 text-amber-800 border-amber-300",
+    "financialBenefit": "Collateral-free working capital loan up to ₹50,000 (7% subsidy)",
+    "description": "Affordable working capital loans (₹10,000 to ₹50,000) for village haat & street vendors with digital cashback rewards.",
+    "processingTime": "7 - 10 Days",
+    "officialPortal": "https://pmsvanidhi.mohua.gov.in/",
+    "documentsRequired": [
+      "Aadhaar Card",
+      "Vending Certificate / LoR",
+      "Bank Account"
+    ],
+    "eligibility": {
+      "occupations": [
+        "artisan",
+        "business",
+        "woman"
+      ],
+      "maxIncome": 400000
+    },
+    "bookmarked": false,
+    "image": "./assets/schemes/pm-svanidhi.jpg"
+  },
+  {
+    "id": "pmgkay-anna",
+    "title": "PM Garib Kalyan Anna Yojana (PMGKAY)",
+    "category": "Food Security & Ration",
+    "filterTags": [
+      "Housing",
+      "Healthcare"
+    ],
+    "badge": "Free Ration",
+    "badgeStyle": "bg-emerald-100 text-emerald-800 border-emerald-300",
+    "financialBenefit": "5 kg free wheat/rice per person every month under NFSA",
+    "description": "Free monthly food grains distributed through Fair Price Shops (PDS) with One Nation One Ration Card portability.",
+    "processingTime": "Monthly PDS Distribution",
+    "officialPortal": "https://nfsa.gov.in/",
+    "documentsRequired": [
+      "Ration Card",
+      "Aadhaar eKYC"
+    ],
+    "eligibility": {
+      "occupations": [
+        "farmer",
+        "laborer",
+        "artisan",
+        "woman",
+        "senior"
+      ],
+      "maxIncome": 250000,
+      "bplPriority": true
+    },
+    "bookmarked": false,
+    "image": "./assets/schemes/pmgkay-anna.jpg"
   }
 ]

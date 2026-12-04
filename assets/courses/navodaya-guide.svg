@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#c7d2fe"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#4f46e5" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.10"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="145" y="100" width="350" height="195" rx="18" fill="#ffffff" stroke="#818cf8" stroke-width="3"/>
+      <line x1="320" y1="100" x2="320" y2="295" stroke="#cbd5e1" stroke-width="3"/>
+      <rect x="172" y="132" width="120" height="14" rx="7" fill="#4f46e5"/>
+      <rect x="172" y="160" width="110" height="10" rx="5" fill="#64748b" opacity="0.5"/>
+      <rect x="172" y="182" width="115" height="10" rx="5" fill="#64748b" opacity="0.5"/>
+      <rect x="172" y="204" width="95" height="10" rx="5" fill="#64748b" opacity="0.5"/>
+      <circle cx="408" cy="180" r="46" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+      <text x="380" y="191" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#b45309">JNV</text>
+      <polygon points="320,45 415,82 320,115 225,82" fill="#312e81"/>
+    </g>
+  
+</svg>

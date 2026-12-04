@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fefce8"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#ca8a04" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.08"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="250" y="110" width="140" height="175" rx="26" fill="#facc15" stroke="#a16207" stroke-width="3"/>
+      <rect x="268" y="78" width="104" height="32" rx="10" fill="#92400e"/>
+      <rect x="272" y="160" width="96" height="72" rx="12" fill="#ffffff"/>
+      <text x="289" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#a16207">GHEE</text>
+    </g>
+  
+</svg>

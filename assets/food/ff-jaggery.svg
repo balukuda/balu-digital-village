@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#b45309" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.08"/>
+  
+    <g filter="url(#shadow)">
+      <path d="M210 175 L255 125 H385 L430 175 L415 265 H225 Z" fill="#b45309" stroke="#78350f" stroke-width="3"/>
+      <ellipse cx="320" cy="145" rx="64" ry="18" fill="#d97706"/>
+      <rect x="260" y="195" width="120" height="36" rx="10" fill="#fef3c7"/>
+      <text x="275" y="219" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#78350f">JAGGERY</text>
+    </g>
+  
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#bbf7d0"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#15803d" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.10"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="160" y="115" width="150" height="170" rx="20" fill="#ffffff" stroke="#86efac" stroke-width="3"/>
+      <rect x="190" y="85" width="90" height="32" rx="8" fill="#16a34a"/>
+      <rect x="184" y="155" width="102" height="75" rx="12" fill="#ecfdf5"/>
+      <text x="198" y="202" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#15803d">DAIRY</text>
+      <rect x="345" y="95" width="145" height="190" rx="20" fill="#ffffff" stroke="#34d399" stroke-width="2"/>
+      <circle cx="417" cy="155" r="34" fill="#dcfce7"/>
+      <rect x="409" y="133" width="16" height="44" rx="4" fill="#16a34a"/>
+      <rect x="395" y="147" width="44" height="16" rx="4" fill="#16a34a"/>
+      <rect x="372" y="212" width="90" height="12" rx="6" fill="#1e293b" opacity="0.75"/>
+    </g>
+  
+</svg>

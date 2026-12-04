@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#d97706" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.10"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="135" y="125" width="370" height="160" rx="12" fill="#ffffff" stroke="#f59e0b" stroke-width="3"/>
+      <polygon points="115,130 320,60 525,130" fill="#d97706"/>
+      <rect x="255" y="185" width="130" height="100" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+      <ellipse cx="300" cy="255" rx="26" ry="20" fill="#d97706"/>
+      <ellipse cx="340" cy="255" rx="26" ry="20" fill="#b45309"/>
+      <ellipse cx="320" cy="230" rx="24" ry="18" fill="#f59e0b"/>
+    </g>
+  
+</svg>

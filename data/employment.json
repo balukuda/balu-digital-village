@@ -101,6 +101,57 @@
       "experience": "2+ Years bricklaying, plastering & RCC roofing",
       "description": "Construct disaster-resilient PMAY-G pucca houses in Chandpur Ward 2 and Ward 5 with weekly DBT wage settlement.",
       "image": "./assets/employment/job-pmay-mason.svg"
+    },
+    {
+      "id": "job-drone-pilot",
+      "title": "Namo Drone Didi & Agri Drone Pilot",
+      "employer": "Kisan Sakhi FPO & Drone Hub",
+      "officialPortal": "https://www.skillindiadigital.gov.in/",
+      "portalName": "Skill India Digital Hub",
+      "badge": "Women Preferred",
+      "postedAgo": "Today",
+      "compensation": "₹15,000 - ₹20,000 / month + Per-Acre Bonus",
+      "type": "Monthly Salaried",
+      "womenPriority": true,
+      "openings": 2,
+      "location": "Chandpur & Rampur Block",
+      "experience": "DGCA Drone Pilot / SHG Woman Preferred",
+      "description": "Operate agricultural spraying drones for nano-urea and crop protection across village farms with per-acre service incentives.",
+      "image": "./assets/employment/job-drone-pilot.svg"
+    },
+    {
+      "id": "job-dairy-paravet",
+      "title": "Dairy Milk Collection & Pashu Sakhi",
+      "employer": "Amrit Gramin Dugdh Utpadak Samiti",
+      "officialPortal": "https://dahd.nic.in/",
+      "portalName": "National Livestock Mission",
+      "badge": "Women Preferred",
+      "postedAgo": "1 day ago",
+      "compensation": "₹10,500 / month + Milk Testing Incentive",
+      "type": "Monthly Salaried",
+      "womenPriority": true,
+      "openings": 3,
+      "location": "Village Dairy Booth (Ward 1-5)",
+      "experience": "Basic cattle care & digital lactometer entry",
+      "description": "Manage morning/evening milk fat testing, digital farmer payout slips, and basic livestock vaccination coordination.",
+      "image": "./assets/employment/job-dairy-paravet.svg"
+    },
+    {
+      "id": "job-fpo-warehouse",
+      "title": "Rural Godown & Grain Grading Assistant",
+      "employer": "Gramin Kisan Mandi & Warehouse FPO",
+      "officialPortal": "https://enam.gov.in/web/",
+      "portalName": "e-NAM National Agriculture Market",
+      "badge": "Immediate Joining",
+      "postedAgo": "2 days ago",
+      "compensation": "₹650 / day + Overtime",
+      "type": "Daily Wage",
+      "womenPriority": false,
+      "openings": 5,
+      "location": "Mandi Road Cold Storage (2 km)",
+      "experience": "Weighing, moisture check & e-NAM packing",
+      "description": "Handle digital weighing, moisture assaying, and sack tagging for wheat, mustard, and potato lots at the FPO warehouse.",
+      "image": "./assets/employment/job-fpo-warehouse.svg"
     }
   ],
   "mgnregaRecords": [
@@ -117,7 +168,9 @@
       "currentWorkSite": "Amrit Sarovar Pond Desilting & Bund Strengthening",
       "lastPaymentDate": "2026-11-12",
       "bankStatus": "DBT Linked (Aadhaar Seeded - Gramin Bank)",
-      "image": "./assets/employment/mgnrega-amrit-sarovar.svg"
+      "image": "./assets/employment/mgnrega-amrit-sarovar.svg",
+      "officialPortal": "https://nrega.nic.in/",
+      "portalName": "MGNREGA Official Portal"
     },
     {
       "jobCardId": "UP-04-112-002",
@@ -132,7 +185,9 @@
       "currentWorkSite": "Panchayat Nursery & Roadside Plantation",
       "lastPaymentDate": "2026-11-18",
       "bankStatus": "DBT Linked (Aadhaar Seeded - SBI)",
-      "image": "./assets/employment/mgnrega-plantation.svg"
+      "image": "./assets/employment/mgnrega-plantation.svg",
+      "officialPortal": "https://nrega.nic.in/",
+      "portalName": "MGNREGA Official Portal"
     },
     {
       "jobCardId": "UP-04-112-003",
@@ -147,7 +202,9 @@
       "currentWorkSite": "Kharif Irrigation Canal Cleaning",
       "lastPaymentDate": "2026-11-08",
       "bankStatus": "DBT Linked (Aadhaar Seeded - PNB)",
-      "image": "./assets/employment/mgnrega-canal.svg"
+      "image": "./assets/employment/mgnrega-canal.svg",
+      "officialPortal": "https://nrega.nic.in/",
+      "portalName": "MGNREGA Official Portal"
     }
   ],
   "shgProducts": [
@@ -160,7 +217,9 @@
       "stock": 45,
       "category": "Farm & Food",
       "badge": "100% Pure Wood-Pressed",
-      "image": "./assets/employment/shg-mustard-oil.svg"
+      "image": "./assets/employment/shg-mustard-oil.svg",
+      "officialPortal": "https://www.esaras.in/",
+      "portalName": "e-Saras DAY-NRLM Official"
     },
     {
       "id": "shg-wild-honey",
@@ -171,7 +230,9 @@
       "stock": 28,
       "category": "Farm & Food",
       "badge": "GI Verified Quality",
-      "image": "./assets/employment/shg-wild-honey.svg"
+      "image": "./assets/employment/shg-wild-honey.svg",
+      "officialPortal": "https://www.esaras.in/",
+      "portalName": "e-Saras DAY-NRLM Official"
     },
     {
       "id": "shg-bamboo-basket",
@@ -182,7 +243,9 @@
       "stock": 18,
       "category": "Handicrafts",
       "badge": "Eco-Friendly Craft",
-      "image": "./assets/employment/shg-bamboo-basket.svg"
+      "image": "./assets/employment/shg-bamboo-basket.svg",
+      "officialPortal": "https://www.esaras.in/",
+      "portalName": "e-Saras DAY-NRLM Official"
     },
     {
       "id": "shg-cotton-kurti",
@@ -193,7 +256,9 @@
       "stock": 22,
       "category": "Apparel",
       "badge": "SHG Tailoring",
-      "image": "./assets/employment/shg-cotton-kurti.svg"
+      "image": "./assets/employment/shg-cotton-kurti.svg",
+      "officialPortal": "https://www.kviconline.gov.in/",
+      "portalName": "KVIC Khadi India Official"
     },
     {
       "id": "shg-vermicompost",
@@ -204,7 +269,9 @@
       "stock": 80,
       "category": "Agri Inputs",
       "badge": "Zero Chemical",
-      "image": "./assets/employment/shg-vermicompost.svg"
+      "image": "./assets/employment/shg-vermicompost.svg",
+      "officialPortal": "https://www.jaivikkheti.in/",
+      "portalName": "Jaivik Kheti Official Portal"
     },
     {
       "id": "shg-terracotta-diyas",
@@ -215,7 +282,9 @@
       "stock": 60,
       "category": "Handicrafts",
       "badge": "Local Artisan",
-      "image": "./assets/employment/shg-terracotta-diyas.svg"
+      "image": "./assets/employment/shg-terracotta-diyas.svg",
+      "officialPortal": "https://pmvishwakarma.gov.in/",
+      "portalName": "PM Vishwakarma Artisan Portal"
     }
   ]
 }

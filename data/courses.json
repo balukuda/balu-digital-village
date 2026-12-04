@@ -17,20 +17,40 @@
       "Spotting fake lottery and KYC scam calls (Helpline 1930)"
     ],
     "lessons": [
-      { "title": "1. Linking Bank & Creating UPI ID", "duration": "10 mins" },
-      { "title": "2. Scanning QR Codes & Checking Receiver Name", "duration": "12 mins" },
-      { "title": "3. Paying Rural Electricity & Water Bills", "duration": "11 mins" },
-      { "title": "4. Never Share OTP or Approve Collect Fraud", "duration": "12 mins" }
+      {
+        "title": "1. Linking Bank & Creating UPI ID",
+        "duration": "10 mins"
+      },
+      {
+        "title": "2. Scanning QR Codes & Checking Receiver Name",
+        "duration": "12 mins"
+      },
+      {
+        "title": "3. Paying Rural Electricity & Water Bills",
+        "duration": "11 mins"
+      },
+      {
+        "title": "4. Never Share OTP or Approve Collect Fraud",
+        "duration": "12 mins"
+      }
     ],
     "quiz": [
       {
         "q": "When receiving money from someone on UPI, do you need to enter your UPI PIN?",
-        "options": ["Yes, always enter PIN", "No, PIN is only required when sending money", "Only for amounts above ₹500"],
+        "options": [
+          "Yes, always enter PIN",
+          "No, PIN is only required when sending money",
+          "Only for amounts above ₹500"
+        ],
         "answer": 1
       },
       {
         "q": "Which toll-free helpline should you call immediately if you face cyber or UPI fraud?",
-        "options": ["108", "1930", "1551"],
+        "options": [
+          "108",
+          "1930",
+          "1551"
+        ],
         "answer": 1
       }
     ]
@@ -45,7 +65,7 @@
     "duration": "6 Lessons (2 hours)",
     "enrolledCount": 8920,
     "enrolledLabel": "8,920+ Farmers",
-    "image": "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=800&q=80",
+    "image": "./assets/courses/drip-irrigation.svg",
     "description": "Save up to 60% water, increase crop yield by 35%, and minimize weed growth using drip lines and fertigation. Step-by-step guidance on setting up subsidy-backed drip equipment.",
     "outcomes": [
       "Calculating water discharge for crops",
@@ -53,15 +73,31 @@
       "Applying for PMKSY Micro-Irrigation & PM-KUSUM subsidies"
     ],
     "lessons": [
-      { "title": "1. Drip vs Flood Irrigation Water Savings", "duration": "18 mins" },
-      { "title": "2. Selecting Lateral Pipes & Emitters", "duration": "22 mins" },
-      { "title": "3. Fertigation with Venturi Injector", "duration": "25 mins" },
-      { "title": "4. Solar Pump Sizing (2HP - 5HP)", "duration": "20 mins" }
+      {
+        "title": "1. Drip vs Flood Irrigation Water Savings",
+        "duration": "18 mins"
+      },
+      {
+        "title": "2. Selecting Lateral Pipes & Emitters",
+        "duration": "22 mins"
+      },
+      {
+        "title": "3. Fertigation with Venturi Injector",
+        "duration": "25 mins"
+      },
+      {
+        "title": "4. Solar Pump Sizing (2HP - 5HP)",
+        "duration": "20 mins"
+      }
     ],
     "quiz": [
       {
         "q": "Up to how much irrigation water can drip irrigation save compared to flood irrigation?",
-        "options": ["Up to 10%", "Up to 60%", "No savings"],
+        "options": [
+          "Up to 10%",
+          "Up to 60%",
+          "No savings"
+        ],
         "answer": 1
       }
     ]
@@ -84,15 +120,31 @@
       "Net metering process under PM Surya Ghar"
     ],
     "lessons": [
-      { "title": "1. Solar PV Basics & Roof Orientation", "duration": "25 mins" },
-      { "title": "2. Mounting Structures & Wind Safety", "duration": "30 mins" },
-      { "title": "3. DC/AC Wiring, Earthing & SPD Protection", "duration": "35 mins" },
-      { "title": "4. Inverter Setup & Battery Maintenance", "duration": "30 mins" }
+      {
+        "title": "1. Solar PV Basics & Roof Orientation",
+        "duration": "25 mins"
+      },
+      {
+        "title": "2. Mounting Structures & Wind Safety",
+        "duration": "30 mins"
+      },
+      {
+        "title": "3. DC/AC Wiring, Earthing & SPD Protection",
+        "duration": "35 mins"
+      },
+      {
+        "title": "4. Inverter Setup & Battery Maintenance",
+        "duration": "30 mins"
+      }
     ],
     "quiz": [
       {
         "q": "In India (Northern Hemisphere), which direction should fixed rooftop solar panels face for maximum generation?",
-        "options": ["North", "South", "West"],
+        "options": [
+          "North",
+          "South",
+          "West"
+        ],
         "answer": 1
       }
     ]
@@ -103,11 +155,11 @@
     "category": "School & Youth",
     "officialPortal": "https://navodaya.gov.in/",
     "portalName": "Navodaya Vidyalaya Samiti",
-    "rating": 5.0,
+    "rating": 5,
     "duration": "10 Lessons + Mock Tests",
     "enrolledCount": 15800,
     "enrolledLabel": "15,800+ Students",
-    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+    "image": "./assets/courses/navodaya-guide.svg",
     "description": "Complete preparation module for JNVST (Jawaharlal Navodaya Vidyalaya Selection Test). Mental ability tricks, arithmetic tests, language comprehension, and solved previous 5-year papers.",
     "outcomes": [
       "100% Free boarding, education, and sports at JNV",
@@ -115,15 +167,31 @@
       "Time management for OMR exam sheets"
     ],
     "lessons": [
-      { "title": "1. JNVST Exam Pattern & Rural 75% Quota", "duration": "15 mins" },
-      { "title": "2. Mental Ability: Odd-Man-Out & Pattern Completion", "duration": "28 mins" },
-      { "title": "3. Arithmetic Fractions, Ratio & Percentage", "duration": "30 mins" },
-      { "title": "4. Reading Comprehension & Solved Mock Test", "duration": "35 mins" }
+      {
+        "title": "1. JNVST Exam Pattern & Rural 75% Quota",
+        "duration": "15 mins"
+      },
+      {
+        "title": "2. Mental Ability: Odd-Man-Out & Pattern Completion",
+        "duration": "28 mins"
+      },
+      {
+        "title": "3. Arithmetic Fractions, Ratio & Percentage",
+        "duration": "30 mins"
+      },
+      {
+        "title": "4. Reading Comprehension & Solved Mock Test",
+        "duration": "35 mins"
+      }
     ],
     "quiz": [
       {
         "q": "What percentage of seats in Jawaharlal Navodaya Vidyalayas are reserved for rural students?",
-        "options": ["25%", "50%", "At least 75%"],
+        "options": [
+          "25%",
+          "50%",
+          "At least 75%"
+        ],
         "answer": 2
       }
     ]
@@ -138,7 +206,7 @@
     "duration": "7 Lessons (2.5 hours)",
     "enrolledCount": 18400,
     "enrolledLabel": "18,400+ Women",
-    "image": "https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80",
+    "image": "./assets/courses/rural-tailoring.svg",
     "description": "Specially designed for rural women and SHG members: Master garment cutting, sewing blouse/kurti styles, stitching school uniforms, and marketing finished clothes online.",
     "outcomes": [
       "Body measurement accuracy & paper draft cutting",
@@ -146,15 +214,31 @@
       "Pricing & selling through SHG Haat & WhatsApp"
     ],
     "lessons": [
-      { "title": "1. Measurement Chart & Paper Pattern Drafting", "duration": "22 mins" },
-      { "title": "2. Kurti, Salwar & School Uniform Stitching", "duration": "32 mins" },
-      { "title": "3. Machine Tension, Oiling & Needle Care", "duration": "18 mins" },
-      { "title": "4. Bulk Uniform Orders & SHG Haat Sales", "duration": "20 mins" }
+      {
+        "title": "1. Measurement Chart & Paper Pattern Drafting",
+        "duration": "22 mins"
+      },
+      {
+        "title": "2. Kurti, Salwar & School Uniform Stitching",
+        "duration": "32 mins"
+      },
+      {
+        "title": "3. Machine Tension, Oiling & Needle Care",
+        "duration": "18 mins"
+      },
+      {
+        "title": "4. Bulk Uniform Orders & SHG Haat Sales",
+        "duration": "20 mins"
+      }
     ],
     "quiz": [
       {
         "q": "Which scheme provides a ₹15,000 toolkit grant and low-interest loan for traditional tailors (Darzi)?",
-        "options": ["PM Vishwakarma Scheme", "Jal Jeevan Mission", "PM-KUSUM"],
+        "options": [
+          "PM Vishwakarma Scheme",
+          "Jal Jeevan Mission",
+          "PM-KUSUM"
+        ],
         "answer": 0
       }
     ]
@@ -169,7 +253,7 @@
     "duration": "5 Lessons (1.5 hours)",
     "enrolledCount": 7400,
     "enrolledLabel": "7,400+ Farmers",
-    "image": "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=800&q=80",
+    "image": "./assets/courses/vermicomposting.svg",
     "description": "Convert crop residue and cow dung into high-value organic black gold (vermicompost). Learn production of Jeevamrit, Neemastra, and certification for organic farming export.",
     "outcomes": [
       "Selecting Eisenia fetida earthworm variety",
@@ -177,15 +261,169 @@
       "Packaging & selling 5kg/25kg organic bags"
     ],
     "lessons": [
-      { "title": "1. Building Shade-Net Vermicompost Beds", "duration": "18 mins" },
-      { "title": "2. Eisenia fetida Earthworms & Feeding Ratio", "duration": "20 mins" },
-      { "title": "3. Preparing Jeevamrit & Neemastra Bio-Pesticide", "duration": "22 mins" },
-      { "title": "4. Harvesting, Sieving & Packaging", "duration": "18 mins" }
+      {
+        "title": "1. Building Shade-Net Vermicompost Beds",
+        "duration": "18 mins"
+      },
+      {
+        "title": "2. Eisenia fetida Earthworms & Feeding Ratio",
+        "duration": "20 mins"
+      },
+      {
+        "title": "3. Preparing Jeevamrit & Neemastra Bio-Pesticide",
+        "duration": "22 mins"
+      },
+      {
+        "title": "4. Harvesting, Sieving & Packaging",
+        "duration": "18 mins"
+      }
     ],
     "quiz": [
       {
         "q": "Which earthworm species is most commonly used for commercial vermicomposting?",
-        "options": ["Eisenia fetida (Red Wiggler)", "Termite", "Silk moth"],
+        "options": [
+          "Eisenia fetida (Red Wiggler)",
+          "Termite",
+          "Silk moth"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "csc-vle-operator",
+    "title": "Digital Seva (CSC) & Computer Basics (CCC)",
+    "category": "Digital Literacy",
+    "officialPortal": "https://student.nielit.gov.in/",
+    "portalName": "NIELIT CCC / Digital Saksharta",
+    "rating": 4.9,
+    "duration": "6 Lessons (2.5 hours)",
+    "enrolledCount": 11200,
+    "enrolledLabel": "11,200+ Youth",
+    "image": "./assets/courses/csc-vle-operator.svg",
+    "description": "Learn MS Office, Hindi/English typing, e-District certificate filing, DigiLocker, and how to run a village Digital Seva Kendra (CSC).",
+    "outcomes": [
+      "Operating e-District, Aadhaar & DigiLocker portals",
+      "Creating resumes, spreadsheets, and citizen forms"
+    ],
+    "lessons": [
+      {
+        "title": "1. Computer Hardware, Windows & File Management",
+        "duration": "22 mins"
+      },
+      {
+        "title": "2. Internet Browser Safety & e-District Portals",
+        "duration": "28 mins"
+      },
+      {
+        "title": "3. Preparing PDFs, Photo Resizing & Online Uploads",
+        "duration": "25 mins"
+      },
+      {
+        "title": "4. NIELIT CCC Exam Practice & Mock Test",
+        "duration": "30 mins"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Which document locker lets citizens store legally valid digital certificates?",
+        "options": [
+          "DigiLocker",
+          "Calculator",
+          "Paint"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "dairy-pashu-sakhi",
+    "title": "Modern Dairy Farming & Pashu Sakhi Training",
+    "category": "Smart Agriculture",
+    "officialPortal": "https://dahd.nic.in/",
+    "portalName": "Department of Animal Husbandry & Dairying",
+    "rating": 4.8,
+    "duration": "5 Lessons (1.8 hours)",
+    "enrolledCount": 9650,
+    "enrolledLabel": "9,650+ Farmers",
+    "image": "./assets/courses/dairy-pashu-sakhi.svg",
+    "description": "Master clean milk production, balanced cattle feed (TMR), FMD vaccination schedules, and dairy cooperative society management.",
+    "outcomes": [
+      "Balanced green-fodder & mineral mixture ration",
+      "Preventing mastitis & timely livestock vaccination"
+    ],
+    "lessons": [
+      {
+        "title": "1. High-Yield Cattle Care & Clean Shed Design",
+        "duration": "20 mins"
+      },
+      {
+        "title": "2. Green Fodder, Silage & Mineral Mix Ration",
+        "duration": "24 mins"
+      },
+      {
+        "title": "3. Livestock Vaccination & First-Aid Basics",
+        "duration": "22 mins"
+      },
+      {
+        "title": "4. KCC Dairy Loan & Cooperative Milk Collection",
+        "duration": "20 mins"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "Which credit card scheme also covers working capital for dairy farmers?",
+        "options": [
+          "Kisan Credit Card (KCC)",
+          "FASTag",
+          "Passport Seva"
+        ],
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "drone-kisan-pilot",
+    "title": "Agri Drone Spraying & Kisan Drone Pilot",
+    "category": "Vocational Skills",
+    "officialPortal": "https://www.skillindiadigital.gov.in/",
+    "portalName": "Skill India / Namo Drone Didi",
+    "rating": 5,
+    "duration": "6 Lessons (2.2 hours)",
+    "enrolledCount": 4850,
+    "enrolledLabel": "4,850+ Youth",
+    "image": "./assets/courses/drone-kisan-pilot.svg",
+    "description": "Train to fly DGCA-certified agricultural drones for nano-urea & pesticide spraying, battery safety, and earning per-acre service fees.",
+    "outcomes": [
+      "Pre-flight calibration & DGCA Green Zone rules",
+      "Spraying 1 acre in 8 minutes with 70% water savings"
+    ],
+    "lessons": [
+      {
+        "title": "1. Agri Drone Components & LiPo Battery Safety",
+        "duration": "22 mins"
+      },
+      {
+        "title": "2. Flight Controller Calibration & Wind Limits",
+        "duration": "25 mins"
+      },
+      {
+        "title": "3. Nano-Urea & Bio-Pesticide Nozzle Calibration",
+        "duration": "24 mins"
+      },
+      {
+        "title": "4. Namo Drone Didi & SMAM Subsidy Process",
+        "duration": "20 mins"
+      }
+    ],
+    "quiz": [
+      {
+        "q": "How much time does an agricultural drone typically take to spray 1 acre of crop?",
+        "options": [
+          "About 7 - 10 minutes",
+          "6 hours",
+          "2 days"
+        ],
         "answer": 0
       }
     ]

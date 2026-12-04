@@ -1,5 +1,5 @@
 /**
- * Village Friend Smart Village - Full-Stack Client Interactions
+ * Digital Village Smart Village - Full-Stack Client Interactions
  * Connects all portal workflows to the Node.js REST API (/api/*)
  * with graceful fallback when opened statically.
  */
@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     translations: {},
     bills: [],
     currentLang: "en",
+    chatHistory: [],
   };
 
   async function tryFetchJson(url, options) {
@@ -122,7 +123,15 @@ document.addEventListener("DOMContentLoaded", () => {
   `;
   document.body.appendChild(modalBackdrop);
 
-  const closeModal = () => modalBackdrop.classList.add("hidden");
+  let onModalClose = null;
+  const closeModal = () => {
+    modalBackdrop.classList.add("hidden");
+    if (typeof onModalClose === "function") {
+      const fn = onModalClose;
+      onModalClose = null;
+      fn();
+    }
+  };
   modalBackdrop.querySelector(".gs-modal-close").addEventListener("click", closeModal);
   modalBackdrop.querySelector("#gsModalOk").addEventListener("click", closeModal);
   modalBackdrop.addEventListener("click", (e) => {
@@ -332,7 +341,88 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function syncVillageBoardFromBackend() {
+    renderFarmerFoodPrices();
+    function renderFarmerFoodPrices() {
+      const grid = document.getElementById("gsFoodPricesGrid");
+      if (!grid) return;
+      const items = state.villageBoard.farmerFoodPrices || [];
+      const activeBtn = document.querySelector("#gsFoodFilterBar button.bg-emerald-700");
+      const activeCat = activeBtn?.dataset.foodCat || "All";
+      const q = (document.getElementById("gsFoodSearch")?.value || "").trim().toLowerCase();
+
+      const filtered = items.filter((f) => {
+        const catOk = activeCat === "All" || f.category === activeCat;
+        const textOk = !q || `${f.item} ${f.category} ${f.mandi} ${f.note}`.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full gs-card-item text-center text-xs text-slate-600">No matching farmer food items found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (f) => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:shadow-lg hover:border-emerald-400 transition-all flex flex-col justify-between space-y-3 cursor-pointer" data-food-url="${escapeHtml(f.officialPortal || "https://agmarknet.gov.in/")}" data-food-name="${escapeHtml(f.item)}">
+            <div class="space-y-1.5">
+              ${f.image ? `<div class="relative h-28 w-full overflow-hidden rounded-xl bg-slate-100 mb-2"><img src="${escapeHtml(f.image)}" alt="${escapeHtml(f.item)}" class="w-full h-full object-cover"></div>` : ""}
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 truncate">${escapeHtml(f.category)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${f.positive ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"} shrink-0">${f.positive ? "▲" : "▼"} ${escapeHtml(f.change)}</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm leading-snug">${escapeHtml(f.item)}</h3>
+              <div class="text-[11px] text-slate-500">${escapeHtml(f.mandi)}</div>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-1">
+                <span class="text-xl font-black text-emerald-800">₹${Number(f.livePrice).toLocaleString("en-IN")}</span>
+                <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(f.unit)}</span>
+              </div>
+              <div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(f.note)}</div>
+              <div class="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-[10px] font-semibold text-emerald-700">Live Rate</span>
+                <a href="${escapeHtml(f.officialPortal || "https://agmarknet.gov.in/")}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold underline text-emerald-700 hover:opacity-80" onclick="event.stopPropagation()">Live Portal ↗</a>
+              </div>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-food-url]").forEach((card) => {
+        card.addEventListener("click", () => openDirectPortal(card.dataset.foodUrl, card.dataset.foodName));
+      });
+    }
+
+    const foodFilterBar = document.getElementById("gsFoodFilterBar");
+    foodFilterBar?.querySelectorAll("button[data-food-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        foodFilterBar.querySelectorAll("button[data-food-cat]").forEach((b) => {
+          b.className = "px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-white text-slate-700 border border-slate-200 hover:bg-slate-50";
+        });
+        btn.className = "px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-emerald-700 text-white shadow-xs";
+        renderFarmerFoodPrices();
+      });
+    });
+    document.getElementById("gsFoodSearch")?.addEventListener("input", renderFarmerFoodPrices);
+    document.getElementById("gsRefreshFoodBtn")?.addEventListener("click", () => {
+      const items = state.villageBoard.farmerFoodPrices || [];
+      items.forEach((f) => {
+        const delta = Math.floor(Math.random() * 5) - 2; // -2 to +2
+        if (delta !== 0) {
+          f.livePrice = Math.max(10, Number(f.livePrice) + delta);
+          f.positive = delta > 0;
+          f.change = `${delta > 0 ? "+" : "-"}₹${Math.abs(delta)}/${f.unit.replace("per ", "")}`;
+        }
+      });
+      const ts = document.getElementById("gsFoodUpdatedAt");
+      if (ts) ts.textContent = `Live • Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+      renderFarmerFoodPrices();
+      showToast("Farmer food live prices refreshed!");
+    });
+
+    function syncVillageBoardFromBackend() {
+    renderFarmerFoodPrices();
     const mandiBody = document.querySelector("#notices table tbody");
     const rates = state.villageBoard.mandiRates || [];
     if (mandiBody && rates.length) {
@@ -636,7 +726,7 @@ document.addEventListener("DOMContentLoaded", () => {
       grid.innerHTML = items
         .map(
           (r) => `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2 shadow-xs">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2 shadow-xs hover:shadow-md hover:border-amber-400 transition cursor-pointer" data-direct-url="${escapeHtml(r.officialPortal || "https://nrega.nic.in/")}" data-direct-label="${escapeHtml(r.workerName)}">
             ${r.image ? `<div class="relative h-32 w-full overflow-hidden rounded-xl bg-slate-100 mb-2"><img src="${escapeHtml(r.image)}" alt="${escapeHtml(r.currentWorkSite)}" class="w-full h-full object-cover"></div>` : ""}
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">${escapeHtml(r.jobCardId)}</span>
@@ -651,9 +741,17 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="text-[11px] font-semibold ${r.pendingWages > 0 ? "text-amber-700" : "text-emerald-700"}">
               ${r.pendingWages > 0 ? `Pending DBT: ₹${r.pendingWages}` : "All wages settled via DBT"}
             </div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-[11px] text-slate-500">₹${r.dailyWage}/day</span>
+              <a href="${escapeHtml(r.officialPortal || "https://nrega.nic.in/")}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold underline text-amber-700 hover:opacity-80" onclick="event.stopPropagation()">Official NREGA ↗</a>
+            </div>
           </div>`
         )
         .join("");
+
+      grid.querySelectorAll("[data-direct-url]").forEach((card) => {
+        card.addEventListener("click", () => openDirectPortal(card.dataset.directUrl, card.dataset.directLabel));
+      });
     };
 
     draw(records);
@@ -681,7 +779,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ${products
           .map(
             (p) => `
-          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:shadow-xl hover:border-amber-400 transition-all duration-300 flex flex-col justify-between space-y-4 cursor-pointer" data-direct-url="${escapeHtml(p.officialPortal || "https://www.esaras.in/")}" data-direct-label="${escapeHtml(p.name)}">
             <div class="space-y-2">
               ${p.image ? `<div class="relative h-36 w-full overflow-hidden rounded-2xl bg-slate-100 mb-2"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover"></div>` : ""}
               <div class="flex items-center justify-between">
@@ -691,9 +789,12 @@ document.addEventListener("DOMContentLoaded", () => {
               <h3 class="font-bold text-slate-900 text-base">${escapeHtml(p.name)}</h3>
               <div class="text-xs text-slate-500">${escapeHtml(p.shgGroup)} • ${escapeHtml(p.unit)}</div>
             </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
               <span class="text-lg font-black text-emerald-800">₹${p.price}</span>
-              <button type="button" class="gs-btn-primary" data-inline-order="${escapeHtml(p.id)}">Buy Direct</button>
+              <div class="flex items-center gap-2.5">
+                <a href="${escapeHtml(p.officialPortal || "https://www.esaras.in/")}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold underline text-amber-700 hover:opacity-80" onclick="event.stopPropagation()">Official ↗</a>
+                <button type="button" class="gs-btn-primary" data-inline-order="${escapeHtml(p.id)}">Buy Direct</button>
+              </div>
             </div>
           </div>`
           )
@@ -701,8 +802,15 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
+    container.querySelectorAll("[data-direct-url]").forEach((card) => {
+      card.addEventListener("click", () => openDirectPortal(card.dataset.directUrl, card.dataset.directLabel));
+    });
+
     container.querySelectorAll("[data-inline-order]").forEach((btn) => {
-      btn.addEventListener("click", () => openShgOrderModal(btn.dataset.inlineOrder, container));
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openShgOrderModal(btn.dataset.inlineOrder, container);
+      });
     });
   }
 
@@ -747,7 +855,11 @@ document.addEventListener("DOMContentLoaded", () => {
       showToast(`Searched: "${transcript}"`);
     };
     recognition.onerror = () => openAssistantModal();
-    recognition.start();
+    try {
+      recognition.start();
+    } catch {
+      openAssistantModal();
+    }
   }
 
   // --- Bookmark Toggle (Persisted to Backend) ---
@@ -780,7 +892,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       const container = btn.closest(".group, .rounded-3xl, .inline-flex");
-      const spokenText = container?.querySelector("h3, p, span")?.textContent.trim() || "Village Friend Smart Village portal.";
+      const spokenText = container?.querySelector("h3, p, span")?.textContent.trim() || "Digital Village Smart Village portal.";
       if (!("speechSynthesis" in window)) {
         showToast("Speech playback is not supported in this browser.");
         return;
@@ -1423,42 +1535,348 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function openAssistantModal() {
+    const langMap = {
+      en: "en-IN",
+      hi: "hi-IN",
+      te: "te-IN",
+      ta: "ta-IN",
+      mr: "mr-IN",
+      bn: "bn-IN",
+    };
+    const defaultVoiceLang = langMap[state.currentLang] || "en-IN";
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!state.chatHistory.length) {
+      state.chatHistory.push({
+        role: "bot",
+        text: "Namaste! I am Gramin Sahayak, your Live Voice & Chat Assistant. Ask me about schemes, CSC services, Mandi rates, MGNREGA, or village jobs — by typing or tapping the Mic.",
+        matches: [],
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      });
+    }
+
     const body = openModal(
-      "Gramin Sahayak AI",
+      "Gramin Sahayak — Live Voice & Chat Assistant",
       `
-        <p class="text-xs text-slate-600 mb-3">Ask about any scheme, CSC certificate, Mandi rate, job opening, or village notice.</p>
-        <form id="gsAiForm" class="gs-form">
-          <div class="flex gap-2">
-            <input name="question" type="text" class="gs-input" required placeholder="e.g., wheat mandi rate, PM Kisan, solar job...">
-            <button type="submit" class="gs-btn-primary shrink-0">Ask</button>
+        <div class="gs-chat-toolbar">
+          <div class="flex items-center gap-2 flex-wrap">
+            <select id="gsVoiceLang" class="text-xs font-bold px-2 py-1 rounded-lg border border-slate-200 bg-white text-slate-700" title="Voice Language">
+              <option value="en-IN" ${defaultVoiceLang === "en-IN" ? "selected" : ""}>English (India)</option>
+              <option value="hi-IN" ${defaultVoiceLang === "hi-IN" ? "selected" : ""}>हिन्दी (Hindi)</option>
+              <option value="te-IN" ${defaultVoiceLang === "te-IN" ? "selected" : ""}>తెలుగు (Telugu)</option>
+              <option value="ta-IN" ${defaultVoiceLang === "ta-IN" ? "selected" : ""}>தமிழ் (Tamil)</option>
+              <option value="mr-IN" ${defaultVoiceLang === "mr-IN" ? "selected" : ""}>मराठी (Marathi)</option>
+              <option value="bn-IN" ${defaultVoiceLang === "bn-IN" ? "selected" : ""}>বাংলা (Bengali)</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input id="gsAutoSpeak" type="checkbox" checked class="accent-rose-700">
+              <span>Auto-Speak</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer" title="Automatically listen again after reply is spoken">
+              <input id="gsLiveCallMode" type="checkbox" class="accent-rose-700">
+              <span>Live Voice Loop</span>
+            </label>
           </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="gsStopSpeakBtn" class="gs-btn-secondary text-[11px] px-2.5 py-1 hidden">Stop Audio</button>
+            <button type="button" id="gsClearChatBtn" class="gs-btn-secondary text-[11px] px-2.5 py-1">Clear</button>
+          </div>
+        </div>
+        <div id="gsVoiceStatus" class="text-[11px] font-semibold text-slate-500 mb-2 min-h-[16px]"></div>
+        <div id="gsChatThread" class="gs-chat-thread"></div>
+        <div class="gs-chat-chips">
+          <button type="button" class="gs-chat-chip" data-prompt="PM-Kisan details">PM-Kisan</button>
+          <button type="button" class="gs-chat-chip" data-prompt="Wheat mandi rate">Wheat Mandi Rate</button>
+          <button type="button" class="gs-chat-chip" data-prompt="Income Certificate">Income Certificate</button>
+          <button type="button" class="gs-chat-chip" data-prompt="Solar jobs">Solar Jobs</button>
+          <button type="button" class="gs-chat-chip" data-prompt="MGNREGA wage">MGNREGA</button>
+        </div>
+        <form id="gsAiForm" class="mt-3 flex items-center gap-2">
+          <button type="button" id="gsChatMicBtn" class="gs-mic-btn" title="Start / Stop Live Voice Input" aria-label="Voice input">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg>
+          </button>
+          <input id="gsChatInput" name="question" type="text" class="gs-input flex-1" required placeholder="Type or tap Mic to speak...">
+          <button type="submit" class="gs-btn-primary shrink-0">Send</button>
         </form>
-        <div id="gsAiResult" class="mt-3"></div>
       `
     );
 
-    body.querySelector("#gsAiForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const question = new FormData(e.target).get("question");
-      const box = body.querySelector("#gsAiResult");
+    const threadEl = body.querySelector("#gsChatThread");
+    const statusEl = body.querySelector("#gsVoiceStatus");
+    const formEl = body.querySelector("#gsAiForm");
+    const inputEl = body.querySelector("#gsChatInput");
+    const micBtn = body.querySelector("#gsChatMicBtn");
+    const langSelect = body.querySelector("#gsVoiceLang");
+    const autoSpeakEl = body.querySelector("#gsAutoSpeak");
+    const liveLoopEl = body.querySelector("#gsLiveCallMode");
+    const stopSpeakBtn = body.querySelector("#gsStopSpeakBtn");
+    const clearBtn = body.querySelector("#gsClearChatBtn");
+
+    let activeRecognition = null;
+    let isListening = false;
+    let speakSafetyTimer = null;
+
+    const stopSpeaking = () => {
+      clearTimeout(speakSafetyTimer);
+      speakSafetyTimer = null;
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {
+          // ignore
+        }
+      }
+      stopSpeakBtn.classList.add("hidden");
+    };
+
+    const speakText = (text) => {
+      if (!("speechSynthesis" in window) || !text) return;
+      stopSpeaking();
+      const targetLang = langSelect.value || "en-IN";
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = targetLang;
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      if (voices.length) {
+        const prefix = targetLang.split("-")[0].toLowerCase();
+        const exact = voices.find((v) => v.lang.toLowerCase() === targetLang.toLowerCase())
+          || voices.find((v) => v.lang.toLowerCase().startsWith(prefix));
+        if (exact) utter.voice = exact;
+      }
+
+      const finishSpeak = () => {
+        clearTimeout(speakSafetyTimer);
+        speakSafetyTimer = null;
+        stopSpeakBtn.classList.add("hidden");
+        if (statusEl.textContent === "Speaking reply...") {
+          statusEl.textContent = "";
+        }
+      };
+
+      utter.onstart = () => {
+        stopSpeakBtn.classList.remove("hidden");
+        statusEl.textContent = "Speaking reply...";
+      };
+      utter.onend = () => {
+        finishSpeak();
+        if (liveLoopEl.checked && !modalBackdrop.classList.contains("hidden")) {
+          startListening();
+        }
+      };
+      utter.onerror = () => {
+        finishSpeak();
+      };
+
+      try {
+        window.speechSynthesis.resume();
+        window.speechSynthesis.speak(utter);
+        speakSafetyTimer = setTimeout(finishSpeak, Math.min(25000, Math.max(5000, text.length * 110)));
+      } catch {
+        finishSpeak();
+      }
+    };
+
+    const renderThread = () => {
+      threadEl.innerHTML = state.chatHistory
+        .map((msg, idx) => {
+          if (msg.role === "user") {
+            return `
+              <div class="gs-chat-msg gs-chat-user">
+                <div>${escapeHtml(msg.text)}</div>
+                <div class="text-[10px] opacity-75 mt-1 text-right">${escapeHtml(msg.time || "")}</div>
+              </div>
+            `;
+          }
+          const primaryLink = msg.matches?.[0]?.officialPortal;
+          const extraHtml = (msg.matches || [])
+            .slice(1)
+            .map((m) => `<li class="text-[11px] mt-1 text-slate-600"><strong>[${escapeHtml(m.type)}] ${escapeHtml(m.title)}:</strong> ${escapeHtml(m.detail)}</li>`)
+            .join("");
+          return `
+            <div class="gs-chat-msg gs-chat-bot">
+              <div class="font-semibold text-slate-900">${escapeHtml(msg.text)}</div>
+              ${extraHtml ? `<ul class="mt-2 pt-1.5 border-t border-slate-100">${extraHtml}</ul>` : ""}
+              <div class="flex items-center justify-between gap-2 mt-1.5 flex-wrap">
+                <span class="text-[10px] text-slate-400">${escapeHtml(msg.time || "")}</span>
+                <div class="flex items-center gap-2.5">
+                  ${primaryLink ? `<a href="${escapeHtml(primaryLink)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-emerald-700 hover:underline">Open Portal ↗</a>` : ""}
+                  <button type="button" class="text-[11px] font-bold text-rose-700 hover:underline" data-speak-idx="${idx}">Speak</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      threadEl.querySelectorAll("[data-speak-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = state.chatHistory[Number(btn.dataset.speakIdx)];
+          if (item) speakText(item.text);
+        });
+      });
+
+      threadEl.scrollTop = threadEl.scrollHeight;
+    };
+
+    const sendQuestion = async (rawQuestion, fromVoice = false) => {
+      const question = String(rawQuestion || "").trim();
+      if (!question) return;
+      const timeNow = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      state.chatHistory.push({ role: "user", text: question, time: timeNow });
+      renderThread();
+      inputEl.value = "";
+      statusEl.textContent = "Thinking...";
+
       try {
         const data = await apiRequest("/api/assistant", {
           method: "POST",
           body: JSON.stringify({ question }),
         });
-        const extra = (data.matches || [])
-          .slice(1)
-          .map((m) => `<li class="text-xs mt-1"><strong>[${escapeHtml(m.type)}] ${escapeHtml(m.title)}:</strong> ${escapeHtml(m.detail)}</li>`)
-          .join("");
-        box.innerHTML = `
-          <div class="gs-result-box">
-            <div class="font-bold text-slate-900">${escapeHtml(data.reply)}</div>
-            ${extra ? `<ul class="mt-2 pt-2 border-t border-emerald-200">${extra}</ul>` : ""}
-          </div>
-        `;
+        const replyText = data.reply || "Here is what I found on the Digital Village portal.";
+        state.chatHistory.push({
+          role: "bot",
+          text: replyText,
+          matches: data.matches || [],
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        });
+        renderThread();
+        statusEl.textContent = "";
+        if (autoSpeakEl.checked || fromVoice) {
+          speakText(replyText);
+        }
       } catch (err) {
-        box.innerHTML = `<div class="gs-result-box">Start <code>node server.js</code> for live Gramin Sahayak AI answers. (${escapeHtml(err.message)})</div>`;
+        const errMsg = `Could not fetch live answer (${err.message}).`;
+        state.chatHistory.push({
+          role: "bot",
+          text: errMsg,
+          matches: [],
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        });
+        renderThread();
+        statusEl.textContent = "";
       }
+    };
+
+    const stopListening = () => {
+      if (activeRecognition) {
+        try {
+          activeRecognition.stop();
+        } catch {
+          // ignore already stopped
+        }
+        activeRecognition = null;
+      }
+      isListening = false;
+      micBtn.classList.remove("listening");
+    };
+
+    const startListening = () => {
+      if (!SpeechRec) {
+        showToast("Live voice input is supported in Chrome / Edge browsers.");
+        return;
+      }
+      if (isListening) {
+        stopListening();
+        statusEl.textContent = "";
+        return;
+      }
+      stopSpeaking();
+      const rec = new SpeechRec();
+      activeRecognition = rec;
+      rec.lang = langSelect.value || "en-IN";
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+
+      let gotFinalResult = false;
+      let latestTranscript = "";
+
+      rec.onstart = () => {
+        isListening = true;
+        micBtn.classList.add("listening");
+        statusEl.textContent = "Listening... Speak your question clearly";
+      };
+
+      rec.onresult = (event) => {
+        let transcript = "";
+        let isFinal = false;
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+          if (event.results[i].isFinal) isFinal = true;
+        }
+        latestTranscript = transcript.trim();
+        inputEl.value = latestTranscript;
+        if (isFinal && latestTranscript) {
+          gotFinalResult = true;
+          stopListening();
+          sendQuestion(latestTranscript, true);
+        }
+      };
+
+      rec.onerror = (event) => {
+        stopListening();
+        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+          statusEl.textContent = "Microphone blocked. Allow mic permission (or run on http://localhost:3000).";
+        } else if (event.error === "audio-capture") {
+          statusEl.textContent = "No microphone detected. Check your mic or type your question below.";
+        } else if (event.error === "network") {
+          statusEl.textContent = "Voice recognition requires internet/Chrome speech service. You can still type below.";
+        } else {
+          statusEl.textContent = "Could not hear clearly. Tap Mic to try again or type below.";
+        }
+      };
+
+      rec.onend = () => {
+        isListening = false;
+        micBtn.classList.remove("listening");
+        if (!gotFinalResult && latestTranscript) {
+          gotFinalResult = true;
+          sendQuestion(latestTranscript, true);
+          return;
+        }
+        if (statusEl.textContent.startsWith("Listening")) {
+          statusEl.textContent = "";
+        }
+      };
+
+      try {
+        rec.start();
+      } catch {
+        stopListening();
+        statusEl.textContent = "Could not start microphone. Try again or type your question below.";
+      }
+    };
+
+    onModalClose = () => {
+      stopListening();
+      stopSpeaking();
+    };
+
+    renderThread();
+
+    micBtn.addEventListener("click", startListening);
+    stopSpeakBtn.addEventListener("click", () => {
+      liveLoopEl.checked = false;
+      stopSpeaking();
+      statusEl.textContent = "";
+    });
+
+    clearBtn.addEventListener("click", () => {
+      stopSpeaking();
+      state.chatHistory = [{
+        role: "bot",
+        text: "Chat cleared. Ask me anything about schemes, CSC services, Mandi rates, or jobs!",
+        matches: [],
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      }];
+      renderThread();
+    });
+
+    body.querySelectorAll("[data-prompt]").forEach((chip) => {
+      chip.addEventListener("click", () => sendQuestion(chip.dataset.prompt, false));
+    });
+
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendQuestion(inputEl.value, false);
     });
   }
 

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf2f8"/>
+      <stop offset="100%" stop-color="#fbcfe8"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#db2777" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.10"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="155" y="215" width="330" height="44" rx="12" fill="#1e293b"/>
+      <path d="M210 215 V125 C210 95 250 85 290 85 H415 V145 H275 V215 Z" fill="#db2777"/>
+      <circle cx="425" cy="120" r="28" fill="#9d174d" stroke="#f9a8d4" stroke-width="4"/>
+      <rect x="235" y="145" width="12" height="52" fill="#cbd5e1"/>
+      <rect x="175" y="155" width="28" height="48" rx="6" fill="#facc15"/>
+    </g>
+  
+</svg>

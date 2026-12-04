@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#c7d2fe"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#4338ca" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.10"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="135" y="75" width="370" height="215" rx="22" fill="#312e81"/>
+      <rect x="135" y="115" width="370" height="36" fill="#1e1b4b"/>
+      <rect x="165" y="175" width="60" height="44" rx="8" fill="#facc15"/>
+      <rect x="245" y="182" width="195" height="14" rx="7" fill="#e0e7ff"/>
+      <rect x="245" y="208" width="145" height="10" rx="5" fill="#a5b4fc"/>
+      <rect x="360" y="238" width="115" height="28" rx="14" fill="#10b981"/>
+      <text x="377" y="257" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#ffffff">ZERO BAL</text>
+    </g>
+  
+</svg>

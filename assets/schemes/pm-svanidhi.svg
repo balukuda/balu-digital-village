@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="560" cy="60" r="120" fill="#ea580c" opacity="0.14"/>
+  <circle cx="80" cy="310" r="140" fill="#ffffff" opacity="0.08"/>
+  <path d="M0 295 Q160 255 320 285 T640 265 L640 360 L0 360 Z" fill="#0f172a" opacity="0.10"/>
+  
+    <g filter="url(#shadow)">
+      <rect x="145" y="150" width="350" height="110" rx="14" fill="#ea580c"/>
+      <polygon points="130,150 510,150 480,85 160,85" fill="#facc15" stroke="#c2410c" stroke-width="3"/>
+      <circle cx="215" cy="278" r="28" fill="#1e293b"/>
+      <circle cx="425" cy="278" r="28" fill="#1e293b"/>
+      <rect x="210" y="180" width="220" height="44" rx="10" fill="#ffffff"/>
+      <text x="230" y="209" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#9a3412">SVANidhi ₹50,000</text>
+    </g>
+  
+</svg>

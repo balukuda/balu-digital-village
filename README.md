@@ -1,4 +1,4 @@
-# Village Friend | Smart Village Digital Bridge
+# Digital Village | Smart Village Digital Bridge
 
 A rural digital empowerment web portal separated into clean HTML, CSS, JavaScript, and a zero-dependency Node.js REST backend with persistent JSON storage.
 
