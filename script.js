@@ -460,6 +460,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const existingLink = card.querySelector("[data-official-link]");
         if (existingLink) {
           existingLink.href = match.officialPortal;
+          existingLink.addEventListener("click", (e) => e.stopPropagation());
           return;
         }
 
@@ -484,7 +485,7 @@ document.addEventListener("DOMContentLoaded", () => {
         link.rel = "noopener noreferrer";
         link.dataset.officialLink = "true";
         link.className = `text-[11px] font-bold underline ${labelColorClass} hover:opacity-80`;
-        link.textContent = "Official ↗";
+        link.textContent = kind === "scheme" ? "Apply Now" : "Official ↗";
         link.addEventListener("click", (e) => e.stopPropagation());
 
         toolsWrap.appendChild(localBtn);
@@ -2561,83 +2562,5 @@ document.addEventListener("DOMContentLoaded", () => {
     await detectCurrentLocation(false, true);
   }
 
-  // --- Welcome Voice Greeting on Open & Refresh ---
-  function initWelcomeGreeting() {
-    if (!("speechSynthesis" in window)) return;
-
-    let welcomeSpoken = false;
-    let promptShown = false;
-
-    const unlockEvents = ["pointerdown", "touchstart", "keydown"];
-    const removeUnlockListeners = () => {
-      unlockEvents.forEach((evt) => document.removeEventListener(evt, onFirstGesture, true));
-    };
-
-    const attemptWelcomeSpeak = () => {
-      if (welcomeSpoken) return;
-      speakClearText("Welcome to Digital Village.", {
-        lang: "en-IN",
-        rate: 0.94,
-        pitch: 1.0,
-        onStart: () => {
-          welcomeSpoken = true;
-          removeUnlockListeners();
-        },
-        onError: () => {
-          // Browser may block speech autoplay until first user gesture
-        },
-      });
-    };
-
-    function onFirstGesture(e) {
-      removeUnlockListeners();
-      if (welcomeSpoken) return;
-      if (e?.target?.closest?.('button[title="Listen"], button[title="Listen Advisory"]')) {
-        welcomeSpoken = true;
-        return;
-      }
-      attemptWelcomeSpeak();
-    }
-
-    unlockEvents.forEach((evt) => document.addEventListener(evt, onFirstGesture, { capture: true, passive: true }));
-
-    const triggerGreeting = () => {
-      const hasVoices = window.speechSynthesis.getVoices && window.speechSynthesis.getVoices().length > 0;
-      if (hasVoices) {
-        attemptWelcomeSpeak();
-      } else {
-        let fired = false;
-        const runOnce = () => {
-          if (fired) return;
-          fired = true;
-          window.speechSynthesis.removeEventListener?.("voiceschanged", onVoices);
-          if (!welcomeSpoken) attemptWelcomeSpeak();
-        };
-        const onVoices = () => runOnce();
-        window.speechSynthesis.addEventListener?.("voiceschanged", onVoices);
-        setTimeout(runOnce, 220);
-      }
-
-      setTimeout(() => {
-        if (!welcomeSpoken && !promptShown) {
-          promptShown = true;
-          showToast("Welcome to Digital Village — tap anywhere to hear voice greeting");
-        }
-      }, 1050);
-    };
-
-    triggerGreeting();
-
-    window.addEventListener("pageshow", (e) => {
-      if (e.persisted) {
-        welcomeSpoken = false;
-        promptShown = false;
-        unlockEvents.forEach((evt) => document.addEventListener(evt, onFirstGesture, { capture: true, passive: true }));
-        triggerGreeting();
-      }
-    });
-  }
-
-  initWelcomeGreeting();
   initLocation();
 });

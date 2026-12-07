@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="title desc">
+  <title id="title">Efficient irrigation</title><desc id="desc">Drip irrigation waters rows of crops in a rural field.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d7eef4"/><stop offset="1" stop-color="#f5f1d9"/></linearGradient></defs>
+  <rect width="800" height="440" fill="url(#sky)"/><circle cx="660" cy="80" r="43" fill="#f4c65d"/><path d="M0 255q180-65 365 0t435-10v195H0Z" fill="#9db769"/><path d="M0 323q180-75 365 0t435-12v129H0Z" fill="#678c4e"/>
+  <path d="M0 335q200-84 390 0t410-12" fill="none" stroke="#37a5bf" stroke-width="15"/><path d="M70 344v-39m100 14v-42m105 42v-36m110 48v-37m105 35v-40m105 24v-39m105 25v-41" stroke="#1d829e" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#43834e"><path d="M70 308q-14-34 2-57 24 29-2 57m0 0q20-30 43-28-5 26-43 28"/><path d="M170 281q-14-34 2-57 24 29-2 57m0 0q20-30 43-28-5 26-43 28"/><path d="M275 317q-14-34 2-57 24 29-2 57m0 0q20-30 43-28-5 26-43 28"/><path d="M385 306q-14-34 2-57 24 29-2 57m0 0q20-30 43-28-5 26-43 28"/><path d="M495 306q-14-34 2-57 24 29-2 57m0 0q20-30 43-28-5 26-43 28"/><path d="M605 285q-14-34 2-57 24 29-2 57m0 0q20-30 43-28-5 26-43 28"/></g>
+  <g transform="translate(340 65)"><path d="M60 0c34 49 54 73 54 103a54 54 0 1 1-108 0C6 73 26 49 60 0Z" fill="#38a9c2"/><path d="M36 108q2 27 27 34" fill="none" stroke="#d8f4f5" stroke-width="9" stroke-linecap="round"/><path d="M145 80h85m-42-42v85" stroke="#147d83" stroke-width="10" stroke-linecap="round"/></g>
+</svg>

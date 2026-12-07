@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="title desc">
+  <title id="title">Crop protection</title><desc id="desc">Golden crops beneath a protective blue shield and rain clouds.</desc>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d8eff5"/><stop offset="1" stop-color="#f8f4dc"/></linearGradient><linearGradient id="field" x2="0" y2="1"><stop stop-color="#b9c96b"/><stop offset="1" stop-color="#698846"/></linearGradient></defs>
+  <rect width="800" height="440" fill="url(#sky)"/><circle cx="650" cy="90" r="45" fill="#f7c85d"/><path d="M0 280 Q180 200 360 280 T800 255 V440 H0Z" fill="url(#field)"/><path d="M0 335 Q190 265 390 345 T800 310" fill="none" stroke="#e4d687" stroke-width="7" opacity=".8"/>
+  <g fill="#e7bd56"><path d="M82 440V275m0 55-24-25m24 11 24-30m-24 68-25-24m25 12 23-29"/><path d="M180 440V245m0 55-27-28m27 14 25-31m-25 72-27-25m27 13 27-32"/><path d="M290 440V282m0 52-24-25m24 12 25-29m-25 68-24-23m24 11 24-30"/><path d="M530 440V280m0 50-25-24m25 12 24-29m-24 67-24-23m24 11 24-30"/><path d="M670 440V255m0 56-27-28m27 14 25-31m-25 72-27-25m27 13 27-32"/></g>
+  <g transform="translate(365 75)"><path d="M100 0 190 34v78c0 73-39 123-90 150-51-27-90-77-90-150V34Z" fill="#147d83"/><path d="m55 126 31 31 63-69" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 202c28 18 49 27 72 33 23-6 44-15 72-33" fill="none" stroke="#8dd3d5" stroke-width="7"/></g>
+</svg>
