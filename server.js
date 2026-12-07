@@ -550,6 +550,42 @@ async function handleApi(req, res, parsedUrl) {
     return sendJson(res, 200, readJson("village-board.json"));
   }
 
+  if (method === "GET" && pathname === "/api/location") {
+    const board = readJson("village-board.json");
+    return sendJson(res, 200, { defaultLocation: board.defaultLocation || null });
+  }
+
+  if (method === "POST" && pathname === "/api/location") {
+    const body = await readBody(req);
+    const board = readJson("village-board.json");
+    if (body && body.clear) {
+      delete board.defaultLocation;
+      writeJson("village-board.json", board);
+      return sendJson(res, 200, { defaultLocation: null });
+    }
+    const locality = String(body.locality || "").trim();
+    const stateName = String(body.state || "").trim();
+    const lat = body.lat !== undefined && body.lat !== null && body.lat !== "" ? Number(body.lat) : undefined;
+    const lon = body.lon !== undefined && body.lon !== null && body.lon !== "" ? Number(body.lon) : undefined;
+    if (!locality && !stateName && !(Number.isFinite(lat) && Number.isFinite(lon))) {
+      return sendJson(res, 400, { error: "Provide locality/state or valid coordinates" });
+    }
+    const saved = {
+      locality: locality || "Current Location",
+      district: String(body.district || "").trim(),
+      state: stateName,
+      country: String(body.country || "India").trim(),
+      postcode: String(body.postcode || "").trim(),
+      ...(Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon } : {}),
+      source: String(body.source || "Permanent Default Location").trim(),
+      isPermanent: true,
+      pinnedAt: body.pinnedAt || new Date().toISOString(),
+    };
+    board.defaultLocation = saved;
+    writeJson("village-board.json", board);
+    return sendJson(res, 200, { defaultLocation: saved });
+  }
+
   if (method === "POST" && pathname === "/api/assistant") {
     const body = await readBody(req);
     return sendJson(res, 200, answerAssistantQuery(body.question));

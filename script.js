@@ -155,6 +155,212 @@ document.addEventListener("DOMContentLoaded", () => {
     return div.innerHTML;
   }
 
+  // --- High-Clarity Speech Synthesis Engine ---
+  const speechState = {
+    utterance: null,
+    speakTimer: null,
+    keepAliveTimer: null,
+    sessionId: 0,
+  };
+
+  if ("speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.getVoices();
+    } catch {
+      // ignore
+    }
+  }
+
+  function detectSpeechLang(text, preferredLang) {
+    const s = String(text || "");
+    if (/[\u0900-\u097F]/.test(s)) return "hi-IN";
+    if (/[\u0C00-\u0C7F]/.test(s)) return "te-IN";
+    if (/[\u0B80-\u0BFF]/.test(s)) return "ta-IN";
+    if (/[\u0980-\u09FF]/.test(s)) return "bn-IN";
+    return preferredLang || "en-IN";
+  }
+
+  function cleanSpeechText(rawText) {
+    return String(rawText || "")
+      .replace(/₹\s?([\d,]+)/g, "$1 rupees")
+      .replace(/[•|↗🌾🔊]/g, ", ")
+      .replace(/\s*\/\s*/g, ", ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function splitSpeechChunks(text, maxLen = 170) {
+    const cleaned = cleanSpeechText(text);
+    if (!cleaned) return [];
+    const sentences = cleaned.split(/(?<=[.!?।;])\s+/).filter(Boolean);
+    const chunks = [];
+    for (const sentence of sentences) {
+      if (sentence.length <= maxLen) {
+        chunks.push(sentence);
+      } else {
+        const parts = sentence.split(/,\s+/).filter(Boolean);
+        let buf = "";
+        for (const part of parts) {
+          if (buf && buf.length + part.length + 2 > maxLen) {
+            chunks.push(buf);
+            buf = part;
+          } else {
+            buf = buf ? `${buf}, ${part}` : part;
+          }
+        }
+        if (buf) chunks.push(buf);
+      }
+    }
+    return chunks.length ? chunks : [cleaned];
+  }
+
+  function pickClearVoice(targetLang) {
+    if (!("speechSynthesis" in window) || !window.speechSynthesis.getVoices) return null;
+    const voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return null;
+
+    const targetLower = String(targetLang || "en-IN").toLowerCase();
+    const langPrefix = targetLower.split("-")[0];
+
+    const scoreVoice = (v) => {
+      const name = String(v.name || "").toLowerCase();
+      const vLang = String(v.lang || "").toLowerCase();
+      let score = 0;
+
+      if (vLang === targetLower) score += 100;
+      else if (vLang.startsWith(langPrefix)) score += 60;
+      else return -1;
+
+      if (name.includes("natural") || name.includes("neural")) score += 80;
+      if (name.includes("online")) score += 45;
+      if (name.includes("google")) score += 40;
+      if (name.includes("neerja") || name.includes("prabhat") || name.includes("aria") || name.includes("jenny")) score += 25;
+      if (name.includes("espeak")) score -= 60;
+      if (v.default) score += 5;
+      return score;
+    };
+
+    let best = null;
+    let bestScore = -1;
+    for (const v of voices) {
+      const s = scoreVoice(v);
+      if (s > bestScore) {
+        bestScore = s;
+        best = v;
+      }
+    }
+    return best || voices.find((v) => v.lang.toLowerCase().startsWith("en")) || voices[0];
+  }
+
+  function stopClearSpeech() {
+    speechState.sessionId += 1;
+    clearTimeout(speechState.speakTimer);
+    clearInterval(speechState.keepAliveTimer);
+    speechState.speakTimer = null;
+    speechState.keepAliveTimer = null;
+    speechState.utterance = null;
+    if ("speechSynthesis" in window) {
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  function speakClearText(rawText, options = {}) {
+    if (!("speechSynthesis" in window)) return false;
+    const chunks = splitSpeechChunks(rawText);
+    if (!chunks.length) return false;
+
+    const wasBusy = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending);
+    stopClearSpeech();
+    const mySession = speechState.sessionId;
+    const lang = detectSpeechLang(chunks.join(" "), options.lang || "en-IN");
+    const rate = options.rate ?? 0.94;
+    const pitch = options.pitch ?? 1.0;
+
+    let idx = 0;
+    let startedAny = false;
+
+    const speakNext = () => {
+      if (mySession !== speechState.sessionId) return;
+      if (idx >= chunks.length) {
+        clearInterval(speechState.keepAliveTimer);
+        speechState.keepAliveTimer = null;
+        speechState.utterance = null;
+        options.onEnd?.();
+        return;
+      }
+
+      const utter = new SpeechSynthesisUtterance(chunks[idx]);
+      utter.lang = lang;
+      utter.rate = rate;
+      utter.pitch = pitch;
+      utter.volume = 1.0;
+      const voice = pickClearVoice(lang);
+      if (voice) utter.voice = voice;
+
+      speechState.utterance = utter;
+
+      utter.onstart = () => {
+        if (mySession !== speechState.sessionId) return;
+        if (!startedAny) {
+          startedAny = true;
+          options.onStart?.();
+        }
+      };
+
+      utter.onend = () => {
+        if (mySession !== speechState.sessionId) return;
+        idx += 1;
+        speakNext();
+      };
+
+      utter.onerror = (evt) => {
+        if (mySession !== speechState.sessionId) return;
+        clearInterval(speechState.keepAliveTimer);
+        speechState.keepAliveTimer = null;
+        speechState.utterance = null;
+        options.onError?.(evt);
+      };
+
+      try {
+        window.speechSynthesis.resume();
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        options.onError?.(err);
+      }
+    };
+
+    const startPlayback = () => {
+      if (mySession !== speechState.sessionId) return;
+      speechState.keepAliveTimer = setInterval(() => {
+        if (mySession !== speechState.sessionId || !window.speechSynthesis.speaking) {
+          clearInterval(speechState.keepAliveTimer);
+          speechState.keepAliveTimer = null;
+          return;
+        }
+        try {
+          window.speechSynthesis.resume();
+        } catch {
+          // ignore
+        }
+      }, 4000);
+      speakNext();
+    };
+
+    if (wasBusy) {
+      speechState.speakTimer = setTimeout(startPlayback, 75);
+    } else {
+      startPlayback();
+    }
+
+    return true;
+  }
+
   function officialLinkBanner(url, portalName) {
     if (!url) return "";
     return `
@@ -892,15 +1098,24 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       const container = btn.closest(".group, .rounded-3xl, .inline-flex");
-      const spokenText = container?.querySelector("h3, p, span")?.textContent.trim() || "Digital Village Smart Village portal.";
+      let spokenText = "";
+      if (btn.title === "Listen Advisory") {
+        const advTitle = document.getElementById("gsAdvisoryTitle")?.textContent.trim();
+        const advText = document.getElementById("gsAdvisoryText")?.textContent.trim();
+        spokenText = [advTitle, advText].filter(Boolean).join(". ");
+      } else if (container) {
+        const heading = container.querySelector("h3")?.textContent.trim();
+        const desc = container.querySelector("p")?.textContent.trim();
+        const spanText = container.querySelector("span")?.textContent.trim();
+        spokenText = [heading, desc].filter(Boolean).join(". ") || spanText || "";
+      }
+      if (!spokenText) spokenText = "Digital Village Smart Village portal.";
+
       if (!("speechSynthesis" in window)) {
         showToast("Speech playback is not supported in this browser.");
         return;
       }
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(spokenText);
-      utterance.lang = "en-IN";
-      window.speechSynthesis.speak(utterance);
+      speakClearText(spokenText);
       showToast("Reading aloud...");
     });
   });
@@ -1619,29 +1834,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const stopSpeaking = () => {
       clearTimeout(speakSafetyTimer);
       speakSafetyTimer = null;
-      if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch {
-          // ignore
-        }
-      }
+      stopClearSpeech();
       stopSpeakBtn.classList.add("hidden");
     };
 
     const speakText = (text) => {
       if (!("speechSynthesis" in window) || !text) return;
-      stopSpeaking();
+      clearTimeout(speakSafetyTimer);
+      speakSafetyTimer = null;
       const targetLang = langSelect.value || "en-IN";
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = targetLang;
-      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-      if (voices.length) {
-        const prefix = targetLang.split("-")[0].toLowerCase();
-        const exact = voices.find((v) => v.lang.toLowerCase() === targetLang.toLowerCase())
-          || voices.find((v) => v.lang.toLowerCase().startsWith(prefix));
-        if (exact) utter.voice = exact;
-      }
 
       const finishSpeak = () => {
         clearTimeout(speakSafetyTimer);
@@ -1652,26 +1853,25 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       };
 
-      utter.onstart = () => {
-        stopSpeakBtn.classList.remove("hidden");
-        statusEl.textContent = "Speaking reply...";
-      };
-      utter.onend = () => {
-        finishSpeak();
-        if (liveLoopEl.checked && !modalBackdrop.classList.contains("hidden")) {
-          startListening();
-        }
-      };
-      utter.onerror = () => {
-        finishSpeak();
-      };
+      const started = speakClearText(text, {
+        lang: targetLang,
+        onStart: () => {
+          stopSpeakBtn.classList.remove("hidden");
+          statusEl.textContent = "Speaking reply...";
+        },
+        onEnd: () => {
+          finishSpeak();
+          if (liveLoopEl.checked && !modalBackdrop.classList.contains("hidden")) {
+            startListening();
+          }
+        },
+        onError: () => {
+          finishSpeak();
+        },
+      });
 
-      try {
-        window.speechSynthesis.resume();
-        window.speechSynthesis.speak(utter);
-        speakSafetyTimer = setTimeout(finishSpeak, Math.min(25000, Math.max(5000, text.length * 110)));
-      } catch {
-        finishSpeak();
+      if (started) {
+        speakSafetyTimer = setTimeout(finishSpeak, Math.min(35000, Math.max(6000, text.length * 130)));
       }
     };
 
@@ -2121,30 +2321,69 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
-  async function updateLocationFromCoords(lat, lon, sourceLabel = "GPS + Open-Meteo") {
-    const [geo, weather] = await Promise.all([
-      reverseGeocodeCoords(lat, lon).catch(() => ({ locality: "Current Location", state: "", country: "India" })),
-      fetchWeatherForCoords(lat, lon).catch(() => ({ tempC: 28, condition: "Clear Sky" })),
-    ]);
-    const loc = { lat, lon, source: sourceLabel, updatedAt: new Date().toISOString(), ...geo, ...weather };
+  function persistLocalLocation(loc) {
     try {
       localStorage.setItem(LOCATION_STORAGE_KEY, JSON.stringify(loc));
     } catch {
       // Ignore storage error
     }
+  }
+
+  async function savePermanentLocation(loc, syncServer = true) {
+    const pinned = {
+      ...loc,
+      isPermanent: true,
+      pinnedAt: loc.pinnedAt || new Date().toISOString(),
+    };
+    persistLocalLocation(pinned);
+    renderLocationAndWeather(pinned);
+    if (syncServer) {
+      apiRequest("/api/location", {
+        method: "POST",
+        body: JSON.stringify(pinned),
+      }).catch(() => {
+        // Offline or static mode; localStorage still keeps permanent location
+      });
+    }
+    return pinned;
+  }
+
+  async function refreshWeatherForSavedLocation(loc) {
+    if (!loc || !Number.isFinite(Number(loc.lat)) || !Number.isFinite(Number(loc.lon))) return loc;
+    try {
+      const weather = await fetchWeatherForCoords(Number(loc.lat), Number(loc.lon));
+      const refreshed = { ...loc, ...weather };
+      persistLocalLocation(refreshed);
+      renderLocationAndWeather(refreshed);
+      return refreshed;
+    } catch {
+      return loc;
+    }
+  }
+
+  async function updateLocationFromCoords(lat, lon, sourceLabel = "GPS + Open-Meteo", persistPermanent = true) {
+    const [geo, weather] = await Promise.all([
+      reverseGeocodeCoords(lat, lon).catch(() => ({ locality: "Current Location", state: "", country: "India" })),
+      fetchWeatherForCoords(lat, lon).catch(() => ({ tempC: 28, condition: "Clear Sky" })),
+    ]);
+    const loc = { lat, lon, source: sourceLabel, updatedAt: new Date().toISOString(), ...geo, ...weather };
+    if (persistPermanent) {
+      return savePermanentLocation(loc, true);
+    }
+    persistLocalLocation(loc);
     renderLocationAndWeather(loc);
     return loc;
   }
 
-  async function detectCurrentLocation(showFeedback = false) {
+  async function detectCurrentLocation(showFeedback = false, persistPermanent = true) {
     if (showFeedback) showToast("Detecting your current location...");
     if ("geolocation" in navigator) {
       try {
         const pos = await new Promise((resolve, reject) => {
           navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 7000, maximumAge: 300000 });
         });
-        const loc = await updateLocationFromCoords(pos.coords.latitude, pos.coords.longitude, "Live GPS + Open-Meteo");
-        if (showFeedback) showToast(`Location updated: ${loc.locality || loc.district || "Detected"}`);
+        const loc = await updateLocationFromCoords(pos.coords.latitude, pos.coords.longitude, "Live GPS + Open-Meteo", persistPermanent);
+        if (showFeedback) showToast(`Permanent location set: ${loc.locality || loc.district || "Detected"}`);
         return loc;
       } catch {
         // Fall through to IP geolocation
@@ -2168,7 +2407,12 @@ document.addEventListener("DOMContentLoaded", () => {
             updatedAt: new Date().toISOString(),
             ...weather,
           };
-          localStorage.setItem(LOCATION_STORAGE_KEY, JSON.stringify(loc));
+          if (persistPermanent) {
+            const saved = await savePermanentLocation(loc, true);
+            if (showFeedback) showToast(`Permanent location set: ${saved.locality || saved.state}`);
+            return saved;
+          }
+          persistLocalLocation(loc);
           renderLocationAndWeather(loc);
           if (showFeedback) showToast(`Location detected: ${loc.locality || loc.state}`);
           return loc;
@@ -2183,10 +2427,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function openLocationDetailsModal() {
     const loc = state.locationInfo || {};
+    const isPinned = Boolean(loc.isPermanent);
     const body = openModal(
       "My Current Location & Weather Details",
       `
         <div class="gs-card-item space-y-1 text-xs">
+          <div class="flex items-center justify-between gap-2 pb-1 mb-1 border-b border-slate-200">
+            <span class="font-bold text-slate-900">Saved Status</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isPinned ? "bg-emerald-100 text-emerald-800 border border-emerald-200" : "bg-amber-100 text-amber-800 border border-amber-200"}">${isPinned ? "Permanent Default (Locked)" : "Temporary"}</span>
+          </div>
           <div><strong>Place / Village / City:</strong> ${escapeHtml(loc.locality || "Not detected yet")}</div>
           <div><strong>District / Region:</strong> ${escapeHtml(loc.district || "-")}</div>
           <div><strong>State / Country:</strong> ${escapeHtml([loc.state, loc.country].filter(Boolean).join(", ") || "-")}</div>
@@ -2195,8 +2444,10 @@ document.addEventListener("DOMContentLoaded", () => {
           <div><strong>Current Weather:</strong> ${loc.tempC !== undefined ? `${Math.round(loc.tempC)}°C, ${escapeHtml(loc.condition || "")}` : "-"} ${loc.humidity !== undefined ? `(Humidity: ${loc.humidity}%, Wind: ${Math.round(loc.windKmh || 0)} km/h)` : ""}</div>
           <div><strong>Source:</strong> ${escapeHtml(loc.source || "Default")}</div>
         </div>
-        <div class="flex gap-2 mb-3">
-          <button type="button" id="gsRefreshGpsBtn" class="gs-btn-primary">Detect My GPS Location</button>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button type="button" id="gsRefreshGpsBtn" class="gs-btn-primary">Detect &amp; Lock Current GPS</button>
+          ${(loc.locality || loc.state) ? `<button type="button" id="gsPinLocationBtn" class="gs-btn-secondary">${isPinned ? "Re-Save Permanent Default" : "Set Current Location Permanent"}</button>` : ""}
+          ${isPinned ? `<button type="button" id="gsClearPermanentBtn" class="gs-btn-secondary">Reset Lock</button>` : ""}
         </div>
         <form id="gsManualLocationForm" class="gs-form">
           <div class="gs-field">
@@ -2211,17 +2462,38 @@ document.addEventListener("DOMContentLoaded", () => {
             <label class="gs-label">PIN Code (Optional)</label>
             <input name="postcode" type="text" class="gs-input" value="${escapeHtml(loc.postcode || "")}" placeholder="e.g., 533001">
           </div>
-          <button type="submit" class="gs-btn-secondary">Save Custom Location</button>
+          <button type="submit" class="gs-btn-secondary">Save Custom Location Permanently</button>
         </form>
       `
     );
 
     body.querySelector("#gsRefreshGpsBtn").addEventListener("click", async () => {
-      const updated = await detectCurrentLocation(true);
+      const updated = await detectCurrentLocation(true, true);
       if (updated) openLocationDetailsModal();
     });
 
-    body.querySelector("#gsManualLocationForm").addEventListener("submit", (e) => {
+    body.querySelector("#gsPinLocationBtn")?.addEventListener("click", async () => {
+      const saved = await savePermanentLocation(loc, true);
+      showToast(`Set permanent location: ${saved.locality || saved.state || "Saved"}`);
+      openLocationDetailsModal();
+    });
+
+    body.querySelector("#gsClearPermanentBtn")?.addEventListener("click", async () => {
+      try {
+        localStorage.removeItem(LOCATION_STORAGE_KEY);
+      } catch {
+        // Ignore storage error
+      }
+      state.locationInfo = null;
+      apiRequest("/api/location", {
+        method: "POST",
+        body: JSON.stringify({ clear: true }),
+      }).catch(() => {});
+      const fresh = await detectCurrentLocation(true, true);
+      if (fresh) openLocationDetailsModal();
+    });
+
+    body.querySelector("#gsManualLocationForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
       const updated = {
@@ -2230,29 +2502,142 @@ document.addEventListener("DOMContentLoaded", () => {
         district: "",
         state: String(fd.get("state") || "").trim(),
         postcode: String(fd.get("postcode") || "").trim(),
-        source: "Custom User Location",
+        source: "Permanent Custom Location",
       };
-      try {
-        localStorage.setItem(LOCATION_STORAGE_KEY, JSON.stringify(updated));
-      } catch {
-        // Ignore storage error
-      }
-      renderLocationAndWeather(updated);
-      showToast(`Saved location: ${updated.locality}`);
+      await savePermanentLocation(updated, true);
+      showToast(`Saved permanent location: ${updated.locality}`);
       closeModal();
     });
   }
 
   document.getElementById("gsLocationBadge")?.addEventListener("click", openLocationDetailsModal);
-  document.getElementById("gsDetectLocationBtn")?.addEventListener("click", () => detectCurrentLocation(true));
+  document.getElementById("gsDetectLocationBtn")?.addEventListener("click", () => detectCurrentLocation(true, true));
 
-  try {
-    const savedLoc = localStorage.getItem(LOCATION_STORAGE_KEY);
-    if (savedLoc) renderLocationAndWeather(JSON.parse(savedLoc));
-  } catch {
-    // Ignore storage error
+  async function initLocation() {
+    let savedLoc = null;
+    try {
+      const raw = localStorage.getItem(LOCATION_STORAGE_KEY);
+      if (raw) savedLoc = JSON.parse(raw);
+    } catch {
+      savedLoc = null;
+    }
+
+    if (savedLoc && (savedLoc.isPermanent || savedLoc.source === "Custom User Location")) {
+      const pinned = savedLoc.isPermanent ? savedLoc : { ...savedLoc, isPermanent: true };
+      if (!savedLoc.isPermanent) persistLocalLocation(pinned);
+      renderLocationAndWeather(pinned);
+      await loadBackendData();
+      if (!state.villageBoard?.defaultLocation) {
+        apiRequest("/api/location", {
+          method: "POST",
+          body: JSON.stringify(pinned),
+        }).catch(() => {});
+      }
+      refreshWeatherForSavedLocation(pinned);
+      return;
+    }
+
+    if (savedLoc) {
+      renderLocationAndWeather(savedLoc);
+    }
+
+    await loadBackendData();
+
+    const serverDefault = state.villageBoard?.defaultLocation;
+    if (serverDefault && (serverDefault.locality || serverDefault.state)) {
+      const pinned = { ...serverDefault, isPermanent: true };
+      persistLocalLocation(pinned);
+      renderLocationAndWeather(pinned);
+      refreshWeatherForSavedLocation(pinned);
+      return;
+    }
+
+    if (savedLoc && (savedLoc.locality || savedLoc.state)) {
+      const pinned = await savePermanentLocation(savedLoc, true);
+      refreshWeatherForSavedLocation(pinned);
+      return;
+    }
+
+    await detectCurrentLocation(false, true);
   }
-  detectCurrentLocation(false);
 
-  loadBackendData();
+  // --- Welcome Voice Greeting on Open & Refresh ---
+  function initWelcomeGreeting() {
+    if (!("speechSynthesis" in window)) return;
+
+    let welcomeSpoken = false;
+    let promptShown = false;
+
+    const unlockEvents = ["pointerdown", "touchstart", "keydown"];
+    const removeUnlockListeners = () => {
+      unlockEvents.forEach((evt) => document.removeEventListener(evt, onFirstGesture, true));
+    };
+
+    const attemptWelcomeSpeak = () => {
+      if (welcomeSpoken) return;
+      speakClearText("Welcome to Digital Village.", {
+        lang: "en-IN",
+        rate: 0.94,
+        pitch: 1.0,
+        onStart: () => {
+          welcomeSpoken = true;
+          removeUnlockListeners();
+        },
+        onError: () => {
+          // Browser may block speech autoplay until first user gesture
+        },
+      });
+    };
+
+    function onFirstGesture(e) {
+      removeUnlockListeners();
+      if (welcomeSpoken) return;
+      if (e?.target?.closest?.('button[title="Listen"], button[title="Listen Advisory"]')) {
+        welcomeSpoken = true;
+        return;
+      }
+      attemptWelcomeSpeak();
+    }
+
+    unlockEvents.forEach((evt) => document.addEventListener(evt, onFirstGesture, { capture: true, passive: true }));
+
+    const triggerGreeting = () => {
+      const hasVoices = window.speechSynthesis.getVoices && window.speechSynthesis.getVoices().length > 0;
+      if (hasVoices) {
+        attemptWelcomeSpeak();
+      } else {
+        let fired = false;
+        const runOnce = () => {
+          if (fired) return;
+          fired = true;
+          window.speechSynthesis.removeEventListener?.("voiceschanged", onVoices);
+          if (!welcomeSpoken) attemptWelcomeSpeak();
+        };
+        const onVoices = () => runOnce();
+        window.speechSynthesis.addEventListener?.("voiceschanged", onVoices);
+        setTimeout(runOnce, 220);
+      }
+
+      setTimeout(() => {
+        if (!welcomeSpoken && !promptShown) {
+          promptShown = true;
+          showToast("Welcome to Digital Village — tap anywhere to hear voice greeting");
+        }
+      }, 1050);
+    };
+
+    triggerGreeting();
+
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) {
+        welcomeSpoken = false;
+        promptShown = false;
+        unlockEvents.forEach((evt) => document.addEventListener(evt, onFirstGesture, { capture: true, passive: true }));
+        triggerGreeting();
+      }
+    });
+  }
+
+  initWelcomeGreeting();
+  initLocation();
 });

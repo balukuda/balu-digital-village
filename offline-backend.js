@@ -2613,6 +2613,39 @@
       return { order, remainingStock: product.stock };
     }
 
+    if (method === "GET" && pathname === "/api/location") {
+      return { defaultLocation: db.villageBoard.defaultLocation || null };
+    }
+
+    if (method === "POST" && pathname === "/api/location") {
+      if (body && body.clear) {
+        delete db.villageBoard.defaultLocation;
+        saveDb(db);
+        return { defaultLocation: null };
+      }
+      const locality = String(body.locality || "").trim();
+      const stateName = String(body.state || "").trim();
+      const lat = body.lat !== undefined && body.lat !== null && body.lat !== "" ? Number(body.lat) : undefined;
+      const lon = body.lon !== undefined && body.lon !== null && body.lon !== "" ? Number(body.lon) : undefined;
+      if (!locality && !stateName && !(Number.isFinite(lat) && Number.isFinite(lon))) {
+        throw new Error("Provide locality/state or valid coordinates");
+      }
+      const saved = {
+        locality: locality || "Current Location",
+        district: String(body.district || "").trim(),
+        state: stateName,
+        country: String(body.country || "India").trim(),
+        postcode: String(body.postcode || "").trim(),
+        ...(Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon } : {}),
+        source: String(body.source || "Permanent Default Location").trim(),
+        isPermanent: true,
+        pinnedAt: body.pinnedAt || new Date().toISOString(),
+      };
+      db.villageBoard.defaultLocation = saved;
+      saveDb(db);
+      return { defaultLocation: saved };
+    }
+
     if (method === "POST" && pathname === "/api/assistant") {
       return answerAssistant(body.question, db);
     }
