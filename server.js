@@ -116,7 +116,8 @@ function evaluateEligibility(profile, schemes) {
 
 /** Answer citizen queries using live data across all village datasets. */
 function answerAssistantQuery(question) {
-  const q = String(question || "").trim().toLowerCase();
+  const raw = String(question || "").trim();
+  const q = raw.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, " ").replace(/\s+/g, " ").trim();
   if (!q || /^(hi|hello|hey|namaste|help)$/i.test(q)) {
     return {
       reply: "Namaste! Ask me about PM-Kisan, Ayushman Bharat, Mandi rates, Bhulekh land records, CSC certificates, MGNREGA, weather, or village jobs.",
@@ -130,18 +131,28 @@ function answerAssistantQuery(question) {
   const { jobs, mgnregaRecords, shgProducts } = readJson("employment.json");
   const board = readJson("village-board.json");
 
-  if (q.includes("weather") || q.includes("mausam") || q.includes("temperature") || q.includes("rain")) {
+  if (q.includes("weather") || q.includes("mausam") || q.includes("temperature") || q.includes("rain") || q.includes("forecast")) {
     const w = board.weather || {};
+    const defLoc = board.defaultLocation || {};
+    const place = [defLoc.locality, defLoc.district || defLoc.state].filter(Boolean).join(", ") || (board.village && board.village.name) || "Village";
+    const tempCond = defLoc.tempC !== undefined ? `${Math.round(defLoc.tempC)}°C, ${defLoc.condition || "Clear Sky"}` : (w.current || w.temperature || "28°C, Partly Cloudy");
+    const advisory = defLoc.advisory || w.advisory || "";
     return {
-      reply: `Weather (${w.location || "Village"}): ${w.temperature || "28°C"}, ${w.condition || "Partly Cloudy"}. ${w.advisory || ""}`.trim(),
+      reply: `Weather (${place}): ${tempCond}. ${advisory}`.trim(),
       matches: [],
     };
   }
 
-  const tokens = q.split(/\s+/).filter((t) => t.length > 2);
-  const scoreItem = (text) => {
-    const lower = text.toLowerCase();
-    return tokens.reduce((acc, tok) => (lower.includes(tok) ? acc + 1 : acc), 0);
+  const stopWords = new Set(["what", "when", "where", "which", "who", "whom", "whose", "why", "how", "the", "and", "for", "with", "from", "that", "this", "tell", "about", "give", "show", "please", "can", "you", "are", "was", "will"]);
+  const shortAllowed = new Set(["pm", "ai", "up"]);
+  const tokens = q.split(/\s+/).filter((t) => (t.length > 2 || shortAllowed.has(t)) && !stopWords.has(t));
+  const hyphenQ = q.replace(/\s+/g, "-");
+  const scoreItem = (title, body = "") => {
+    const tLower = String(title || "").toLowerCase();
+    const bLower = String(body || "").toLowerCase();
+    let total = tokens.reduce((acc, tok) => acc + (tLower.includes(tok) ? 2 : 0) + (bLower.includes(tok) ? 1 : 0), 0);
+    if (q.length > 2 && (tLower.includes(q) || tLower.includes(hyphenQ))) total += 4;
+    return total;
   };
 
   const candidates = [
@@ -150,53 +161,53 @@ function answerAssistantQuery(question) {
       title: s.title,
       detail: `${s.financialBenefit} (Processing: ${s.processingTime})`,
       officialPortal: s.officialPortal,
-      score: scoreItem(`${s.title} ${s.category} ${s.description} ${s.financialBenefit}`),
+      score: scoreItem(s.title, `${s.category} ${s.description} ${s.financialBenefit} scheme yojana`),
     })),
     ...services.map((s) => ({
       type: "CSC Service",
       title: s.title,
       detail: `${s.fee} | ${s.turnaround}`,
       officialPortal: s.officialPortal,
-      score: scoreItem(`${s.title} ${s.department} ${s.description}`),
+      score: scoreItem(s.title, `${s.department} ${s.description} service certificate`),
     })),
     ...courses.map((c) => ({
       type: "Course",
       title: c.title,
       detail: `${c.category} • ${c.duration}`,
       officialPortal: c.officialPortal,
-      score: scoreItem(`${c.title} ${c.category} ${c.description}`),
+      score: scoreItem(c.title, `${c.category} ${c.description} course training`),
     })),
     ...jobs.map((j) => ({
       type: "Rural Job",
       title: j.title,
       detail: `${j.compensation} • ${j.location}`,
       officialPortal: j.officialPortal,
-      score: scoreItem(`${j.title} ${j.employer} ${j.location} ${j.description}`),
+      score: scoreItem(j.title, `${j.employer} ${j.location} ${j.description} job jobs work opening`),
     })),
     ...(mgnregaRecords || []).map((r) => ({
       type: "MGNREGA",
       title: `${r.workerName} (${r.jobCardId})`,
       detail: `${r.daysWorked}/${r.guaranteedDays} Days • Daily Wage ₹${r.dailyWage} • ${r.currentWorkSite}`,
       officialPortal: "https://nrega.nic.in/",
-      score: scoreItem(`mgnrega nrega wage job card ${r.jobCardId} ${r.workerName} ${r.currentWorkSite}`),
+      score: scoreItem(`mgnrega nrega ${r.jobCardId} ${r.workerName}`, `wage job card ${r.currentWorkSite}`),
     })),
     ...board.mandiRates.map((m) => ({
       type: "Mandi Rate",
       title: `${m.crop} (${m.mandi})`,
       detail: `₹${m.rate}/Qtl (${m.change}) • ${m.msp}`,
-      score: scoreItem(`${m.crop} mandi rate price ${m.mandi}`),
+      score: scoreItem(m.crop, `mandi rate price cost ${m.mandi} ${m.variety || ""}`),
     })),
     ...board.notices.map((n) => ({
       type: "Village Notice",
       title: n.title,
       detail: `${n.date} @ ${n.venue}`,
-      score: scoreItem(`${n.title} ${n.summary} notice sabha ration`),
+      score: scoreItem(n.title, `${n.summary} notice sabha ration`),
     })),
     ...shgProducts.map((p) => ({
       type: "SHG Haat",
       title: p.name,
       detail: `₹${p.price} (${p.shgGroup})`,
-      score: scoreItem(`${p.name} ${p.shgGroup} ${p.category} shg`),
+      score: scoreItem(p.name, `${p.shgGroup} ${p.category} shg`),
     })),
   ]
     .filter((item) => item.score > 0)
@@ -218,15 +229,16 @@ function answerAssistantQuery(question) {
   }
 
   if (candidates.length === 0) {
+    const placeName = (board.defaultLocation && board.defaultLocation.locality) || (board.village && board.village.name) || "village";
     return {
-      reply: "I found no exact match in Chandpur records. Try asking about 'PM-Kisan', 'wheat mandi rate', 'income certificate', 'solar', or 'MGNREGA'.",
+      reply: `I found no exact match in ${placeName} records. Try asking about 'PM-Kisan', 'wheat mandi rate', 'income certificate', 'solar', or 'MGNREGA'.`,
       matches: [],
     };
   }
 
   const top = candidates[0];
   return {
-    reply: `[${top.type}] ${top.title}: ${top.detail}`,
+    reply: `${top.type}: ${top.title} — ${top.detail}`,
     matches: candidates,
   };
 }

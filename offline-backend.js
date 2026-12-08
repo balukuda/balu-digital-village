@@ -2494,40 +2494,68 @@
   }
 
   function answerAssistant(question, db) {
-    const q = String(question || "").trim().toLowerCase();
+    const raw = String(question || "").trim();
+    const q = raw.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, " ").replace(/\s+/g, " ").trim();
     if (!q || /^(hi|hello|hey|namaste|help)$/i.test(q)) {
       return {
         reply: "Namaste! Ask me about PM-Kisan, Ayushman Bharat, Mandi rates, Bhulekh land records, CSC certificates, MGNREGA, weather, or village jobs.",
         matches: [],
       };
     }
-    if (q.includes("weather") || q.includes("mausam") || q.includes("temperature") || q.includes("rain")) {
+    if (q.includes("weather") || q.includes("mausam") || q.includes("temperature") || q.includes("rain") || q.includes("forecast")) {
       const w = (db.villageBoard && db.villageBoard.weather) || {};
+      const defLoc = (db.villageBoard && db.villageBoard.defaultLocation) || {};
+      const place = [defLoc.locality, defLoc.district || defLoc.state].filter(Boolean).join(", ") || "Village";
+      const tempCond = defLoc.tempC !== undefined ? Math.round(defLoc.tempC) + "°C, " + (defLoc.condition || "Clear Sky") : (w.current || w.temperature || "28°C, Partly Cloudy");
+      const advisory = defLoc.advisory || w.advisory || "";
       return {
-        reply: "Weather (" + (w.location || "Village") + "): " + (w.temperature || "28°C") + ", " + (w.condition || "Partly Cloudy") + ". " + (w.advisory || ""),
+        reply: ("Weather (" + place + "): " + tempCond + ". " + advisory).trim(),
         matches: [],
       };
     }
-    const tokens = q.split(/\s+/).filter((t) => t.length > 2);
-    const score = (text) => {
-      const lower = text.toLowerCase();
-      return tokens.reduce((acc, tok) => (lower.includes(tok) ? acc + 1 : acc), 0);
+    const stopWords = new Set(["what", "when", "where", "which", "who", "whom", "whose", "why", "how", "the", "and", "for", "with", "from", "that", "this", "tell", "about", "give", "show", "please", "can", "you", "are", "was", "will"]);
+    const shortAllowed = new Set(["pm", "ai", "up"]);
+    const tokens = q.split(/\s+/).filter((t) => (t.length > 2 || shortAllowed.has(t)) && !stopWords.has(t));
+    const hyphenQ = q.replace(/\s+/g, "-");
+    const score = (title, body = "") => {
+      const tLower = String(title || "").toLowerCase();
+      const bLower = String(body || "").toLowerCase();
+      let total = tokens.reduce((acc, tok) => acc + (tLower.includes(tok) ? 2 : 0) + (bLower.includes(tok) ? 1 : 0), 0);
+      if (q.length > 2 && (tLower.includes(q) || tLower.includes(hyphenQ))) total += 4;
+      return total;
     };
     const candidates = [
-      ...db.schemes.map((s) => ({ type: "Scheme", title: s.title, detail: s.financialBenefit + " (Processing: " + s.processingTime + ")", officialPortal: s.officialPortal, score: score(s.title + " " + s.category + " " + s.description) })),
-      ...db.servicesData.services.map((s) => ({ type: "CSC Service", title: s.title, detail: s.fee + " | " + s.turnaround, officialPortal: s.officialPortal, score: score(s.title + " " + s.department + " " + s.description) })),
-      ...db.courses.map((c) => ({ type: "Course", title: c.title, detail: c.category + " • " + c.duration, officialPortal: c.officialPortal, score: score(c.title + " " + c.category + " " + c.description) })),
-      ...db.employment.jobs.map((j) => ({ type: "Rural Job", title: j.title, detail: j.compensation + " • " + j.location, officialPortal: j.officialPortal, score: score(j.title + " " + j.employer + " " + j.description) })),
-      ...(db.employment.mgnregaRecords || []).map((r) => ({ type: "MGNREGA", title: r.workerName + " (" + r.jobCardId + ")", detail: r.daysWorked + "/" + r.guaranteedDays + " Days • Daily Wage ₹" + r.dailyWage + " • " + r.currentWorkSite, officialPortal: "https://nrega.nic.in/", score: score("mgnrega nrega wage job card " + r.jobCardId + " " + r.workerName + " " + r.currentWorkSite) })),
-      ...db.villageBoard.mandiRates.map((m) => ({ type: "Mandi Rate", title: m.crop + " (" + m.mandi + ")", detail: "₹" + m.rate + "/Qtl (" + m.change + ") • " + m.msp, score: score(m.crop + " mandi rate price " + m.mandi) })),
-      ...db.villageBoard.notices.map((n) => ({ type: "Village Notice", title: n.title, detail: n.date + " @ " + n.venue, score: score(n.title + " " + n.summary + " notice sabha ration") })),
-      ...db.employment.shgProducts.map((p) => ({ type: "SHG Haat", title: p.name, detail: "₹" + p.price + " (" + p.shgGroup + ")", score: score(p.name + " " + p.shgGroup + " shg") })),
+      ...db.schemes.map((s) => ({ type: "Scheme", title: s.title, detail: s.financialBenefit + " (Processing: " + s.processingTime + ")", officialPortal: s.officialPortal, score: score(s.title, s.category + " " + s.description + " " + s.financialBenefit + " scheme yojana") })),
+      ...db.servicesData.services.map((s) => ({ type: "CSC Service", title: s.title, detail: s.fee + " | " + s.turnaround, officialPortal: s.officialPortal, score: score(s.title, s.department + " " + s.description + " service certificate") })),
+      ...db.courses.map((c) => ({ type: "Course", title: c.title, detail: c.category + " • " + c.duration, officialPortal: c.officialPortal, score: score(c.title, c.category + " " + c.description + " course training") })),
+      ...db.employment.jobs.map((j) => ({ type: "Rural Job", title: j.title, detail: j.compensation + " • " + j.location, officialPortal: j.officialPortal, score: score(j.title, j.employer + " " + j.location + " " + j.description + " job jobs work opening") })),
+      ...(db.employment.mgnregaRecords || []).map((r) => ({ type: "MGNREGA", title: r.workerName + " (" + r.jobCardId + ")", detail: r.daysWorked + "/" + r.guaranteedDays + " Days • Daily Wage ₹" + r.dailyWage + " • " + r.currentWorkSite, officialPortal: "https://nrega.nic.in/", score: score("mgnrega nrega " + r.jobCardId + " " + r.workerName, "wage job card " + r.currentWorkSite) })),
+      ...db.villageBoard.mandiRates.map((m) => ({ type: "Mandi Rate", title: m.crop + " (" + m.mandi + ")", detail: "₹" + m.rate + "/Qtl (" + m.change + ") • " + m.msp, score: score(m.crop, "mandi rate price cost " + m.mandi + " " + (m.variety || "")) })),
+      ...db.villageBoard.notices.map((n) => ({ type: "Village Notice", title: n.title, detail: n.date + " @ " + n.venue, score: score(n.title, n.summary + " notice sabha ration") })),
+      ...db.employment.shgProducts.map((p) => ({ type: "SHG Haat", title: p.name, detail: "₹" + p.price + " (" + p.shgGroup + ")", score: score(p.name, p.shgGroup + " " + p.category + " shg") })),
     ].filter((i) => i.score > 0).sort((a, b) => b.score - a.score).slice(0, 4);
+
+    if (q.includes("csc") || q.includes("kiosk") || q.includes("center")) {
+      const kiosks = (db.servicesData && db.servicesData.kiosks) || [];
+      if (kiosks.length) {
+        return {
+          reply: "Nearest CSC Kiosk: " + kiosks[0].name + " (" + kiosks[0].address + ", " + kiosks[0].timings + ", Ph: " + kiosks[0].phone + ").",
+          matches: candidates,
+        };
+      }
+    }
+
+    if (q.includes("emergency") || q.includes("sos") || q.includes("ambulance") || q.includes("police")) {
+      return {
+        reply: "24/7 Emergency Helplines: Ambulance 108, Police SOS 112, Kisan Call Center 1551, Cyber Fraud 1930.",
+        matches: candidates,
+      };
+    }
 
     if (!candidates.length) {
       return { reply: "Try asking about 'PM-Kisan', 'wheat mandi rate', 'income certificate', 'solar', or 'MGNREGA'.", matches: [] };
     }
-    return { reply: "[" + candidates[0].type + "] " + candidates[0].title + ": " + candidates[0].detail, matches: candidates };
+    return { reply: candidates[0].type + ": " + candidates[0].title + " — " + candidates[0].detail, matches: candidates };
   }
 
   function handle(rawUrl, options = {}) {

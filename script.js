@@ -173,17 +173,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function detectSpeechLang(text, preferredLang) {
     const s = String(text || "");
-    if (/[\u0900-\u097F]/.test(s)) return "hi-IN";
-    if (/[\u0C00-\u0C7F]/.test(s)) return "te-IN";
-    if (/[\u0B80-\u0BFF]/.test(s)) return "ta-IN";
-    if (/[\u0980-\u09FF]/.test(s)) return "bn-IN";
+    const devanagariCount = (s.match(/[\u0900-\u097F]/g) || []).length;
+    const teluguCount = (s.match(/[\u0C00-\u0C7F]/g) || []).length;
+    const tamilCount = (s.match(/[\u0B80-\u0BFF]/g) || []).length;
+    const bengaliCount = (s.match(/[\u0980-\u09FF]/g) || []).length;
+    const latinCount = (s.match(/[A-Za-z]/g) || []).length;
+    if (devanagariCount > latinCount && devanagariCount >= 3) return "hi-IN";
+    if (teluguCount > latinCount && teluguCount >= 3) return "te-IN";
+    if (tamilCount > latinCount && tamilCount >= 3) return "ta-IN";
+    if (bengaliCount > latinCount && bengaliCount >= 3) return "bn-IN";
     return preferredLang || "en-IN";
   }
 
   function cleanSpeechText(rawText) {
     return String(rawText || "")
+      .replace(/\[([^\]]+)\]\s*/g, "$1: ")
       .replace(/₹\s?([\d,]+)/g, "$1 rupees")
-      .replace(/[•|↗🌾🔊]/g, ", ")
+      .replace(/\/Qtl\b/gi, " per quintal")
+      .replace(/\bQtl\b/gi, "quintal")
+      .replace(/[•|↗🌾🔊—]/g, ", ")
       .replace(/\s*\/\s*/g, ", ")
       .replace(/\s+/g, " ")
       .trim();
@@ -304,6 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (voice) utter.voice = voice;
 
       speechState.utterance = utter;
+      let chunkDone = false;
 
       utter.onstart = () => {
         if (mySession !== speechState.sessionId) return;
@@ -314,21 +323,21 @@ document.addEventListener("DOMContentLoaded", () => {
       };
 
       utter.onend = () => {
-        if (mySession !== speechState.sessionId) return;
+        if (chunkDone || mySession !== speechState.sessionId) return;
+        chunkDone = true;
         idx += 1;
         speakNext();
       };
 
       utter.onerror = (evt) => {
-        if (mySession !== speechState.sessionId) return;
-        clearInterval(speechState.keepAliveTimer);
-        speechState.keepAliveTimer = null;
+        if (chunkDone || mySession !== speechState.sessionId) return;
+        chunkDone = true;
         speechState.utterance = null;
         options.onError?.(evt);
       };
 
       try {
-        window.speechSynthesis.resume();
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
         window.speechSynthesis.speak(utter);
       } catch (err) {
         options.onError?.(err);
@@ -337,18 +346,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const startPlayback = () => {
       if (mySession !== speechState.sessionId) return;
-      speechState.keepAliveTimer = setInterval(() => {
-        if (mySession !== speechState.sessionId || !window.speechSynthesis.speaking) {
-          clearInterval(speechState.keepAliveTimer);
-          speechState.keepAliveTimer = null;
-          return;
-        }
-        try {
-          window.speechSynthesis.resume();
-        } catch {
-          // ignore
-        }
-      }, 4000);
       speakNext();
     };
 
@@ -1043,29 +1040,71 @@ document.addEventListener("DOMContentLoaded", () => {
 
   searchInput?.addEventListener("input", () => runSearchFilter(searchInput.value));
 
+  const VOICE_LANG_MAP = {
+    en: "en-IN",
+    hi: "hi-IN",
+    te: "te-IN",
+    ta: "ta-IN",
+    mr: "mr-IN",
+    bn: "bn-IN",
+  };
+  let activeVoiceSearchRec = null;
+
   function startVoiceSearch() {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
-      openAssistantModal();
+      openAssistantModal({ initialNotice: "Voice mic is supported in Chrome / Edge. Type your question or tap a quick topic below." });
       return;
     }
+    if (!window.isSecureContext) {
+      openAssistantModal({ initialNotice: "Microphone access requires http://localhost:3000 or HTTPS. Type your question below." });
+      return;
+    }
+    stopClearSpeech();
+    if (activeVoiceSearchRec) {
+      try {
+        activeVoiceSearchRec.abort();
+      } catch {
+        // ignore
+      }
+      activeVoiceSearchRec = null;
+    }
     const recognition = new SpeechRec();
-    recognition.lang = state.currentLang === "hi" ? "hi-IN" : "en-IN";
+    activeVoiceSearchRec = recognition;
+    recognition.lang = VOICE_LANG_MAP[state.currentLang] || "en-IN";
     recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
     showToast("Listening... Speak a scheme, service, or job name");
     recognition.onresult = (event) => {
-      const transcript = event.results?.[0]?.[0]?.transcript || "";
+      const transcript = event.results?.[0]?.[0]?.transcript?.trim() || "";
+      activeVoiceSearchRec = null;
+      if (!transcript) return;
       if (searchInput) {
         searchInput.value = transcript;
         runSearchFilter(transcript);
       }
       showToast(`Searched: "${transcript}"`);
     };
-    recognition.onerror = () => openAssistantModal();
+    recognition.onerror = (event) => {
+      activeVoiceSearchRec = null;
+      if (event.error === "no-speech") {
+        showToast("Didn't hear anything. Please speak clearly and try again.");
+      } else if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+        openAssistantModal({ initialNotice: "Microphone permission was blocked. Allow mic access in browser settings or type below." });
+      } else if (event.error === "network") {
+        openAssistantModal({ initialNotice: "Browser voice recognition needs internet/Chrome speech service. Type your question below." });
+      } else {
+        openAssistantModal({ initialNotice: "Voice search could not hear clearly. Tap Mic below or type your question." });
+      }
+    };
+    recognition.onend = () => {
+      if (activeVoiceSearchRec === recognition) activeVoiceSearchRec = null;
+    };
     try {
       recognition.start();
     } catch {
-      openAssistantModal();
+      activeVoiceSearchRec = null;
+      openAssistantModal({ initialNotice: "Could not start microphone. Tap Mic below or type your question." });
     }
   }
 
@@ -1750,29 +1789,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function openAssistantModal() {
-    const langMap = {
-      en: "en-IN",
-      hi: "hi-IN",
-      te: "te-IN",
-      ta: "ta-IN",
-      mr: "mr-IN",
-      bn: "bn-IN",
-    };
-    const defaultVoiceLang = langMap[state.currentLang] || "en-IN";
+  function openAssistantModal(options = {}) {
+    const { autoListen = false, initialNotice = "" } = options;
+    const defaultVoiceLang = VOICE_LANG_MAP[state.currentLang] || "en-IN";
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if (!state.chatHistory.length) {
       state.chatHistory.push({
         role: "bot",
-        text: "Namaste! I am Gramin Sahayak, your Live Voice & Chat Assistant. Ask me about schemes, CSC services, Mandi rates, MGNREGA, or village jobs — by typing or tapping the Mic.",
+        text: "Namaste! I am Village Friend AI, your Live Voice & Chat Assistant. Ask me about schemes, CSC services, Mandi rates, MGNREGA, or village jobs — by typing or tapping the Mic.",
         matches: [],
         time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
       });
     }
 
     const body = openModal(
-      "Gramin Sahayak — Live Voice & Chat Assistant",
+      "Village Friend AI — Live Voice & Chat Assistant",
       `
         <div class="gs-chat-toolbar">
           <div class="flex items-center gap-2 flex-wrap">
@@ -1830,11 +1862,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let activeRecognition = null;
     let isListening = false;
+    let manualStop = false;
     let speakSafetyTimer = null;
+    let liveLoopTimer = null;
+    let lastSentKey = "";
+    let lastSentAt = 0;
 
     const stopSpeaking = () => {
       clearTimeout(speakSafetyTimer);
+      clearTimeout(liveLoopTimer);
       speakSafetyTimer = null;
+      liveLoopTimer = null;
       stopClearSpeech();
       stopSpeakBtn.classList.add("hidden");
     };
@@ -1842,7 +1880,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const speakText = (text) => {
       if (!("speechSynthesis" in window) || !text) return;
       clearTimeout(speakSafetyTimer);
+      clearTimeout(liveLoopTimer);
       speakSafetyTimer = null;
+      liveLoopTimer = null;
       const targetLang = langSelect.value || "en-IN";
 
       const finishSpeak = () => {
@@ -1863,7 +1903,11 @@ document.addEventListener("DOMContentLoaded", () => {
         onEnd: () => {
           finishSpeak();
           if (liveLoopEl.checked && !modalBackdrop.classList.contains("hidden")) {
-            startListening();
+            liveLoopTimer = setTimeout(() => {
+              if (liveLoopEl.checked && !modalBackdrop.classList.contains("hidden") && !isListening) {
+                startListening();
+              }
+            }, 450);
           }
         },
         onError: () => {
@@ -1921,6 +1965,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const sendQuestion = async (rawQuestion, fromVoice = false) => {
       const question = String(rawQuestion || "").trim();
       if (!question) return;
+      const now = Date.now();
+      const dedupKey = question.toLowerCase();
+      if (dedupKey === lastSentKey && now - lastSentAt < 1500) return;
+      lastSentKey = dedupKey;
+      lastSentAt = now;
       const timeNow = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
       state.chatHistory.push({ role: "user", text: question, time: timeNow });
       renderThread();
@@ -1928,6 +1977,28 @@ document.addEventListener("DOMContentLoaded", () => {
       statusEl.textContent = "Thinking...";
 
       try {
+        const lowerQ = question.toLowerCase();
+        if (
+          state.locationInfo &&
+          (lowerQ.includes("weather") || lowerQ.includes("mausam") || lowerQ.includes("temperature") || lowerQ.includes("rain") || lowerQ.includes("forecast"))
+        ) {
+          const loc = state.locationInfo;
+          const place = [loc.locality, loc.district || loc.state].filter(Boolean).join(", ") || "Your Location";
+          const tempText = loc.tempC !== undefined ? `${Math.round(loc.tempC)}°C` : "28°C";
+          const condText = loc.condition || "Clear Sky";
+          const replyText = `Weather (${place}): ${tempText}, ${condText}. ${loc.advisory || ""}`.trim();
+          state.chatHistory.push({
+            role: "bot",
+            text: replyText,
+            matches: [],
+            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          });
+          renderThread();
+          statusEl.textContent = "";
+          if (autoSpeakEl.checked || fromVoice) speakText(replyText);
+          return;
+        }
+
         const data = await apiRequest("/api/assistant", {
           method: "POST",
           body: JSON.stringify({ question }),
@@ -1957,7 +2028,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
-    const stopListening = () => {
+    const stopListening = (userRequested = false) => {
+      manualStop = userRequested;
       if (activeRecognition) {
         try {
           activeRecognition.stop();
@@ -1972,19 +2044,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const startListening = () => {
       if (!SpeechRec) {
-        showToast("Live voice input is supported in Chrome / Edge browsers.");
+        statusEl.textContent = "Voice mic requires Chrome or Edge browser. Type your question or tap a topic above.";
+        showToast("Voice mic requires Chrome or Edge browser.");
+        return;
+      }
+      if (!window.isSecureContext) {
+        statusEl.textContent = "Microphone requires http://localhost:3000 or HTTPS (blocked on file://). Type your question below.";
+        showToast("Open via http://localhost:3000 for microphone access.");
         return;
       }
       if (isListening) {
-        stopListening();
+        stopListening(true);
         statusEl.textContent = "";
         return;
       }
+      if (activeVoiceSearchRec) {
+        try {
+          activeVoiceSearchRec.abort();
+        } catch {
+          // ignore
+        }
+        activeVoiceSearchRec = null;
+      }
       stopSpeaking();
+      manualStop = false;
       const rec = new SpeechRec();
       activeRecognition = rec;
       rec.lang = langSelect.value || "en-IN";
       rec.interimResults = true;
+      rec.continuous = false;
       rec.maxAlternatives = 1;
 
       let gotFinalResult = false;
@@ -1997,38 +2085,45 @@ document.addEventListener("DOMContentLoaded", () => {
       };
 
       rec.onresult = (event) => {
+        if (gotFinalResult) return;
         let transcript = "";
         let isFinal = false;
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          transcript += event.results[i][0].transcript;
+        for (let i = 0; i < event.results.length; i++) {
+          const piece = event.results[i]?.[0]?.transcript || "";
+          if (piece) transcript = transcript ? `${transcript} ${piece}` : piece;
           if (event.results[i].isFinal) isFinal = true;
         }
-        latestTranscript = transcript.trim();
+        latestTranscript = transcript.replace(/\s+/g, " ").trim();
         inputEl.value = latestTranscript;
         if (isFinal && latestTranscript) {
           gotFinalResult = true;
-          stopListening();
+          stopListening(true);
           sendQuestion(latestTranscript, true);
         }
       };
 
       rec.onerror = (event) => {
-        stopListening();
+        stopListening(true);
         if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-          statusEl.textContent = "Microphone blocked. Allow mic permission (or run on http://localhost:3000).";
+          statusEl.textContent = "Microphone blocked. Allow mic permission in browser settings (or run on http://localhost:3000).";
         } else if (event.error === "audio-capture") {
           statusEl.textContent = "No microphone detected. Check your mic or type your question below.";
+        } else if (event.error === "no-speech") {
+          statusEl.textContent = "Didn't hear speech. Tap the Mic button and speak closer.";
         } else if (event.error === "network") {
           statusEl.textContent = "Voice recognition requires internet/Chrome speech service. You can still type below.";
+        } else if (event.error === "aborted") {
+          statusEl.textContent = "";
         } else {
           statusEl.textContent = "Could not hear clearly. Tap Mic to try again or type below.";
         }
       };
 
       rec.onend = () => {
+        if (activeRecognition === rec) activeRecognition = null;
         isListening = false;
         micBtn.classList.remove("listening");
-        if (!gotFinalResult && latestTranscript) {
+        if (!gotFinalResult && !manualStop && latestTranscript) {
           gotFinalResult = true;
           sendQuestion(latestTranscript, true);
           return;
@@ -2041,17 +2136,23 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         rec.start();
       } catch {
-        stopListening();
+        stopListening(true);
         statusEl.textContent = "Could not start microphone. Try again or type your question below.";
       }
     };
 
     onModalClose = () => {
-      stopListening();
+      stopListening(true);
       stopSpeaking();
     };
 
     renderThread();
+
+    if (initialNotice) {
+      statusEl.textContent = initialNotice;
+    } else if (autoListen) {
+      startListening();
+    }
 
     micBtn.addEventListener("click", startListening);
     stopSpeakBtn.addEventListener("click", () => {
@@ -2102,10 +2203,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (label.includes("Emergency SOS") || label.includes("SOS Helplines") || (label === "View All" && btn.closest(".bg-gradient-to-br"))) {
       btn.addEventListener("click", () => openModal("24/7 Rural Emergency Helplines", EMERGENCY_HTML));
+    } else if (titleAttr === "Voice Assistant") {
+      btn.addEventListener("click", () => openAssistantModal({ autoListen: true }));
     } else if (titleAttr.includes("voice") || titleAttr.includes("Voice")) {
       btn.addEventListener("click", startVoiceSearch);
-    } else if (label.includes("Gramin Sahayak AI")) {
-      btn.addEventListener("click", openAssistantModal);
+    } else if (label.includes("Village Friend AI")) {
+      const isFloatingMic = Boolean(btn.closest('aside[aria-label="Quick Actions"]'));
+      btn.addEventListener("click", () => openAssistantModal({ autoListen: isFloatingMic }));
     } else if (label === "Track Status") {
       btn.addEventListener("click", openTrackStatusModal);
     } else if (label.includes("File Citizen Grievance")) {
